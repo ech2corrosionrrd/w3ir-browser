@@ -21,6 +21,7 @@ const tabNodes = new Map();
 const chipNodes = new Map();
 
 function startEditGroup(id) {
+  if (state.presenting) return;
   const g = (state.groups || []).find(x => x.id === id);
   editing = { id, value: g ? g.name : '' };
   render(state);
@@ -62,9 +63,12 @@ function ensureChip(g, index) {
     chipNodes.set(g.id, chip);
   }
   chip.dataset.index = String(index);
-  chip.className = 'gchip' + (g.collapsed ? ' collapsed' : '') + (g.name ? '' : ' noname');
+  const hideName = !!state.presenting;
+  chip.className = 'gchip' + (g.collapsed ? ' collapsed' : '') + ((!g.name || hideName) ? ' noname' : '');
   chip.style.setProperty('--gc', g.hex);
-  chip.title = `Група${g.name ? ' «' + g.name + '»' : ''} · вкладок: ${g.count}\nКлік — ${g.collapsed ? 'розгорнути' : 'згорнути'} · Подвійний клік — перейменувати · Правий клік — меню групи\nПеретягніть вкладку сюди, щоб додати її до групи`;
+  chip.title = hideName
+    ? t('Група. Клік згортає або розгортає.')
+    : `Група${g.name ? ' «' + g.name + '»' : ''} · вкладок: ${g.count}\nКлік — ${g.collapsed ? 'розгорнути' : 'згорнути'} · Подвійний клік — перейменувати · Правий клік — меню групи\nПеретягніть вкладку сюди, щоб додати її до групи`;
   if (editing && editing.id === g.id) {
     chip.onclick = null;
     chip.ondblclick = null;
@@ -89,9 +93,9 @@ function ensureChip(g, index) {
   let name = chip.querySelector(':scope > .gname');
   if (!name) {
     chip.textContent = '';
-    name = el('span', 'gname', g.name);
+    name = el('span', 'gname', hideName ? '' : g.name);
     chip.append(name);
-  } else if (name.textContent !== (g.name || '')) name.textContent = g.name || '';
+  } else if (name.textContent !== (hideName ? '' : (g.name || ''))) name.textContent = hideName ? '' : (g.name || '');
   let count = chip.querySelector(':scope > .gcount');
   if (g.collapsed) {
     if (!count) chip.append(el('span', 'gcount', String(g.count)));
@@ -131,6 +135,7 @@ function bindTab(tab) {
 function tabSignature(t, s, grp) {
   return [
     t.id === s.activeId, t.pinned ? 1 : 0, t.sleeping ? 1 : 0, t.split || '', t.loading ? 1 : 0,
+    s.presenting ? 1 : 0,
     t.favicon || '', t.ai || '', t.audible ? 1 : 0, t.muted ? 1 : 0, t.title, t.url,
     t.container ? t.container.color + '\n' + t.container.label : '',
     grp ? String(grp.id) + '\n' + grp.hex + '\n' + (grp.name || '') : '',
@@ -141,9 +146,12 @@ function fillTab(tab, t, s, grp) {
   tab.className = 'tab' + (t.id === s.activeId ? ' active' : '') + (t.pinned ? ' pinned' : '') + (t.sleeping ? ' sleeping' : '') + (t.split ? ' split' : '');
   if (t.container) { tab.classList.add('contained'); tab.style.setProperty('--cc', t.container.color); }
   else tab.style.removeProperty('--cc');
-  let title = (t.container ? t.container.label + '\n' : '') + t.title + (t.url ? '\n' + t.url : '') + (t.pinned ? '\n📌 Закріплена вкладка' : '') + (t.sleeping ? '\n💤 Спляча вкладка: оживе при відкритті' : '') +
+  const masked = !!s.presenting;
+  let title = masked
+    ? 'Вкладка. Правий клік — меню вкладки, середня кнопка — закрити, перетягніть, щоб змінити порядок.'
+    : (t.container ? t.container.label + '\n' : '') + t.title + (t.url ? '\n' + t.url : '') + (t.pinned ? '\n📌 Закріплена вкладка' : '') + (t.sleeping ? '\n💤 Спляча вкладка: оживе при відкритті' : '') +
     '\n\nПравий клік — меню вкладки (групи, закріплення…) · Середня кнопка — закрити · Перетягніть — змінити порядок або додати до групи';
-  if (grp) { tab.classList.add('ingroup'); tab.style.setProperty('--gc', grp.hex); title = `Група${grp.name ? ' «' + grp.name + '»' : ''}\n` + title; }
+  if (grp) { tab.classList.add('ingroup'); tab.style.setProperty('--gc', grp.hex); if (!masked) title = `Група${grp.name ? ' «' + grp.name + '»' : ''}\n` + title; }
   else tab.style.removeProperty('--gc');
   tab.title = title;
   tab.textContent = '';
@@ -151,21 +159,21 @@ function fillTab(tab, t, s, grp) {
     let host = ''; try { host = new URL(t.url).hostname.replace(/^www\./, ''); } catch { /* ignore */ }
     return el('span', 'pinletter', ((host || t.title || '?').trim()[0] || '?').toUpperCase());
   };
-  if (t.loading) tab.append(el('span', 'spin'));
-  else if (t.favicon) {
+  if (!masked && t.loading) tab.append(el('span', 'spin'));
+  else if (!masked && t.favicon) {
     const img = el('img', 'fav');
     img.src = t.favicon;
     img.onerror = () => { if (t.pinned) img.replaceWith(pinLetter()); else img.remove(); };
     tab.append(img);
   }
-  if (t.pinned && !t.favicon && !t.loading) tab.append(pinLetter());
+  if (!masked && t.pinned && !t.favicon && !t.loading) tab.append(pinLetter());
   if (t.ai) {
     const b = el('span', 'ai' + (t.ai === 'control' ? ' ctl' : ''), t.ai === 'control' ? 'ШІ ✎' : 'ШІ');
     b.title = t.ai === 'control' ? 'ШІ може керувати цією вкладкою (меню вкладки → припинити)' : 'ШІ може читати цю вкладку (меню вкладки → припинити)';
     tab.append(b);
   }
   if (t.split) { const b = el('span', 'splitmark', t.split === 'L' ? '◧' : '◨'); b.title = 'Розділений екран: ця вкладка показана поруч з іншою'; tab.append(b); }
-  tab.append(el('span', 'title', t.title));
+  tab.append(el('span', 'title', masked ? 'Вкладка' : t.title));
   if (t.audible || t.muted) {
     const b = el('button', 'ico', t.muted ? '🔇' : '🔊');
     b.title = t.muted ? 'Вкладку приглушено. Клік — увімкнути звук' : 'Вкладка відтворює звук. Клік — вимкнути';
@@ -230,12 +238,16 @@ function render(s) {
   window.__updState = s.update && s.update.state;
   document.body.classList.toggle('incog', s.incognito);
   document.body.classList.toggle('vertical', !!s.vertical);
+  if (s.presenting && editing) editing = null;
+  document.body.classList.toggle('presenting', !!s.presenting);
+  $('present').hidden = !s.presenting;
+  if (s.presenting && sugg.open) closeSuggest();
   $('incog').hidden = !s.incognito;
   $('incog').textContent = s.agent ? 'Керує ШІ' : 'Інкогніто';
   $('incog').title = s.agent ? 'Це вікно під керуванням ШІ: тимчасове, без ваших входів. Зупинити: Налаштування → Керування браузером ШІ' : 'Приватне вікно: історія, cookie та паролі не зберігаються і стираються після закриття';
   const pr = $('profile');
   const prof = s.profile || { id: 'default' };
-  pr.hidden = prof.id === 'default';
+  pr.hidden = !!s.presenting || prof.id === 'default';
   document.body.classList.toggle('profiled', prof.id !== 'default');
   if (prof.id !== 'default') {
     pr.textContent = '● ' + prof.name;
@@ -285,6 +297,7 @@ function render(s) {
   if (s.github.count > 0) gh.append(el('span', 'badge', s.github.count > 99 ? '99+' : String(s.github.count)));
   renderDownloads(s.downloads);
   renderVault(s.vault);
+  renderMedia(s.media);
 
   const bm = $('bookmarks');
   bm.textContent = '';
@@ -297,6 +310,7 @@ function render(s) {
     bm.append(item);
   }
   bm.hidden = s.bookmarks.length === 0;
+  renderSide(s);
 }
 
 function renderShield(count) {
@@ -314,6 +328,17 @@ function renderVault(v) {
   b.textContent = v.status === 'unlocked' ? '🔑' : '🔒';
   b.title = { none: 'Менеджер паролів: сховища ще немає — клік, щоб створити', locked: 'Менеджер паролів заблоковано — клік, щоб розблокувати', unlocked: `Менеджер паролів розблоковано${v.count ? `. Для цього сайту збережено облікових записів: ${v.count} — клік, щоб заповнити` : '. Клік — заповнити пароль на цій сторінці'}` }[v.status];
   if (v.count > 0) b.append(el('span', 'badge', String(v.count)));
+}
+
+function renderMedia(m) {
+  const b = $('media');
+  const sites = (m && m.sites) || [];
+  b.hidden = sites.length === 0;
+  if (!sites.length) return;
+  b.textContent = '●';
+  b.title = sites.length === 1
+    ? t('{0} зараз записує камеру, мікрофон або екран. Клік зупиняє запис і забирає збережений дозвіл.', sites[0].host)
+    : t('Запис іде на {0} сайтах. Клік зупиняє його й забирає збережені дозволи.', sites.length);
 }
 
 function renderDownloads(d) {
@@ -345,6 +370,7 @@ function restoreUrl() {
 }
 
 url.addEventListener('input', () => {
+  if (state.presenting) { closeSuggest(); return; }
   clearTimeout(suggestTimer);
   suggestTimer = setTimeout(async () => {
     const seq = ++suggestSeq;
@@ -384,6 +410,8 @@ url.addEventListener('blur', () => {
 // ---------- кнопки ----------
 $('newtab').onclick = () => api.cmd('newTab');
 $('profile').onclick = () => api.cmd('openPage', 'profiles');
+$('present').onclick = () => api.cmd('togglePresenting');
+$('media').onclick = () => api.cmd('stopMedia');
 $('back').onclick = () => api.cmd('back');
 $('forward').onclick = () => api.cmd('forward');
 $('reload').onclick = () => api.cmd('reload');
@@ -527,5 +555,164 @@ api.on('find-result', (r) => { $('findcount').textContent = r.total ? `${r.activ
 let lastH = 0;
 new ResizeObserver(() => {
   const h = Math.ceil($('root').getBoundingClientRect().height);
+  $('side').style.top = h + 'px';
   if (h !== lastH) { lastH = h; api.cmd('uiHeight', h); }
 }).observe($('root'));
+
+// ---------- бічна панель: примітки й інструменти ----------
+let sideBox = 'notes';
+let noteEditing = null;
+let calcState = w3irCalc.start();
+let timerLeft = 5 * 60;
+let timerRun = null;
+
+const CALC_KEYS = [['ac', 'AC'], ['sign', '±'], ['%', '%'], ['/', '÷'], ['7', '7'], ['8', '8'], ['9', '9'], ['*', '×'], ['4', '4'], ['5', '5'], ['6', '6'], ['-', '−'], ['1', '1'], ['2', '2'], ['3', '3'], ['+', '+'], ['back', '⌫'], ['0', '0'], ['.', '.'], ['=', '=']];
+const UNIT_OPTS = {
+  length: [['m', 'м'], ['km', 'км'], ['cm', 'см'], ['mm', 'мм'], ['mi', 'миля'], ['ft', 'фут'], ['in', 'дюйм']],
+  mass: [['kg', 'кг'], ['g', 'г'], ['t', 'т'], ['lb', 'фунт'], ['oz', 'унція']],
+  temp: [['c', '°C'], ['f', '°F'], ['k', 'K']],
+};
+
+function renderSide(s) {
+  $('notesbtn').hidden = !!s.agent;
+  $('toolsbtn').hidden = !!s.agent;
+  $('notesbtn').classList.toggle('on', s.side === 'notes');
+  $('toolsbtn').classList.toggle('on', s.side === 'tools');
+  const side = $('side');
+  side.hidden = s.side !== 'notes' && s.side !== 'tools';
+  if (side.hidden) return;
+  $('sidetitle').textContent = s.side === 'tools' ? 'Інструменти' : 'Примітки';
+  $('notepane').hidden = s.side !== 'notes';
+  $('toolpane').hidden = s.side !== 'tools';
+  if (s.side === 'notes') renderNotes(s);
+  else showTool(document.querySelector('#tooltabs button.on')?.dataset.tool || 'calc');
+}
+
+function renderNotes(s) {
+  for (const b of document.querySelectorAll('#notepane .sideboxes button')) b.classList.toggle('on', b.dataset.box === sideBox);
+  $('noteempty').hidden = sideBox !== 'trash' || !(s.notes || []).some(n => n.box === 'trash');
+  const q = $('noteq').value.trim().toLowerCase();
+  const list = $('notelist');
+  list.textContent = '';
+  const items = (s.notes || []).filter(n => n.box === sideBox && (!q || `${n.title}\n${n.text}\n${n.url}`.toLowerCase().includes(q)));
+  if (!items.length) {
+    list.append(el('p', 'sideempty', sideBox === 'archive' ? 'Архів порожній.' : sideBox === 'trash' ? 'Смітник порожній.' : 'Нотаток ще немає. Натисніть «Створити нотатку».'));
+    return;
+  }
+  for (const n of items) {
+    const card = el('div', 'notecard');
+    card.append(el('div', 'notet', n.title || 'Без назви'));
+    if (n.text) card.append(el('div', 'noteb', n.text));
+    if (n.url) {
+      const link = el('button', 'noteu', n.url);
+      link.onclick = () => api.cmd('go', n.url);
+      card.append(link);
+    }
+    const row = el('div', 'noterow');
+    const add = (label, fn) => { const b = el('button', '', label); b.type = 'button'; b.onclick = fn; row.append(b); };
+    if (sideBox === 'notes') {
+      add('Змінити', () => openNote(n));
+      add('В архів', () => api.cmd('notesOp', { op: 'move', id: n.id, box: 'archive' }));
+      add('У смітник', () => api.cmd('notesOp', { op: 'move', id: n.id, box: 'trash' }));
+    } else if (sideBox === 'archive') {
+      add('Повернути', () => api.cmd('notesOp', { op: 'move', id: n.id, box: 'notes' }));
+      add('У смітник', () => api.cmd('notesOp', { op: 'move', id: n.id, box: 'trash' }));
+    } else {
+      add('Відновити', () => api.cmd('notesOp', { op: 'move', id: n.id, box: 'notes' }));
+      add('Видалити', () => api.cmd('notesOp', { op: 'purge', id: n.id }));
+    }
+    card.append(row);
+    list.append(card);
+  }
+}
+
+function openNote(n) {
+  noteEditing = n ? n.id : '';
+  $('noteform').hidden = false;
+  $('noteerr').textContent = '';
+  $('notetitle').value = n ? n.title : '';
+  $('notetext').value = n ? n.text : '';
+  $('noteurl').checked = !n;
+  $('notetext').focus();
+}
+
+function showTool(name) {
+  $('toolcalc').hidden = name !== 'calc';
+  $('tooltimer').hidden = name !== 'timer';
+  $('toolunits').hidden = name !== 'units';
+  for (const b of document.querySelectorAll('#tooltabs button')) b.classList.toggle('on', b.dataset.tool === name);
+  if (name === 'calc') buildCalc();
+  if (name === 'units') fillUnits();
+}
+
+function buildCalc() {
+  const box = $('calckeys');
+  if (box.childElementCount) return;
+  for (const [k, label] of CALC_KEYS) {
+    const b = el('button', 'ckey' + ('+-*/='.includes(k) ? ' op' : ''), label);
+    b.type = 'button';
+    b.onclick = () => {
+      calcState = w3irCalc.press(calcState, k);
+      $('calcdisp').textContent = calcState.err ? 'Помилка' : calcState.display;
+    };
+    box.append(b);
+  }
+}
+
+function paintTimer() {
+  const m = Math.floor(timerLeft / 60);
+  const s = timerLeft % 60;
+  $('timerdisp').textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  $('timerdone').hidden = timerLeft !== 0;
+}
+
+function fillUnits() {
+  const kind = $('unitkind').value;
+  for (const sel of [$('unitfrom'), $('unitto')]) {
+    const prev = sel.value;
+    sel.textContent = '';
+    for (const [v, label] of UNIT_OPTS[kind]) sel.append(new Option(label, v));
+    if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+  }
+  if ($('unitfrom').value === $('unitto').value && $('unitto').options.length > 1) $('unitto').selectedIndex = 1;
+  paintUnits();
+}
+
+function paintUnits() {
+  const n = Number(String($('unitval').value).replace(',', '.'));
+  const r = w3irUnits.convert($('unitkind').value, $('unitfrom').value, $('unitto').value, n);
+  $('unitout').textContent = r == null || !Number.isFinite(r) ? '—' : String(Math.round(r * 1e6) / 1e6);
+}
+
+$('notesbtn').onclick = () => api.cmd('sideToggle', 'notes');
+$('toolsbtn').onclick = () => api.cmd('sideToggle', 'tools');
+$('sideclose').onclick = () => api.cmd('sideToggle', $('toolpane').hidden ? 'notes' : 'tools');
+$('notenew').onclick = () => openNote(null);
+$('notecancel').onclick = () => { $('noteform').hidden = true; noteEditing = null; };
+$('notesave').onclick = async () => {
+  const a = (state.tabs || []).find(t => t.id === state.activeId);
+  const prev = noteEditing && (state.notes || []).find(n => n.id === noteEditing);
+  const url = $('noteurl').checked ? ((a && a.url) || '') : (prev ? prev.url : '');
+  const r = await api.cmd('notesOp', { op: noteEditing ? 'update' : 'create', id: noteEditing, title: $('notetitle').value, text: $('notetext').value, url });
+  $('noteerr').textContent = r && r.ok ? '' : (r && r.error) || 'Не вдалося зберегти.';
+  if (r && r.ok) { $('noteform').hidden = true; noteEditing = null; }
+};
+$('noteq').oninput = () => renderNotes(state);
+$('noteempty').onclick = () => api.cmd('notesOp', { op: 'emptyTrash' });
+for (const b of document.querySelectorAll('#notepane .sideboxes button')) b.onclick = () => { sideBox = b.dataset.box; renderNotes(state); };
+for (const b of document.querySelectorAll('#tooltabs button')) b.onclick = () => showTool(b.dataset.tool);
+$('timerstart').onclick = () => {
+  if (timerRun || timerLeft <= 0) return;
+  $('timerdone').hidden = true;
+  timerRun = setInterval(() => {
+    timerLeft -= 1;
+    paintTimer();
+    if (timerLeft <= 0) { clearInterval(timerRun); timerRun = null; $('timerdone').hidden = false; }
+  }, 1000);
+};
+$('timerpause').onclick = () => { clearInterval(timerRun); timerRun = null; };
+$('timerreset').onclick = () => { clearInterval(timerRun); timerRun = null; timerLeft = 5 * 60; paintTimer(); $('timerdone').hidden = true; };
+$('unitkind').onchange = fillUnits;
+$('unitfrom').onchange = paintUnits;
+$('unitto').onchange = paintUnits;
+$('unitval').oninput = paintUnits;

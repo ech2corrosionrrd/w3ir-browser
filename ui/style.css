@@ -23,6 +23,8 @@ button:disabled { opacity: .35; cursor: default; }
 #tabs { display: flex; min-width: 0; flex: 0 1 auto; }
 #newtab { width: 28px; height: 28px; margin: 0 0 3px 4px; flex: none; }
 #incog { margin: 0 8px 8px auto; padding: 1px 10px; border-radius: 10px; background: var(--bg3); color: var(--pill); font-size: 11px; }
+#present { margin: 0 8px 8px auto; padding: 1px 10px; border-radius: 10px; background: #5c3b12; color: #f8e2b0; font-size: 11px; }
+#present:hover { background: #6e4818; }
 
 .tab { display: flex; align-items: center; gap: 6px; flex: 0 1 220px; min-width: 36px; height: 32px;
   padding: 0 6px 0 10px; border-radius: 8px 8px 0 0; cursor: default; position: relative; }
@@ -62,13 +64,14 @@ body.vertical .tab.pinned::after { top: 50%; transform: translateY(-50%); right:
 #url { flex: 1; min-width: 0; height: 100%; border: 0; background: none; color: inherit; outline: none; font: inherit; user-select: text; }
 #star { width: 26px; height: 24px; flex: none; }
 #star.on { color: #f5c542; }
+#toolbar > button#media { color: #f85149; font-size: 18px; line-height: 1; }
 #shield { font-size: 14px; }
 #shield.off { filter: grayscale(1); opacity: .5; }
 #shield .badge, #dl .badge { position: absolute; right: -2px; top: -2px; min-width: 15px; padding: 0 3px; border-radius: 8px;
   background: var(--accent); color: #fff; font-size: 10px; line-height: 15px; }
 
 #findbar { display: flex; align-items: center; gap: 4px; height: 36px; padding: 0 8px; background: var(--bg2); border-top: 1px solid var(--bg3); }
-#findbar[hidden], #bookmarks[hidden], #incog[hidden] { display: none; }
+#findbar[hidden], #bookmarks[hidden], #incog[hidden], #present[hidden], #media[hidden] { display: none; }
 #find { width: 260px; height: 24px; padding: 0 10px; border: 1px solid var(--bg3); border-radius: 12px;
   background: var(--bg1); color: inherit; outline: none; font: inherit; user-select: text; }
 #find:focus { border-color: var(--accent); }
@@ -105,7 +108,21 @@ body.vertical .tab.pinned { width: 100%; justify-content: flex-start; padding: 0
 body.vertical .tab.pinned .title { display: block; }
 body.vertical .tab.pinned .close { display: block; }
 body.vertical #newtab { width: 100%; height: 30px; margin: 6px 0 0; }
-body.vertical #incog { margin: 10px 0 0; text-align: center; }
+body.vertical #incog, body.vertical #present { margin: 10px 0 0; text-align: center; }
+body.presenting #profile,
+body.presenting #bookmarks,
+body.presenting #gh,
+body.presenting #vault,
+body.presenting #copilot,
+body.presenting #mcpon,
+body.presenting #dl,
+body.presenting #star,
+body.presenting #savebar,
+body.presenting #findbar,
+body.presenting #upd,
+body.presenting #notesbtn,
+body.presenting #toolsbtn,
+body.presenting #side { display: none !important; }
 body.vertical #toolbar, body.vertical #findbar, body.vertical #bookmarks { margin-left: 240px; }
 
 #vault { font-size: 14px; }
@@ -177,3 +194,31 @@ button:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 22%, 
 #toast { background: var(--bg2); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
 .bm:hover { background: color-mix(in srgb, var(--accent) 22%, transparent); }
 #savebar button.primary { background: linear-gradient(135deg, #2563eb, #7c3aed); border-color: transparent; }
+
+#notesbtn.on, #toolsbtn.on { color: var(--pill); background: color-mix(in srgb, var(--accent) 28%, transparent); }
+#side { position: fixed; right: 0; bottom: 0; width: 320px; z-index: 4; display: flex; flex-direction: column; gap: 8px;
+  padding: 10px; background: var(--bg1); border-left: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); overflow: hidden; }
+#side[hidden] { display: none !important; }
+.sidehead { display: flex; align-items: center; justify-content: space-between; font-size: 16px; font-weight: 650; }
+.sideboxes { display: flex; gap: 4px; }
+.sideboxes button { flex: 1; height: 28px; font-size: 12px; background: var(--bg2); }
+.sideboxes button.on { background: var(--accent); color: #fff; }
+#notepane, #toolpane { display: flex; flex-direction: column; gap: 8px; min-height: 0; flex: 1; }
+#notepane[hidden], #toolpane[hidden], #noteform[hidden], #toolcalc[hidden], #tooltimer[hidden], #toolunits[hidden], #noteempty[hidden], #timerdone[hidden] { display: none !important; }
+#noteq, #notetitle, #notetext, #unitval, #unitkind, #unitfrom, #unitto { width: 100%; border: 1px solid var(--bg3); border-radius: 8px; background: var(--bg0); color: var(--fg); font: inherit; padding: 6px 8px; }
+#notetext { height: 88px; resize: vertical; }
+.notecheck { display: flex; gap: 6px; align-items: center; color: var(--dim); font-size: 12px; }
+.noterow { display: flex; gap: 6px; align-items: center; }
+.noterow button, #notenew, #noteempty { height: 28px; padding: 0 8px; font-size: 12px; background: var(--bg2); }
+#notesave, #timerstart { background: var(--accent); color: #fff; }
+#notelist { overflow: auto; display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+.notecard { padding: 8px; border-radius: 8px; background: var(--bg2); display: flex; flex-direction: column; gap: 4px; }
+.notet { font-weight: 650; }
+.noteb, .noteu, .sideempty, .sidedone { color: var(--dim); font-size: 12px; white-space: pre-wrap; word-break: break-word; }
+.noteu { text-align: left; padding: 0; }
+#calcdisp, #timerdisp, #unitout { font-size: 28px; text-align: right; padding: 12px; border-radius: 10px; background: var(--bg0); }
+#calckeys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.ckey { height: 42px; font-size: 16px; background: var(--bg2); }
+.ckey.op { background: var(--accent); color: #fff; }
+#tooltimer .noterow, #toolunits .noterow { flex-wrap: wrap; }
+#unitval { max-width: 120px; }

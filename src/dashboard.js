@@ -6,6 +6,7 @@ const path = require('path');
 const isSafeRpc = (url) => require('./wallet-evm-core').isSafeRpc(url); // wallet-evm-core тягне ethers: вантажимо при першому виклику
 const { assertPublicRpc } = require('./rpc-guard');
 
+const { cacheNudge } = require('./privacy-clean');
 const PING_TIMEOUT = 6000;
 const PING_MIN_INTERVAL = 10000;
 const CLIP_CLEAR_MS = 20000;
@@ -201,7 +202,13 @@ function createApi(ctx, { fetchFn } = {}) {
     const root = ses && ses.getStoragePath && ses.getStoragePath();
     if (!root) return { ok: false, error: 'Недоступно.' };
     if (force || !storageCache.data || Date.now() - storageCache.t > STORAGE_TTL) storageCache = { t: Date.now(), data: await measureStorage(root) };
-    return { ok: true, cacheBytes: storageCache.data.cache, siteBytes: storageCache.data.site, log: cleanupStore().data.log.slice(0, LOG_KEEP) };
+    return {
+      ok: true,
+      cacheBytes: storageCache.data.cache,
+      siteBytes: storageCache.data.site,
+      nudge: cacheNudge(storageCache.data.cache),
+      log: cleanupStore().data.log.slice(0, LOG_KEEP),
+    };
   }
   return async function dashboardApi(name, arg) {
     try {
@@ -260,4 +267,4 @@ function createApi(ctx, { fetchFn } = {}) {
   };
 }
 
-module.exports = { engineLag, measureStorage, pingNetworks, state, metrics, aggregateProcesses, tabRows, createApi, CLIP_CLEAR_MS };
+module.exports = { engineLag, measureStorage, pingNetworks, state, metrics, aggregateProcesses, tabRows, createApi, CLIP_CLEAR_MS, cacheNudge };

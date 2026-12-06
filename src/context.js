@@ -1,11 +1,12 @@
 'use strict';
-const { app, session, dialog, BrowserWindow, net, clipboard } = require('electron');
+const { app, session, dialog, BrowserWindow, net, clipboard, desktopCapturer } = require('electron');
 const { ClipGuard } = require('./clip-guard');
 const { t: tr } = require('./i18n');
 const path = require('path');
 const fs = require('fs');
 const { pathToFileURL } = require('url');
 const { Store } = require('./store');
+const { Notes } = require('./notes');
 const { isGoogleUrl, cleanUserAgent } = require('./chrome-identity');
 const { isBlockedUrl } = require('./blocklist');
 const { Downloads } = require('./downloads');
@@ -104,6 +105,7 @@ function createContext({ id = 'default', dir, shared, manager } = {}) {
     places,
     clipGuard: new ClipGuard(() => clipboard.readText()),
     bookmarksStore: new BookmarkStore(places),
+    notes: new Notes(new Store('notes', { items: [] }, dataDir)),
     windowStore: new Store('window', {}, dataDir),
     sessionStore: new Store('session', { windows: [] }, dataDir),
     permsStore: new Store('permissions', {}, dataDir),
@@ -111,6 +113,7 @@ function createContext({ id = 'default', dir, shared, manager } = {}) {
     sessions: shared.sessions,
     upgraded: new Map(),
     httpsBypass: new Set(),
+    presenting: false, // демонстрація екрана: лише в пам'яті, після виходу вимикається
     windows: new Set(),
     registry: new Map(), // webContents.id -> { win, tab }
     incognitoSessions: new Map(),
@@ -376,6 +379,7 @@ function createContext({ id = 'default', dir, shared, manager } = {}) {
   ctx.suggest = (text) => {
     const q = String(text || '').trim();
     if (!q) return [];
+    if (ctx.presenting) return [{ type: ctx.looksLikeUrl(q) ? 'url' : 'search', title: q, url: q }];
     const matches = queryMatcher(q);
     const items = [{ type: ctx.looksLikeUrl(q) ? 'url' : 'search', title: q, url: q }];
     const seen = new Set();
@@ -600,7 +604,10 @@ function createContext({ id = 'default', dir, shared, manager } = {}) {
     const decisions = () => ctx.permStore(ses);
     const remember = (key, val) => { decisions()[key] = val; if (!incognito) ctx.permsStore.save(); };
 
+    const { attachDisplayCapture } = require('./media-watch');
+    attachDisplayCapture(ses, { dialog, BrowserWindow, desktopCapturer, tr });
     ses.setPermissionRequestHandler((wc, permission, cb, details) => {
+      if (permission === 'display-capture') return cb(!ses.__w3irAgent);
       if (ALWAYS_ALLOW.has(permission)) return cb(true);
       if (!ASK[permission] || ses.__w3irAgent) return cb(false); // ШІ-агент не отримує дозволів (камера, геолокація…)
       const origin = originOf(details.requestingUrl || wc.getURL());
@@ -627,6 +634,7 @@ function createContext({ id = 'default', dir, shared, manager } = {}) {
     ses.setPermissionCheckHandler((wc, permission, origin) => {
       if (ALWAYS_ALLOW.has(permission)) return true;
       if (permission === 'hid') return ledgerBridge().isHelperOrigin(origin);
+      if (permission === 'display-capture') return !ses.__w3irAgent;
       return decisions()[originOf(origin) + '|' + permission] === true;
     });
 

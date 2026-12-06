@@ -640,4 +640,82 @@ async function darkTests(ctx) {
   site.closeAllConnections(); site.close();
 }
 
-module.exports = { productivityTests, smallScreenTests, ledgerBridgeTests, ipfsSchemeTests, darkTests, failoverTests, auditTests, webauthnTests, ipcPolicyTests, historySearchTests, designTests, brandTests, dashboardTests, rpcListTests };
+// Демонстрація екрана ховає закладки й підказки; крапка камери з'являється й гасне.
+async function privacyUiTests(ctx) {
+  const w = [...ctx.windows].find(x => !x.incognito);
+  const prev = ctx.presenting;
+  ctx.bookmarkSet('https://privacy-ui.example/', 'Секретна закладка');
+  ctx.historyAdd('https://privacy-ui.example/page', 'Секретна історія');
+  try {
+    ctx.presenting = true;
+    w.closeSuggest();
+    w.sendState();
+    await sleep(300);
+    const ui = await w.chrome.executeJavaScript(`({
+      present: document.getElementById('present').hidden === false,
+      body: document.body.classList.contains('presenting'),
+      bm: document.getElementById('bookmarks').hidden === true,
+      vault: getComputedStyle(document.getElementById('vault')).display,
+      media: document.getElementById('media').hidden === true,
+    })`);
+    ok(ui.present && ui.body && ui.bm && ui.vault === 'none' && ui.media, 'presenting: позначка видна, закладки й кнопка паролів сховані, крапки камери ще немає');
+    ok(w.win.getTitle() === 'W3IR Browser', 'presenting: заголовок вікна без назви сторінки й профілю', w.win.getTitle());
+    const sg = ctx.suggest('privacy-ui');
+    ok(sg.length === 1 && sg[0].type !== 'history' && sg[0].type !== 'bookmark', 'presenting: підказки без історії й закладок');
+    const pal = w.paletteData('go');
+    ok(pal.history.length === 0 && pal.bookmarks.length === 0, 'presenting: палітра без історії й закладок');
+    ok(pal.tabs.every(t => t.title === 'Вкладка' && t.url === ''), 'presenting: палітра без назв і адрес вкладок');
+    ok(!pal.commands.some(c => c.cmd === 'devtools' || (c.cmd === 'openPage' && (c.arg === 'pdftools' || c.arg === 'passwords' || c.arg === 'history'))), 'presenting: палітра без інструментів, паролів та історії');
+    ok(await w.chrome.executeJavaScript(`document.querySelector('.tab .title').textContent === 'Вкладка' && !document.querySelector('.tab').title.includes('http')`), 'presenting: на панелі замість назви сторінки написано «Вкладка», без адреси в підказці');
+    w.noteMedia(w.active(), 7, { video: 1, audio: 0, display: 0 });
+    await sleep(250);
+    ok(await w.chrome.executeJavaScript(`document.getElementById('media').hidden === false && document.getElementById('media').title.includes('запис')`), 'media: червона крапка, поки вкладка тримає камеру');
+    w.exec('stopMedia');
+    await sleep(250);
+    ok(await w.chrome.executeJavaScript(`document.getElementById('media').hidden === true`), 'media: зупинка ховає крапку');
+    const tab = w.createTab('w3ir://settings', { activate: true });
+    await sleep(1200);
+    const preview = await tab.view.webContents.executeJavaScript(`w3ir.invoke('clear:preview', { range: 'hour' })`);
+    ok(preview && typeof preview.history === 'number' && typeof preview.downloads === 'number' && typeof preview.cacheBytes === 'number' && typeof preview.siteBytes === 'number', 'clear:preview повертає лічильники історії, завантажень, кешу й даних сайтів');
+    const bad = await tab.view.webContents.executeJavaScript(`w3ir.invoke('clear:preview', { range: 'nope' }).then(() => 'ok', () => 'err')`);
+    ok(bad === 'err', 'clear:preview відхиляє невідомий період');
+    w.closeTab(tab.id);
+  } finally {
+    ctx.presenting = !!prev;
+    try { ctx.bookmarkDelete('https://privacy-ui.example/'); } catch { /* немає */ }
+    try { ctx.places.removeUrl('https://privacy-ui.example/page'); } catch { /* немає */ }
+    w.sendState();
+  }
+}
+
+// Бічна панель: нотатка видно в списку, калькулятор стартує з нуля, демонстрація панель ховає.
+async function sidePanelTests(ctx) {
+  const w = [...ctx.windows].find(x => !x.incognito);
+  const made = ctx.notes.apply({ op: 'create', title: 'Секретна нотатка', text: 'не для екрана', url: '' });
+  ok(made.ok, 'notes: нотатка створюється локально');
+  const id = ctx.notes.items().find(n => n.title === 'Секретна нотатка').id;
+  const prev = ctx.presenting;
+  try {
+    w.exec('sideToggle', 'notes');
+    await sleep(250);
+    ok(await w.chrome.executeJavaScript(`document.getElementById('side').hidden === false && document.getElementById('notelist').textContent.includes('Секретна нотатка')`), 'side: панель приміток показує нотатку');
+    w.exec('sideToggle', 'tools');
+    await sleep(200);
+    ok(await w.chrome.executeJavaScript(`document.getElementById('toolpane').hidden === false && document.getElementById('calcdisp').textContent === '0'`), 'side: калькулятор відкривається з нуля');
+    ctx.presenting = true;
+    w.side = '';
+    w.layout();
+    w.sendState();
+    await sleep(200);
+    ok(await w.chrome.executeJavaScript(`document.getElementById('side').hidden === true && getComputedStyle(document.getElementById('notesbtn')).display === 'none'`), 'side: демонстрація ховає панель і кнопку');
+  } finally {
+    ctx.presenting = prev;
+    ctx.notes.apply({ op: 'move', id, box: 'trash' });
+    ctx.notes.apply({ op: 'purge', id });
+    w.side = '';
+    w.layout();
+    w.sendState();
+  }
+}
+
+module.exports = { productivityTests, smallScreenTests, ledgerBridgeTests, ipfsSchemeTests, darkTests, failoverTests, auditTests, webauthnTests, ipcPolicyTests, historySearchTests, designTests, brandTests, dashboardTests, rpcListTests, privacyUiTests, sidePanelTests };

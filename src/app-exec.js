@@ -6,6 +6,7 @@ const { HTML_URL } = require('./github');
 const { withTip } = require('./tips');
 const { NEWTAB, EXTERNAL_SCHEME } = require('./util');
 const pdf = require('./pdf');
+const { PRESENTING_PAGES } = require('./app-commands');
 const containers = require('./containers');
 
 const methods = {
@@ -33,6 +34,7 @@ const methods = {
         break;
       }
       case 'stashTabs': {
+        if (ctx.presenting) break;
         if (this.incognito || this.agent) { this.toast(tr('У приватному вікні набори вкладок не зберігаються')); break; }
         const unpinned = this.tabs.filter(x => !x.pinned);
         const list = unpinned.map(x => ({
@@ -57,7 +59,7 @@ const methods = {
         break;
       }
       case 'restoreStash': {
-        if (this.incognito || this.agent) break;
+        if (ctx.presenting || this.incognito || this.agent) break;
         const stash = (arg && arg.id) ? ctx.places.getStash(arg.id) : ctx.places.latestStash();
         if (!stash || !stash.tabs || !stash.tabs.length) {
           this.toast(tr('Немає збережених наборів'));
@@ -102,7 +104,10 @@ const methods = {
         this.focusUrlBar();
         break;
       }
-      case 'reopenClosed': { const c = this.closedStack.pop(); if (c) this.createTab(c.url, { container: c.container }); break; }
+      case 'reopenClosed': {
+        if (ctx.presenting) break;
+        const c = this.closedStack.pop(); if (c) this.createTab(c.url, { container: c.container }); break;
+      }
       case 'newContainerTab': if (!this.incognito && containers.valid(arg)) { const nt = this.createTab(NEWTAB, { container: arg }); if (nt) this.focusUrlBar(); } break;
       case 'openInContainer': {
         // той самий адрес у новій вкладці вибраного контейнера (arg.container === null — поза контейнером)
@@ -163,6 +168,7 @@ const methods = {
       case 'walletDecision': return this.decide(arg && arg.id, !!(arg && arg.approve), arg && arg.master, arg && typeof arg.choice === 'string' ? arg.choice : undefined, arg && typeof arg.choice2 === 'string' ? arg.choice2 : undefined);
       case 'explainTx': return this.explainTx(arg);
       case 'githubMenu':
+        if (ctx.presenting) { if (this.overlayType === 'github') this.closeOverlay(); break; }
         if (this.overlayType === 'github') this.closeOverlay();
         else {
           const [w, h] = this.win.getContentSize();
@@ -186,6 +192,7 @@ const methods = {
       case 'downloadUrl': if (wc && /^https:\/\//.test(String(arg))) wc.downloadURL(String(arg)); break;
       case 'externalUrl': if (EXTERNAL_SCHEME.test(String(arg))) this.openExternal(String(arg)); break;
       case 'vaultMenu':
+        if (ctx.presenting) { if (this.overlayType === 'vault') this.closeOverlay(); break; }
         if (this.overlayType === 'vault') this.closeOverlay();
         else {
           const [w, h] = this.win.getContentSize();
@@ -199,6 +206,7 @@ const methods = {
       case 'vaultFill': this.vaultFill(arg); break;
       case 'vaultSaveAnswer': this.saveAnswer(arg); break;
       case 'openPage': {
+        if (ctx.presenting && PRESENTING_PAGES.has(String(arg))) break;
         const url = 'w3ir://' + String(arg).replace(/[^a-z]/g, '');
         if (arg === 'assistant') this.assistantFrom = this.active(); // вкладка, яку помічник зможе прочитати за згодою
         if (arg === 'pdftools' && !String(this.tabUrl(this.active()) || '').startsWith('w3ir://')) this.pdfFrom = this.active(); // вкладка, яку можна зберегти в PDF із діапазоном
@@ -210,6 +218,33 @@ const methods = {
       case 'newWindow': ctx.openWindow({}); break;
       case 'openProfile': if (ctx.manager && ctx.manager.has(arg)) ctx.manager.open(arg); break;
       case 'newIncognito': ctx.openWindow({ incognito: true }); break;
+      case 'togglePresenting':
+        ctx.presenting = !ctx.presenting;
+        if (ctx.presenting) for (const win of ctx.windows) {
+          win.closeSuggest();
+          win.closeOverlay();
+          win.side = '';
+          win.layout();
+          try { const c = win.wc(); if (c) c.stopFindInPage('clearSelection'); } catch { /* ignore */ }
+          win.chrome.send('find-close');
+        }
+        ctx.pushAll();
+        break;
+      case 'stopMedia': this.stopMedia(); break;
+      case 'sideToggle': {
+        if (ctx.presenting || this.agent) break;
+        const next = arg === 'tools' ? 'tools' : 'notes';
+        this.side = this.side === next ? '' : next;
+        this.layout();
+        this.push();
+        break;
+      }
+      case 'notesOp': {
+        if (ctx.presenting || this.agent) return { ok: false, error: 'Зараз недоступно.' };
+        const r = ctx.notes.apply(arg || {});
+        this.push();
+        return r;
+      }
       case 'tabToWindow': {
         // Вкладку можна витягнути в нове вікно (меню, палітра, перетягування за межі панелі). Перезавантажується за адресою;
         // у приватних вікнах вимкнено: нове приватне вікно мало б інший тимчасовий сеанс (входи б зникли).
@@ -286,6 +321,7 @@ const methods = {
         break;
       }
       case 'devtools':
+        if (ctx.presenting) break;
         if (wc) {
           if (wc.debugger && wc.debugger.isAttached()) { try { wc.debugger.detach(); } catch { /* ignore */ } }
           wc.toggleDevTools();

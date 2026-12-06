@@ -321,7 +321,7 @@ function renderPalette(data) {
   root.onmousedown = (e) => { if (e.target === root) api.cmd('closeOverlay'); };
   const box = el('div', 'pal');
   const input = el('input');
-  input.placeholder = data.mode === 'tabs' ? 'Пошук по відкритих вкладках' : 'Вкладки, команди, закладки, історія — або введіть адресу чи запит';
+  input.placeholder = data.presenting ? t('Команди або адреса') : data.mode === 'tabs' ? 'Пошук по відкритих вкладках' : 'Вкладки, команди, закладки, історія — або введіть адресу чи запит';
   input.spellcheck = false;
   const list = el('div', 'plist');
   box.append(input, list);

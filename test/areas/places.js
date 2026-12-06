@@ -43,6 +43,15 @@ async function placesTests(ctx) {
   let threw = false;
   try { for (const q of ['"', '*', 'a"b', 'NEAR(', '-x', 'a OR', "'; DROP TABLE places;--", '()', '\\']) p.search(q); } catch { threw = true; }
   ok(!threw && p.placeCount() === 4, 'places: спеціальні символи запиту не ламають MATCH і не виконуються як SQL');
+  const aged = new Places(tmp('places-range'));
+  aged.addVisit('https://old.example/keep', 'Стара', now - 10 * DAY);
+  aged.addVisit('https://new.example/drop', 'Нова', now - 1000);
+  aged.saveBookmarks([{ url: 'https://keep.example/bm', title: 'Закладка', added: 1, mod: 1 }]);
+  ok(aged.countSince(now - DAY) === 1, 'places: countSince рахує лише візити новіші за межу');
+  ok(aged.clearSince(now - DAY) === 1 && aged.visitCount() === 1 && /old\.example/.test(aged.visits({})[0].url), 'places: clearSince прибирає візити за період і лишає старіші');
+  ok(aged.loadBookmarks().length === 1 && /keep\.example/.test(aged.loadBookmarks()[0].url), 'places: очищення історії не чіпає закладки');
+  ok(aged.clearSince(0) === 1 && aged.visitCount() === 0 && aged.loadBookmarks().length === 1, 'places: увесь період стирає історію й лишає закладки');
+  aged.close();
   ok(ftsQuery('  ') === null && ftsQuery('a-b c*') === '"a"* "b"* "c"*', 'places: запит FTS будується лише з літер і цифр');
   ok(p.search('iphone', { limit: 1 }).length === 1 && p.search('iphone', { exclude: new Set(['https://news.example/iphone']) }).length === 1, 'places: ліміт і виключення в підказках');
   ok(p.visits({ query: 'iphone купити' }).length === 1 && p.visits({ query: 'жодного такого' }).length === 0, 'places: пошук на сторінці історії за кількома словами');

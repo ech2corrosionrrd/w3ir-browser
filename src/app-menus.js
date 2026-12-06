@@ -110,6 +110,7 @@ const methods = {
 
   // Команди для сторінок репозиторіїв GitHub (з'являються в палітрі Ctrl+K)
   githubCommands() {
+    if (this.ctx.presenting) return [];
     const t = this.active();
     const url = t ? this.tabUrl(t) : '';
     const gr = githubRepo(url);

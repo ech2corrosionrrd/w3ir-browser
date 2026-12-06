@@ -110,6 +110,20 @@ class Downloads {
     if (!this.timer) this.timer = setTimeout(() => { this.timer = null; this.ctx.pushAll(); }, 300);
   }
 
+  countSince(since) {
+    const { keptDownloads } = require('./privacy-clean');
+    return this.store.data.length - keptDownloads(this.store.data, new Set(this.live.keys()), since).length;
+  }
+
+  // Прибирає записи списку за період. Файли на диску лишаються, живе завантаження не зникає з панелі.
+  clearSince(since) {
+    const { keptDownloads } = require('./privacy-clean');
+    const next = keptDownloads(this.store.data, new Set(this.live.keys()), since);
+    const removed = this.store.data.length - next.length;
+    if (removed > 0) { this.store.data = next; this.changed(true); }
+    return removed;
+  }
+
   summary() {
     let active = 0, total = 0, received = 0;
     for (const { rec } of this.live.values()) { active++; total += rec.total; received += rec.received; }

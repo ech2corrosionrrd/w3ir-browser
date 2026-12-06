@@ -41,5 +41,6 @@ module.exports = [
   { files: ['pages/markdown.js', 'pages/csv.js'], languageOptions: { ecmaVersion: 2023, sourceType: 'script', globals: { ...globals.browser, ...globals.node } }, rules },
   ...walletBlocks,
   { files: ['pages/common.js', 'pages/help-data.js'], languageOptions: { ecmaVersion: 2023, sourceType: 'script', globals: { ...globals.browser, t: 'readonly', LOCALE: 'readonly' } }, rules: { ...rules, 'no-unused-vars': 'off' } },
-  { files: ['ui/**/*.js'], languageOptions: { ecmaVersion: 2023, sourceType: 'script', globals: { ...globals.browser, api: 'readonly', t: 'readonly', LOCALE: 'readonly' } }, rules },
+  { files: ['ui/**/*.js'], languageOptions: { ecmaVersion: 2023, sourceType: 'script', globals: { ...globals.browser, api: 'readonly', t: 'readonly', LOCALE: 'readonly', w3irCalc: 'readonly', w3irUnits: 'readonly' } }, rules },
+  { files: ['ui/calc.js', 'ui/units.js'], languageOptions: { globals: { module: 'writable' } } },
 ];

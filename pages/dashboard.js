@@ -277,7 +277,8 @@ async function paintStorage(freedNow) {
       h('span', { class: 'k' }, 'Кеш сторінок і коду'), h('span', null, sizeText(r.cacheBytes)),
       h('span', { class: 'k' }, 'Дані сайтів'), h('span', null, sizeText(r.siteBytes))),
     h('div', { class: 'actions' }, btn, msg, h('a', { href: 'w3ir://settings' }, 'Керування даними сайтів')),
-    h('div', { class: 'foot' }, 'Очищується лише кеш: паролі, cookie та збережені дані сайтів не чіпаються.'));
+    h('div', { class: 'foot' }, 'Очищується лише кеш: паролі, cookie та збережені дані сайтів не чіпаються.'),
+    r.nudge ? h('div', { class: 'foot' }, 'Кеш більший за 200 МБ. Кнопка вище прибирає лише його.') : null);
   if (r.log.length) {
     const log = h('div', { class: 'log' });
     for (const e of r.log) log.append(h('div', { class: 'ln' }, h('span', { class: 't' }, clock(e.t)), t('Звільнено {0}', sizeText(e.freed))));

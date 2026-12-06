@@ -10,6 +10,7 @@ const appVaultUi = require('./app-vault-ui');
 const appMenus = require('./app-menus');
 const appExec = require('./app-exec');
 const glance = require('./glance');
+const mediaCapture = require('./media-capture');
 const { chromeIdentity } = require('./chrome-identity');
 const fs = require('fs');
 const path = require('path');
@@ -17,6 +18,7 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const ICON = path.join(ROOT, 'build', 'icon.png');
 const SIDEBAR_W = 240;
+const SIDE_W = 320;
 const VERTICAL_MIN_W = 720; // вужче — бічна панель забирає в адресного рядка майже всю ширину
 const { SLEEP_ENV } = tabSleep;
 let counter = 0;
@@ -58,6 +60,7 @@ class AppWindow {
     this.activeId = null;
     this.nextTabId = 1;
     this.chromeHeight = 118;
+    this.side = '';
     this.closedStack = [];
     this.htmlFullscreen = false;
     this.overlayType = null;
@@ -176,8 +179,9 @@ class AppWindow {
     const [w, h] = this.win.getContentSize();
     const top = this.htmlFullscreen ? 0 : this.chromeHeight;
     const left = this.htmlFullscreen || !this.vertical() ? 0 : SIDEBAR_W;
+    const right = this.htmlFullscreen || this.ctx.presenting || this.agent || !this.side ? 0 : SIDE_W;
     const t = this.active();
-    const area = { x: left, y: top, width: Math.max(0, w - left), height: Math.max(0, h - top) };
+    const area = { x: left, y: top, width: Math.max(0, w - left - right), height: Math.max(0, h - top) };
     const pair = this.htmlFullscreen ? null : this.splitPair();
     if (pair) {
       const gap = 6;
@@ -252,8 +256,12 @@ class AppWindow {
         };
       }),
       splitGeom: this.htmlFullscreen ? null : this.splitGeom || null,
-      bookmarked: !!curUrl && bookmarks.some(b => b.url === curUrl),
-      bookmarks: cfg.showBookmarksBar ? bookmarks.slice(0, 40) : [],
+      bookmarked: !!curUrl && !ctx.presenting && bookmarks.some(b => b.url === curUrl),
+      bookmarks: cfg.showBookmarksBar && !ctx.presenting ? bookmarks.slice(0, 40) : [],
+      presenting: !!ctx.presenting,
+      side: ctx.presenting || this.agent ? '' : (this.side || ''),
+      notes: !ctx.presenting && !this.agent && this.side === 'notes' ? ctx.notes.items().map(n => ({ id: n.id, title: n.title, text: n.text, url: n.url, box: n.box, updated: n.updated })) : [],
+      media: this.mediaSummary(),
       groups: this.groupList(),
       adblock: cfg.adblock,
       engine: !!ctx.blocker,
@@ -268,11 +276,14 @@ class AppWindow {
     };
     this.chrome.send('state', state);
     // Екран із паролями не потрапляє в скріншоти та запис екрана
-    const protect = curUrl.startsWith('w3ir://passwords') || curUrl.startsWith('w3ir://wallet') || this.overlayType === 'vault' || this.overlayType === 'approve';
+    const protect = curUrl.startsWith('w3ir://passwords') || curUrl.startsWith('w3ir://wallet') || this.overlayType === 'vault' || this.overlayType === 'approve'
+      || (ctx.presenting && /^w3ir:\/\/(history|bookmarks|downloads|profiles|dashboard|pdftools|import|assistant)/.test(curUrl));
     if (protect !== this.protected) { this.protected = protect; try { this.win.setContentProtection(protect); } catch {} }
     const at = a ? state.tabs.find(t => t.id === a.id) : null;
     const prof = ctx.profile();
-    this.win.setTitle((at && at.title ? at.title + ' — ' : '') + 'W3IR Browser' + (prof.id !== 'default' ? ` [${prof.name}]` : '') + (this.agent ? ' (Керує ШІ)' : this.incognito ? ' (Інкогніто)' : ''));
+    const pageTitle = ctx.presenting ? '' : (at && at.title ? at.title + ' — ' : '');
+    const profileTitle = ctx.presenting || prof.id === 'default' ? '' : ` [${prof.name}]`;
+    this.win.setTitle(pageTitle + 'W3IR Browser' + profileTitle + (this.agent ? ' (Керує ШІ)' : this.incognito ? ' (Інкогніто)' : ''));
   }
 
   // ---------- вкладки ----------
@@ -344,7 +355,7 @@ class AppWindow {
     });
     wc.on('page-favicon-updated', (e, favicons) => { if (!tab.sleep) { tab.favicon = favicons[0] || ''; push(); } });
     wc.on('did-start-navigation', (d) => {
-      if (d.isMainFrame && !d.isSameDocument) { tab.blocked = 0; tab.darkKey = null; }
+      if (d.isMainFrame && !d.isSameDocument) { tab.blocked = 0; tab.darkKey = null; tab.mediaFrames = new Map(); }
     });
     wc.on('dom-ready', () => { if (!tab.sleep) this.applyDark(tab); });
     chromeIdentity(wc);
@@ -732,6 +743,6 @@ class AppWindow {
   }
 }
 
-Object.assign(AppWindow.prototype, tabGroups.methods, splitView.methods, aiTabs.methods, tabSleep.methods, appCommands.methods, appVaultUi.methods, appMenus.methods, appExec.methods, glance.methods);
+Object.assign(AppWindow.prototype, tabGroups.methods, splitView.methods, aiTabs.methods, tabSleep.methods, appCommands.methods, appVaultUi.methods, appMenus.methods, appExec.methods, glance.methods, mediaCapture.methods);
 
 module.exports = { AppWindow, SIDEBAR_W };

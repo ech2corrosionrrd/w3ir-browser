@@ -182,7 +182,7 @@ const POLICY = {
 // Окремі команди без групи: назва → сторінки
 const PAGE_ONLY = {
   'support:info': ['settings', 'help'], 'settings:get': ['settings', 'help'], 'settings:set': ['settings'], defaultbrowser: ['settings'],
-  'ext:add': ['settings'], 'ext:remove': ['settings'], clear: ['settings'],
+  'ext:add': ['settings'], 'ext:remove': ['settings'], clear: ['settings'], 'clear:preview': ['settings'],
   'reader:get': ['reader'], 'reader:translate': ['reader'], 'reader:summarize': ['reader'], 'doc:get': ['doc'], 'doc:print': ['doc'], 'doc:savePdf': ['doc'], resolve: ['newtab'], topsites: ['newtab'], startinfo: ['newtab'],
   'history:get': ['history'], 'history:remove': ['history'], 'history:clear': ['history'],
   'bookmarks:get': ['bookmarks'], 'bookmarks:remove': ['bookmarks'],
@@ -301,6 +301,22 @@ function registerIpc(resolve) {
     if (!data || typeof data.password !== 'string' || typeof data.username !== 'string') return;
     if (!data.password || data.password.length > 1024 || data.username.length > 512) return;
     entry.win.offerSave(entry.tab, { username: data.username, password: data.password }, e.senderFrame.url);
+  });
+
+  // Стан камери, мікрофона й запису екрана з preload вкладки (сторінка ipc не має).
+  ipcMain.on('media:state', (e, data) => {
+    const ctx = resolve(e.sender);
+    if (!ctx) return;
+    const entry = ctx.entryFor(e.sender);
+    if (!entry || !entry.tab) return;
+    const { clampCount } = require('./media-watch');
+    const counts = {
+      video: clampCount(data && data.video),
+      audio: clampCount(data && data.audio),
+      display: clampCount(data && data.display),
+    };
+    const frameId = e.senderFrame && e.senderFrame.routingId != null ? e.senderFrame.routingId : 0;
+    entry.win.noteMedia(entry.tab, frameId, counts);
   });
 
   // WebAuthn недоступний у цій збірці: показуємо підказку (не частіше, ніж раз на 30 с на вікно)
@@ -510,13 +526,29 @@ function registerIpc(resolve) {
       }
       case 'downloads:get': return ctx.downloads.list();
       case 'downloads:action': ctx.downloads.action(arg.id, arg.action, entry.win); return true;
+      case 'clear:preview':
       case 'clear': {
-        const ses = entry.win.ses;
-        if (arg.history) ctx.places.clear();
-        const all = [ses, ...(entry.win.incognito ? [] : ctx.containerSessions.values())];
-        if (arg.cookies) for (const s of all) await s.clearStorageData();
-        if (arg.cache) for (const s of all) await s.clearCache();
-        return true;
+        const { sinceFor, sessionList, measureSessions, clearSessionData } = require('./privacy-clean');
+        const since = sinceFor((arg && arg.range) || 'all');
+        if (since == null) throw new Error('Невідомий період');
+        const sessions = sessionList(ctx, entry.win);
+        const { measureStorage } = require('./dashboard');
+        if (name === 'clear:preview') {
+          const measured = await measureSessions(sessions, measureStorage);
+          return { history: ctx.places.countSince(since), downloads: ctx.downloads.countSince(since), cacheBytes: measured.cache, siteBytes: measured.site };
+        }
+        const wantCache = !!arg.cache;
+        const wantSites = !!arg.cookies;
+        const before = (wantCache || wantSites) ? await measureSessions(sessions, measureStorage) : null;
+        const history = arg.history ? ctx.places.clearSince(since) : 0;
+        const downloads = arg.downloads ? ctx.downloads.clearSince(since) : 0;
+        for (const s of sessions) await clearSessionData(s, { cache: wantCache, cookies: wantSites });
+        let freed = 0;
+        if (before) {
+          const after = await measureSessions(sessions, measureStorage);
+          freed = Math.max(0, (before.cache + before.site) - (after.cache + after.site));
+        }
+        return { history, downloads, freed };
       }
       default: throw new Error('unknown');
     }

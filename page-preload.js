@@ -550,6 +550,67 @@ function setupWeb3AndProtection() {
   }
 }
 
+// Камера, мікрофон і запис екрана. Код збігається з src/media-watch.js (preload у sandbox не може його require).
+function acceptMediaEvent(detail, token) {
+  const n = (x) => { x = Number(x); return Number.isInteger(x) && x > 0 && x <= 32 ? x : 0; };
+  if (!detail || typeof detail !== 'object' || token == null || detail.token !== token) return null;
+  return { video: n(detail.video), audio: n(detail.audio), display: n(detail.display) };
+}
+
+function installMediaWatch(token) {
+  const md = navigator.mediaDevices;
+  if (!md || token == null) return;
+  const tracks = new Set();
+  const displayTracks = new WeakSet();
+  const recount = () => {
+    let video = 0;
+    let audio = 0;
+    let display = 0;
+    for (const t of tracks) {
+      if (!t || t.readyState === 'ended') { tracks.delete(t); continue; }
+      if (displayTracks.has(t)) display++;
+      else if (t.kind === 'audio') audio++;
+      else video++;
+    }
+    window.dispatchEvent(new CustomEvent('__w3ir_media', { detail: { token, video, audio, display } }));
+  };
+  const watch = (stream, display) => {
+    if (!stream || typeof stream.getTracks !== 'function') return;
+    for (const t of stream.getTracks()) {
+      if (display) displayTracks.add(t);
+      tracks.add(t);
+      t.addEventListener('ended', recount);
+    }
+    recount();
+  };
+  const wrap = (name, display) => {
+    const orig = md[name];
+    if (typeof orig !== 'function') return;
+    md[name] = function () {
+      return Promise.resolve(orig.apply(md, arguments)).then((stream) => { watch(stream, display); return stream; });
+    };
+  };
+  wrap('getUserMedia', false);
+  wrap('getDisplayMedia', true);
+  window.addEventListener('__w3ir_media_halt', () => {
+    for (const t of tracks) { try { t.stop(); } catch { /* доріжка вже зупинена */ } }
+    tracks.clear();
+    recount();
+  });
+}
+
+function setupMediaWatch() {
+  const p = location.protocol;
+  if (p !== 'https:' && p !== 'http:') return;
+  const token = (crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now());
+  try { contextBridge.executeInMainWorld({ func: installMediaWatch, args: [token] }); } catch { return; }
+  window.addEventListener('__w3ir_media', (e) => {
+    const counts = acceptMediaEvent(e.detail, token);
+    if (!counts) return;
+    ipcRenderer.send('media:state', counts);
+  });
+}
+
 // ============================================================================
 // ЗАПУСК УСІХ ПІДСИСТЕМ З ІЗОЛЯЦІЄЮ ПОМИЛОК
 // ============================================================================
@@ -557,3 +618,4 @@ safeRun('w3ir-internal', setupInternalApi);
 safeRun('webauthn-shim', setupWebAuthnShim);
 safeRun('password-vault', setupPasswordManager);
 safeRun('web3-and-shield', setupWeb3AndProtection);
+safeRun('media-watch', setupMediaWatch);

@@ -18,14 +18,38 @@ async function main() {
     return h('div', { class: 'row', title: desc || title }, h('div', null, h('div', null, title), desc && h('div', { class: 'd' }, desc)), i);
   };
 
-  const cookies = h('input', { type: 'checkbox', checked: true });
-  const cache = h('input', { type: 'checkbox', checked: true });
+  const range = h('select', {}, [
+    ['hour', 'Остання година'],
+    ['day', 'Остання доба'],
+    ['week', 'Останній тиждень'],
+    ['month', 'Останні 4 тижні'],
+    ['all', 'Увесь час'],
+  ].map(([v, label]) => h('option', { value: v, selected: v === 'all' }, label)));
   const hist = h('input', { type: 'checkbox', checked: true });
+  const downs = h('input', { type: 'checkbox', checked: false });
+  const cookies = h('input', { type: 'checkbox', checked: false });
+  const cache = h('input', { type: 'checkbox', checked: false });
+  const preview = h('div', { class: 'd' }, 'Рахуємо, що буде стерто…');
   const status = h('span', { class: 'note' });
+  const loadPreview = async () => {
+    try {
+      const p = await w3ir.invoke('clear:preview', { range: range.value });
+      preview.textContent = t('За період: {0} записів історії, {1} у списку завантажень. Кеш {2}, дані сайтів {3}. Кеш і дані сайтів стираються повністю.', p.history, p.downloads, fmtBytes(p.cacheBytes), fmtBytes(p.siteBytes));
+    } catch { preview.textContent = 'Не вдалося порахувати обсяг.'; }
+  };
+  range.addEventListener('change', loadPreview);
   const clear = h('button', { class: 'danger', onclick: async () => {
-    await w3ir.invoke('clear', { cookies: cookies.checked, cache: cache.checked, history: hist.checked });
-    status.textContent = ' Готово.';
+    if (!hist.checked && !downs.checked && !cookies.checked && !cache.checked) { status.textContent = 'Нічого не вибрано.'; return; }
+    if (!confirm('Очистити вибрані дані? Цю дію не можна скасувати. Паролі, гаманець і закладки лишаться.')) return;
+    clear.disabled = true;
+    try {
+      const r = await w3ir.invoke('clear', { history: hist.checked, downloads: downs.checked, cookies: cookies.checked, cache: cache.checked, range: range.value });
+      status.textContent = t('Готово: записів історії {0}, у списку завантажень {1}.', r.history || 0, r.downloads || 0);
+      await loadPreview();
+    } catch { status.textContent = 'Не вдалося очистити.'; }
+    finally { clear.disabled = false; }
   } }, 'Очистити');
+  loadPreview();
 
   const extBox = h('div', { class: 'list' });
   const renderExt = (items) => {
@@ -523,18 +547,26 @@ async function main() {
       ['experimental', 'Розширення Chrome', 'Сумісність часткова.'],
       ['experimental', 'Ledger (EVM)', 'Перевірено лише на імітованому пристрої; починайте з малої суми.'],
       ['beta', 'Швидкий перегляд (Glance) і Tab Stash', 'Нові функції: повідомляйте про проблеми.'],
+      ['beta', 'Демонстрація екрана', 'Ховає закладки, назви вкладок, підказки, профіль, паролі й інструменти, поки ви ділитеся екраном.'],
+      ['beta', 'Очищення за період', 'Історія й список завантажень — за вибраний час. Кеш і дані сайтів стираються повністю.'],
+      ['beta', 'Індикатор камери', 'Червона крапка, поки сайт тримає камеру, мікрофон або запис екрана.'],
+      ['beta', 'Примітки й інструменти', 'Нотатки лише на цьому комп’ютері. Калькулятор, таймер і одиниці працюють без мережі.'],
       ['beta', 'Вимкнення JavaScript і кадрів для сайту', 'Без скриптів частина сайтів не працює.'],
       ['experimental', 'Arweave Wallet для сайтів', 'Вимкнено, доки не увімкнено в розділі «Гаманець». Лише підпис даних; транзакції не підтримуються.'],
     ].map(([level, name, note]) => h('div', { class: 'row' },
       h('div', null, h('div', null, name), note && h('div', { class: 'd' }, note)),
       h('span', { class: 'maturity ' + level }, { stable: 'Стабільна', beta: 'Бета', experimental: 'Експериментальна' }[level])))),
     h('h2', { id: 'sec-clear' }, 'Очистити дані перегляду'),
-    h('div', { class: 'list' }, h('div', { class: 'row' },
-      h('div', null,
+    h('div', { class: 'list' },
+      h('div', { class: 'row' }, h('div', null, h('div', null, 'Період'), h('div', { class: 'd' }, 'Історія й список завантажень — лише за цей час. Кеш і дані сайтів стираються повністю, бо рушій не вміє прибрати їх за датою.')), range),
+      h('div', { class: 'row' }, h('div', null,
         h('label', null, hist, ' Історія'), ' ',
+        h('label', null, downs, ' Список завантажень'), ' ',
         h('label', null, cookies, ' Cookie та дані сайтів'), ' ',
-        h('label', null, cache, ' Кеш')),
-      h('div', null, clear, status))),
+        h('label', null, cache, ' Кеш'),
+        preview),
+      h('div', null, clear, status)),
+      h('div', { class: 'row' }, h('div', { class: 'd' }, 'Файли завантажень на диску, паролі, гаманець і закладки це очищення не чіпає.'))),
     h('p', { id: 'sec-foot', class: 'note' }, `W3IR Browser ${version} · на основі Chromium/Electron`));
   if (location.hash && location.hash.length > 1) {
     const tab = secToTab[location.hash.slice(1)];

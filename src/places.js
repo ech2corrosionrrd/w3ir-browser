@@ -262,6 +262,26 @@ class Places {
     this._bump();
   }
 
+  // since <= 0 — уся історія. Закладки в цій таблиці не лежать і не чіпаються.
+  countSince(since) {
+    since = Number(since) || 0;
+    if (since <= 0) return this.visitCount();
+    return Number(this.db.prepare('SELECT count(*) AS n FROM visits WHERE time >= ?').get(since).n) || 0;
+  }
+
+  clearSince(since) {
+    since = Number(since) || 0;
+    if (since <= 0) {
+      const n = this.visitCount();
+      this.clear();
+      return n;
+    }
+    const ids = this.db.prepare('SELECT id FROM visits WHERE time >= ?').all(since).map(r => r.id);
+    if (!ids.length) return 0;
+    this.tx(() => { for (const id of ids) this._removeVisitRow(id); });
+    return ids.length;
+  }
+
   visitCount() { return this.st.visitTotal.get().n; }
   placeCount() { return this.st.placeTotal.get().n; }
 

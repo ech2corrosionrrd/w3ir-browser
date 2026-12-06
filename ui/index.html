@@ -14,6 +14,7 @@
       <button id="newtab" title="Нова вкладка (Ctrl+T) — або двічі клікніть по порожньому місцю панелі вкладок">+</button>
       <button id="sleepall" title="Приспати всі неактивні вкладки, щоб звільнити пам’ять (закріплені, з відео та з незбереженим введенням не чіпаються)" aria-label="Приспати неактивні вкладки">⚡</button>
       <span id="incog" hidden title="Приватне вікно: історія, cookie та паролі не зберігаються і стираються після закриття">Інкогніто</span>
+      <button id="present" hidden type="button" title="Демонстрація екрана увімкнена: закладки, назви вкладок, підказки, профіль, паролі й інструменти сховані. Клік вимикає.">Демонстрація</button>
       <button id="profile" hidden title="Поточний профіль. Клік — керування профілями"></button>
     </div>
     <div id="toolbar">
@@ -32,8 +33,11 @@
       <button id="mcpon" hidden title="Керування браузером ШІ (MCP) увімкнено. Клік — налаштування">MCP</button>
       <button id="copilot" hidden title="Локальний ШІ-помічник: працює на вашому комп’ютері, дані нікуди не надсилаються">✦ Помічник</button>
       <button id="vault" title="Менеджер паролів: автозаповнення та збережені паролі">🔑</button>
+      <button id="media" hidden type="button" title="Сайт використовує камеру, мікрофон або запис екрана. Клік зупиняє запис і забирає збережений дозвіл.">●</button>
       <button id="shield" title="Блокування реклами й трекерів: клік вмикає чи вимикає">🛡</button>
       <button id="dl" title="Завантаження (Ctrl+J): прогрес, пауза, відкриття файлів">⬇</button>
+      <button id="notesbtn" title="Примітки: нотатки лише на цьому комп’ютері">✎</button>
+      <button id="toolsbtn" title="Інструменти: калькулятор, таймер і одиниці, без мережі">🧰</button>
       <button id="menu" title="Головне меню: вікна, закладки, історія, масштаб, налаштування, довідка (F1)">⋮</button>
     </div>
     <div id="savebar" hidden>
@@ -54,7 +58,72 @@
   <div id="splitbar" hidden title="Перетягніть, щоб змінити ширину панелей (подвійний клік — 50/50)"></div>
   <div id="splitghost" hidden><div id="sgl"></div><div id="sgr"></div></div>
   <div id="toast" hidden></div>
+  <div id="side" hidden>
+    <div class="sidehead">
+      <span id="sidetitle">Примітки</span>
+      <button id="sideclose" title="Закрити панель">✕</button>
+    </div>
+    <div id="notepane">
+      <div class="sideboxes">
+        <button type="button" data-box="notes">Примітки</button>
+        <button type="button" data-box="archive">Архів</button>
+        <button type="button" data-box="trash">Сміття</button>
+      </div>
+      <input id="noteq" type="text" placeholder="Пошук у нотатках" spellcheck="false">
+      <button id="notenew" type="button">Створити нотатку</button>
+      <div id="noteform" hidden>
+        <input id="notetitle" type="text" placeholder="Заголовок" maxlength="200" spellcheck="true">
+        <textarea id="notetext" placeholder="Текст нотатки" maxlength="8000"></textarea>
+        <label class="notecheck"><input id="noteurl" type="checkbox"> Додати адресу цієї сторінки</label>
+        <span id="noteerr" class="sideempty"></span>
+        <div class="noterow">
+          <button id="notesave" type="button" class="primary">Зберегти</button>
+          <button id="notecancel" type="button">Скасувати</button>
+        </div>
+      </div>
+      <div id="notelist"></div>
+      <button id="noteempty" type="button" hidden>Очистити смітник</button>
+    </div>
+    <div id="toolpane" hidden>
+      <div class="sideboxes" id="tooltabs">
+        <button type="button" data-tool="calc">Калькулятор</button>
+        <button type="button" data-tool="timer">Таймер</button>
+        <button type="button" data-tool="units">Одиниці</button>
+      </div>
+      <div id="toolcalc">
+        <div id="calcdisp">0</div>
+        <div id="calckeys"></div>
+      </div>
+      <div id="tooltimer" hidden>
+        <div id="timerdisp">05:00</div>
+        <div class="noterow">
+          <button type="button" id="timerstart">Старт</button>
+          <button type="button" id="timerpause">Пауза</button>
+          <button type="button" id="timerreset">Скинути</button>
+        </div>
+        <p id="timerdone" class="sidedone" hidden>Час вийшов</p>
+      </div>
+      <div id="toolunits" hidden>
+        <div class="noterow">
+          <input id="unitval" type="text" inputmode="decimal" value="1" spellcheck="false">
+          <select id="unitkind">
+            <option value="length">Довжина</option>
+            <option value="mass">Маса</option>
+            <option value="temp">Температура</option>
+          </select>
+        </div>
+        <div class="noterow">
+          <select id="unitfrom"></select>
+          <span>→</span>
+          <select id="unitto"></select>
+        </div>
+        <div id="unitout">1</div>
+      </div>
+    </div>
+  </div>
   <script src="i18n.js"></script>
+  <script src="calc.js"></script>
+  <script src="units.js"></script>
   <script src="renderer.js"></script>
 </body>
 </html>
