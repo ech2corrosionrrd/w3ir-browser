@@ -332,6 +332,14 @@ async function agentTests(ctx) {
   r = await call('browser_open', { url: altHost });
   ok(!r.isError && asked.length === n0 && agent.allowed.has('localhost'), 'agent: auto — новий сайт у вікні агента без запиту');
   if (!r.isError) await call('browser_close', { tab: JSON.parse(txt(r)).tab });
+  // auto при спільній вкладці: автоматично дозволений сайт і введення тексту знову потребують згоди
+  agent.shares.set(-1, { id: -1, site: 'fake', mode: 'read', until: Date.now() + 60000, win: { win: { isDestroyed: () => true }, tabs: [] }, tab: null });
+  n0 = asked.length;
+  r = await call('browser_open', { url: altHost });
+  ok(r.isError && asked.length === n0 + 1 && /відхилив/.test(txt(r)), 'agent: auto — при спільній вкладці автоматично дозволений сайт знову питає');
+  r = await call('browser_type', { ref: bQ.ref, text: 'секрет', tab: tabId });
+  ok(r.isError && asked.length === n0 + 2 && /відхилив цю дію/.test(txt(r)), 'agent: auto — при спільній вкладці введення тексту у вікні агента питає');
+  agent.shares.delete(-1);
   agent.allowed.delete('localhost');
   agent.setConfirm('off'); answer = wasAnswer;
   await tabObj.view.webContents.executeJavaScript(`document.getElementById('cover').style.display='block'`);

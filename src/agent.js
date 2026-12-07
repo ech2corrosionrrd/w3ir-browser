@@ -323,6 +323,7 @@ class Agent {
     this.error = '';
     this.win = null;
     this.allowed = new Set();
+    this.autoAllowed = new Set(); // сайти, дозволені режимом auto без запиту (підмножина allowed)
     this.queue = Promise.resolve();
     this.shares = new Map();
     this.nextShare = SHARE_BASE;
@@ -452,6 +453,9 @@ class Agent {
   }
 
   confirmMode() { return CONFIRM_MODES.includes(this.state.confirmActions) ? this.state.confirmActions : 'risky'; }
+  // auto при спільних вкладках: у власному вікні агента підтверджується кожна дія, зокрема введення тексту,
+  // щоб дані зі спільної вкладки не потрапили на сторінку, відкриту без згоди
+  autoSharing() { return this.confirmMode() === 'auto' && this.shares.size > 0; }
 
   setConfirm(mode) {
     if (!CONFIRM_MODES.includes(mode)) throw new Error('Невідомий режим підтверджень.');
@@ -464,7 +468,7 @@ class Agent {
   // Підтвердження дії з наслідками в довіреному вікні. Повертає true, якщо підтверджувати не треба або користувач згодився.
   // share — спільна вкладка користувача: там підтверджується кожна дія незалежно від режиму.
   async confirmAction(w, tab, kind, info, what, share = null) {
-    if (!needsConfirm(confirmModeFor(this.confirmMode(), share), kind, info)) return true;
+    if (!needsConfirm(confirmModeFor(this.autoSharing() ? 'all' : this.confirmMode(), share), kind, info)) return true;
     let site = '';
     try { site = new URL(tab.view.webContents.getURL()).hostname; } catch { /* порожньо */ }
     const el = clean(guard.sanitize(info.label || '').text, 80);
@@ -532,7 +536,7 @@ class Agent {
 
   closeWindow() {
     const w = this.liveWin();
-    this.allowed.clear();
+    this.allowed.clear(); this.autoAllowed.clear();
     this.win = null;
     if (w) { try { w.win.destroy(); } catch { /* ignore */ } }
   }
@@ -627,11 +631,11 @@ class Agent {
   async ensureWindow() {
     let w = this.liveWin();
     if (w) return w;
-    this.allowed.clear();
+    this.allowed.clear(); this.autoAllowed.clear();
     w = this.ctx.openWindow({ incognito: true, agent: true, urls: ['about:blank'] });
     this.win = w;
     await new Promise((resolve) => { const t = setInterval(() => { if (w.tabs.length) { clearInterval(t); resolve(); } }, 50); setTimeout(() => { clearInterval(t); resolve(); }, 8000); });
-    w.win.on('closed', () => { if (this.win === w) { this.win = null; this.allowed.clear(); this.onChange(); } });
+    w.win.on('closed', () => { if (this.win === w) { this.win = null; this.allowed.clear(); this.autoAllowed.clear(); this.onChange(); } });
     this.log('window', 'відкрито вікно агента');
     this.onChange();
     return w;
@@ -820,13 +824,19 @@ class Agent {
   }
 
   // Підтвердження нового сайту користувачем у довіреному вікні (set — сайти цього сеансу або цієї спільної вкладки)
+  // Чи вже дозволено сайт: дозвіл режиму auto не діє, поки є спільні вкладки (дані з них не мають піти на такий сайт без згоди)
+  siteAllowed(set, key) {
+    return set.has(key) && !(set === this.allowed && this.shares.size > 0 && this.autoAllowed.has(key));
+  }
+
   async ensureSite(w, host, why, set = this.allowed) {
     const key = siteKey(host);
-    if (set.has(key)) return true;
+    if (this.siteAllowed(set, key)) return true;
     if (await this.resolvesToPrivate(host)) { this.log('block-dns', key); throw new Error('Адреса сайту через DNS вказує на локальну чи приватну мережу: відкриття заборонено.'); }
     if (set.size >= MAX_SITES) throw new Error('Досягнуто ліміт сайтів за сеанс. Закрийте вікно агента, щоб почати новий сеанс.');
     if (!siteNeedsApproval(this.confirmMode(), set === this.allowed, this.shares.size > 0)) {
       set.add(key);
+      this.autoAllowed.add(key);
       this.log('auto-allow', key);
       this.onChange();
       return true;
@@ -838,6 +848,7 @@ class Agent {
     });
     if (!r.approved) { this.log('deny', key); return false; }
     set.add(key);
+    if (set === this.allowed) this.autoAllowed.delete(key);
     this.log('allow', key);
     this.onChange();
     return true;
@@ -848,7 +859,7 @@ class Agent {
     if (/^w3ir:\/\/(warning|error)(\/|\?|$)/i.test(url)) return true; // сторінки захисту браузера
     const c = checkUrl(url, this.allowLocal);
     if (!c.ok) { this.log('block', clean(url, 80)); return false; }
-    if (this.allowed.has(siteKey(c.host))) return true;
+    if (this.siteAllowed(this.allowed, siteKey(c.host))) return true;
     // невідомий сайт: блокуємо перехід, питаємо користувача і за згодою повторюємо
     this.ensureSite(w, c.host, kind === 'popup' ? 'нове вікно зі сторінки' : 'перехід зі сторінки').then((yes) => {
       if (yes && !w.win.isDestroyed()) {
@@ -997,7 +1008,7 @@ class Agent {
         if (p.error) return text(p.error, true);
         if (p.sensitive) return text('У поля паролів, платіжних карток і одноразових кодів агент вводити не може: користувач заповнює їх сам.', true);
         if (!p.typable || p.disabled) return text('У цей елемент вводити текст не можна.', true);
-        if ((a.submit || share) && !(await this.confirmAction(w, tab, a.submit ? 'submit' : 'type', p, a.submit ? 'ввести текст і відправити форму' : 'ввести текст', share))) return text(DENIED_ACTION, true);
+        if ((a.submit || share || this.autoSharing()) && !(await this.confirmAction(w, tab, a.submit ? 'submit' : 'type', p, a.submit ? 'ввести текст і відправити форму' : 'ввести текст', share))) return text(DENIED_ACTION, true);
         activate();
         const picker = p.tag === 'input' && PICKER_FORMAT[p.type];
         if (picker) {
