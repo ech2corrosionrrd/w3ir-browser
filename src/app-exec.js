@@ -4,7 +4,7 @@ const { clipboard, dialog, app } = require('electron');
 const { t: tr } = require('./i18n');
 const { HTML_URL } = require('./github');
 const { withTip } = require('./tips');
-const { NEWTAB, EXTERNAL_SCHEME } = require('./util');
+const { NEWTAB, EXTERNAL_SCHEME, isServicePage } = require('./util');
 const pdf = require('./pdf');
 const { PRESENTING_PAGES } = require('./app-commands');
 const containers = require('./containers');
@@ -208,6 +208,7 @@ const methods = {
       case 'openPage': {
         if (ctx.presenting && PRESENTING_PAGES.has(String(arg))) break;
         const url = 'w3ir://' + String(arg).replace(/[^a-z]/g, '');
+        if (isServicePage(url)) break;
         if (arg === 'assistant') this.assistantFrom = this.active(); // вкладка, яку помічник зможе прочитати за згодою
         if (arg === 'pdftools' && !String(this.tabUrl(this.active()) || '').startsWith('w3ir://')) this.pdfFrom = this.active(); // вкладка, яку можна зберегти в PDF із діапазоном
         const existing = this.tabs.find(x => !x.sleep && x.view.webContents.getURL().startsWith(url));

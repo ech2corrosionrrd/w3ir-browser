@@ -38,12 +38,13 @@ const SHARE_MS = 30 * 60 * 1000;
 const WORLD = 7001; // ізольований світ для читання/дій на сторінці (недоступний скриптам сторінки)
 const PROTOCOLS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 const DENIED_ACTION = 'Користувач відхилив цю дію. Не повторюйте її без нового прохання.';
-const CONFIRM_MODES = ['off', 'risky', 'all'];
+// auto — як off, але без підтвердження нових сайтів у власному тимчасовому вікні агента (спільних вкладок не стосується)
+const CONFIRM_MODES = ['off', 'risky', 'all', 'auto'];
 // Підписи елементів, дія з якими має наслідки (купівля, відправлення, видалення, переказ, підписка, підтвердження)
 const RISKY_LABEL = /(купи|оплат|замов|видал|стер|надісл|відправ|перевод|переказ|підтверд|підпис|оформ|вхід|увійти|зареєстр|buy|pay|purchase|order|checkout|delete|remove|erase|send|submit|transfer|confirm|subscribe|sign\s?in|log\s?in|sign\s?up|register|donate|place)/i;
 // Чи потребує дія підтвердження за режимом. kind: 'click' | 'submit' (введення з відправленням) | 'press' | 'select'
 function needsConfirm(mode, kind, info = {}) {
-  if (mode === 'off') return false;
+  if (mode === 'off' || mode === 'auto') return false;
   if (mode === 'all') return true;
   if (kind === 'submit') return true;
   if (kind === 'press') return !!info.inForm;
@@ -52,6 +53,9 @@ function needsConfirm(mode, kind, info = {}) {
 }
 // Режим для конкретної дії: у спільній вкладці (діє у сеансі користувача) — завжди «all», в окремому вікні агента — з налаштувань
 function confirmModeFor(mode, share) { return share ? 'all' : mode; }
+// Чи питати про новий сайт: без запиту лише в режимі auto, у власному вікні агента і поки немає спільних вкладок
+// (інакше дані зі спільної вкладки могли б непомітно піти на сторонній сайт)
+function siteNeedsApproval(mode, ownWindow, sharing = false) { return !(mode === 'auto' && ownWindow && !sharing); }
 // Автовимкнення сервера MCP після простою: варіанти в годинах (0 — ніколи), типово 2 год
 const AUTO_OFF_HOURS = [0, 1, 2, 4, 8, 24];
 const AUTO_OFF_DEFAULT = 2;
@@ -147,7 +151,7 @@ const SNAPSHOT_JS = `(() => {
   // і не з innerText <select> (там склеєні всі пункти).
   const isField = (el, tag, type) => tag === 'textarea' || tag === 'select' || tag === 'input' && !['submit','button','reset','image'].includes(type);
   const nm = (el, tag, type) => (el.getAttribute('aria-label') || el.labels && el.labels[0] && el.labels[0].innerText || (isField(el, tag, type)
-    ? el.placeholder || el.title || el.getAttribute('name')
+    ? el.placeholder || el.title || el.getAttribute('name') || el.id
     : el.innerText || el.value || el.title || el.alt) || '').toString();
   for (const el of document.querySelectorAll(SEL)) {
     if (out.length >= 150) break;
@@ -162,7 +166,11 @@ const SNAPSHOT_JS = `(() => {
     if (el.disabled) o.disabled = true;
     if (el.checked) o.checked = true;
     if ((tag === 'input' || tag === 'textarea') && type !== 'password' && type !== 'hidden' && el.value) o.value = String(el.value).slice(0, 100);
-    if (tag === 'select') o.value = (el.selectedOptions[0] ? el.selectedOptions[0].text : '').slice(0, 100);
+    if (tag === 'select') {
+      o.value = (el.selectedOptions[0] ? el.selectedOptions[0].text : '').slice(0, 100);
+      o.options = [...el.options].slice(0, 20).map(x => x.text.trim().slice(0, 60));
+      if (el.options.length > 20) o.moreOptions = el.options.length - 20;
+    }
     refs.push(el); out.push(o);
   }
   window.__w3irRefs = refs;
@@ -817,6 +825,12 @@ class Agent {
     if (set.has(key)) return true;
     if (await this.resolvesToPrivate(host)) { this.log('block-dns', key); throw new Error('Адреса сайту через DNS вказує на локальну чи приватну мережу: відкриття заборонено.'); }
     if (set.size >= MAX_SITES) throw new Error('Досягнуто ліміт сайтів за сеанс. Закрийте вікно агента, щоб почати новий сеанс.');
+    if (!siteNeedsApproval(this.confirmMode(), set === this.allowed, this.shares.size > 0)) {
+      set.add(key);
+      this.log('auto-allow', key);
+      this.onChange();
+      return true;
+    }
     const r = await w.requestApproval({
       agent: true, title: 'ШІ просить відкрити сайт', origin: key,
       lines: [['Сайт', host], ['Дія', why || 'відкриття сторінки'], ['Хто', 'ШІ-агент через MCP']],
@@ -1076,4 +1090,4 @@ class Agent {
   }
 }
 
-module.exports = { Agent, isPrivateAddress, INSTRUCTIONS, SHARE_BASE, TOOLS, DEFAULT_PORT, checkUrl, siteKey, isPrivateHost, bearerOk, hostHeaderOk, clean, KEYS, needsConfirm, confirmModeFor, CONFIRM_MODES, AUTO_OFF_HOURS, autoOffHours, idleExpired, findClaude, claudeArgs, hideToken, CLAUDE_NAME };
+module.exports = { Agent, isPrivateAddress, INSTRUCTIONS, SHARE_BASE, TOOLS, DEFAULT_PORT, checkUrl, siteKey, isPrivateHost, bearerOk, hostHeaderOk, clean, KEYS, needsConfirm, confirmModeFor, siteNeedsApproval, CONFIRM_MODES, AUTO_OFF_HOURS, autoOffHours, idleExpired, findClaude, claudeArgs, hideToken, CLAUDE_NAME };

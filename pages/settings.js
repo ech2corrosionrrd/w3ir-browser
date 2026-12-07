@@ -223,7 +223,7 @@ async function main() {
     const port = h('input', { type: 'number', min: 1024, max: 65535, value: st.port, style: 'width:90px' });
     port.addEventListener('change', () => run('agent:setPort', { port: Number(port.value) }));
     const conf = h('select', { onchange: () => run('agent:setConfirm', { mode: conf.value }) },
-      h('option', { value: 'risky' }, 'Лише дії з наслідками (типово)'), h('option', { value: 'all' }, 'Кожну дію'), h('option', { value: 'off' }, 'Не питати'));
+      h('option', { value: 'risky' }, 'Лише дії з наслідками (типово)'), h('option', { value: 'all' }, 'Кожну дію'), h('option', { value: 'off' }, 'Не питати'), h('option', { value: 'auto' }, 'Автоматично'));
     conf.value = st.confirmActions || 'risky';
     const offSel = h('select', { onchange: () => run('agent:setAutoOff', { hours: Number(offSel.value) }) },
       h('option', { value: '1' }, '1 год'), h('option', { value: '2' }, '2 год (типово)'), h('option', { value: '4' }, '4 год'),
@@ -232,7 +232,7 @@ async function main() {
     agBox.append(
       h('div', { class: 'row' }, h('div', null, h('div', null, 'Стан'), h('div', { class: 'd' }, (st.running ? `Сервер працює: ${url}` : 'Сервер не запущений') + (st.windowOpen ? ' · вікно ШІ відкрито' : ''))), port),
       h('div', { class: 'row' }, h('div', { style: 'flex:1' }, h('div', null, 'Підтвердження дій ШІ'),
-        h('div', { class: 'd' }, 'Перед натисканням кнопок надсилання, «купити», «видалити», Enter у формі браузер питатиме вас. «Кожну дію» питає і про кожен клік; «Не питати» залишає лише підтвердження нових сайтів. У вкладці, якою ви поділилися для керування, браузер завжди питає про кожну дію.')), conf),
+        h('div', { class: 'd' }, 'Перед натисканням кнопок надсилання, «купити», «видалити», Enter у формі браузер питатиме вас. «Кожну дію» питає і про кожен клік; «Не питати» залишає лише підтвердження нових сайтів. «Автоматично» не питає ні про дії, ні про нові сайти у вікні ШІ (і для вбудованого помічника), поки ви не поділилися жодною вкладкою, тому вмикайте його лише для завдань, яким довіряєте. У вкладці, якою ви поділилися для керування, браузер завжди питає про кожну дію.')), conf),
       h('div', { class: 'row' }, h('div', { style: 'flex:1' }, h('div', null, 'Вимикати після простою'),
         h('div', { class: 'd' }, 'Якщо ШІ стільки часу нічого не робить, браузер сам вимикає сервер, закриває вікно ШІ і забирає доступ до ваших вкладок. Поки сервер увімкнений, у панелі інструментів видно значок MCP.')), offSel),
       h('div', { class: 'row' }, h('div', { style: 'flex:1' }, h('div', null, 'Claude Code'),

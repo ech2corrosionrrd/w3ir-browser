@@ -8,6 +8,7 @@ const { Vault } = require('../src/vault');
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
 module.exports = async function (ctx) {
+  if (process.env.W3IR_SHOTS === 'all') return require('./ui-shots-all')(ctx);
   const out = process.env.W3IR_OUT || __dirname;
   fs.mkdirSync(out, { recursive: true });
   const shot = async (name, wc) => fs.writeFileSync(path.join(out, name + '.png'), (await wc.capturePage()).toPNG());

@@ -4,6 +4,8 @@ const url = $('url');
 let state = { tabs: [], activeId: null };
 let sugg = { items: [], sel: 0, open: false };
 let blurTimer = null;
+let urlTabId = null; // вкладка, адресу якої зараз показує рядок
+let urlEdited = false; // користувач щось набрав у рядку адреси
 let suggestSeq = 0;
 let suggestTimer = null;
 
@@ -265,7 +267,9 @@ function render(s) {
     $('forward').disabled = !a.canForward;
     $('reload').textContent = a.loading ? '✕' : '⟳';
     $('reload').title = a.loading ? 'Зупинити' : 'Оновити (Ctrl+R)';
-    if (document.activeElement !== url) url.value = a.url;
+    // інша вкладка — завжди її адреса (навіть якщо рядок у фокусі); та сама — не затираємо набраний текст
+    if (a.id !== urlTabId || document.activeElement !== url || !urlEdited) { if (url.value !== a.url) url.value = a.url; urlEdited = false; }
+    urlTabId = a.id;
     const sec = $('sec');
     sec.className = '';
     if (a.secure) sec.textContent = '🔒';
@@ -369,9 +373,11 @@ function closeSuggest() {
 function restoreUrl() {
   const a = state.tabs.find(t => t.id === state.activeId);
   url.value = a ? a.url : '';
+  urlEdited = false;
 }
 
 url.addEventListener('input', () => {
+  urlEdited = true;
   if (state.presenting) { closeSuggest(); return; }
   clearTimeout(suggestTimer);
   suggestTimer = setTimeout(async () => {

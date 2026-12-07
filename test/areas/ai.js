@@ -271,7 +271,7 @@ async function agentTests(ctx) {
   ok(r.isError && /відхилив/.test(txt(r)) && lab && lab.some(l => l[0] === 'Елемент' && l[1] === 'Пошук') && !JSON.stringify(lab).includes('привіт'), 'agent: у підтвердженні ім’я поля з мітки, а не зі значення');
   agent.setConfirm('off'); answer = false;
   const sel = snap.find(i => i.tag === 'select');
-  ok(sel && sel.name === 'period' && sel.value === 'День', 'agent: ім’я списку — з атрибута name, а не склеєні пункти');
+  ok(sel && sel.name === 'period' && sel.value === 'День' && JSON.stringify(sel.options) === JSON.stringify(['День', 'Тиждень']), 'agent: ім’я списку — з атрибута name, а не склеєні пункти; пункти — окремим полем');
   await tabObj.view.webContents.executeJavaScript(`document.getElementById('pw').removeAttribute('aria-label')`);
   const snapNoLabel = txt(await call('browser_snapshot', { tab: tabId }));
   await tabObj.view.webContents.executeJavaScript(`document.getElementById('pw').setAttribute('aria-label', 'Пароль')`);
@@ -323,6 +323,16 @@ async function agentTests(ctx) {
   ok(!r.isError && asked.length === n0 + 2, 'agent: all — прокрутка і читання без запиту');
   let bad = ''; try { agent.setConfirm('zzz'); } catch (e) { bad = e.message; }
   ok(/Невідомий/.test(bad) && agent.confirmMode() === 'all', 'agent: невідомий режим підтверджень відхилено');
+  // auto: ні дії, ні новий сайт у вікні агента не питають
+  agent.setConfirm('auto'); answer = false; n0 = asked.length;
+  await exec(`document.getElementById('lp').value = ''; document.title='z'`);
+  r = await call('browser_click', { ref: bLs.ref, tab: tabId });
+  ok(!r.isError && asked.length === n0 && (await title()) === 'submitted', 'agent: auto — кнопка надсилання без запиту');
+  const altHost = base.replace('127.0.0.1', 'localhost');
+  r = await call('browser_open', { url: altHost });
+  ok(!r.isError && asked.length === n0 && agent.allowed.has('localhost'), 'agent: auto — новий сайт у вікні агента без запиту');
+  if (!r.isError) await call('browser_close', { tab: JSON.parse(txt(r)).tab });
+  agent.allowed.delete('localhost');
   agent.setConfirm('off'); answer = wasAnswer;
   await tabObj.view.webContents.executeJavaScript(`document.getElementById('cover').style.display='block'`);
   r = await call('browser_click', { ref: bBtn.ref, tab: tabId });

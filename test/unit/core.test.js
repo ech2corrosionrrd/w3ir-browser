@@ -21,6 +21,12 @@ test('util: stripCtl прибирає керівні символи й обрі�
   assert.equal(queryMatcher('')('x', 'y'), true);
 });
 
+test('util: службова сторінка Ledger не відкривається у вкладці', () => {
+  const { isServicePage } = src('util.js');
+  for (const u of ['w3ir://ledger', 'w3ir://ledger/', 'W3IR://LEDGER?x=1', 'w3ir://ledger#a']) assert.equal(isServicePage(u), true, u);
+  for (const u of ['w3ir://ledgers', 'w3ir://settings', 'https://ledger.com/', '', undefined]) assert.equal(isServicePage(u), false, String(u));
+});
+
 test('queryMatcher: крайні випадки', () => {
   const { queryMatcher } = src('util.js');
   const w = (n) => Array.from({ length: n }, (_, i) => 'w' + (i + 1)).join(' ');

@@ -229,7 +229,7 @@ body.pdftools .note[role=status] { margin: 0; flex: 1; }
 }
 .wtab { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 10px; border: 1px solid transparent; background: transparent; color: var(--dim); font-size: 13.5px; font-weight: 500; cursor: pointer; white-space: nowrap; transition: all .16s ease; user-select: none; }
 .wtab:hover { color: var(--fg); background: color-mix(in srgb, var(--accent) 12%, transparent); }
-.wtab.active { color: #fff; background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 26%, var(--card)), color-mix(in srgb, var(--ok) 14%, var(--card))); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow: 0 4px 16px rgba(56,189,248,.16); font-weight: 600; }
+.wtab.active { color: var(--fg); background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 26%, var(--card)), color-mix(in srgb, var(--ok) 14%, var(--card))); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow: 0 4px 16px rgba(56,189,248,.16); font-weight: 600; }
 .wtab .wtab-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px; font-size: 11px; font-weight: 700; border-radius: 999px; background: var(--danger); color: #fff; line-height: 1; }
 .wtab .wtab-badge.warn { background: #f59e0b; color: #04141c; }
 .wtab-panel { display: none; }
@@ -251,21 +251,21 @@ body.pdftools .note[role=status] { margin: 0; flex: 1; }
 /* ===== Тема «Pure Obsidian» (див. ui/obsidian.css): графіт, блакитний акцент, смарагдові статуси ===== */
 :root {
   color-scheme: dark;
-  --bg: #0a0e14; --card: #10141a; --line: #222730; --fg: #f1f5f9; --dim: #94a3b8; --accent: #38bdf8;
+  --bg: #0a0e14; --card: #10141a; --line: #222730; --fg: #f1f5f9; --dim: #94a3b8; --accent: #38bdf8; --on-accent: #04141c; --accent-hover: #7dd3fc;
   --danger: #f87171; --link: #8ed5ff; --ok: #2dd4bf; --warnbg: #2a1f1f; --h1a: #f1f5f9; --h1b: #8ed5ff;
   --glow1: rgba(45,212,191,.07); --glow2: rgba(56,189,248,.09);
 }
 @media (prefers-color-scheme: light) {
   :root {
     color-scheme: light;
-    --bg: #f8fafc; --card: #ffffff; --line: #cbd5e1; --fg: #0f172a; --dim: #64748b; --accent: #0284c7;
-    --danger: #dc2626; --link: #0284c7; --ok: #0d9488; --warnbg: #fef2f2; --h1a: #0f172a; --h1b: #0284c7;
+    --bg: #f8fafc; --card: #ffffff; --line: #cbd5e1; --fg: #0f172a; --dim: #526075; --accent: #0369a1; --on-accent: #fff; --accent-hover: #075985;
+    --danger: #dc2626; --link: #0369a1; --ok: #0d9488; --warnbg: #fef2f2; --h1a: #0f172a; --h1b: #0284c7;
     --glow1: rgba(13,148,136,.08); --glow2: rgba(2,132,199,.10);
   }
 }
 html, body { font-family: Inter, "Segoe UI", system-ui, sans-serif; }
-button.primary { background: var(--accent); border-color: var(--accent); color: #04141c; font-weight: 600; }
-button.primary:hover { background: #7dd3fc; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+button.primary:hover { background: var(--accent-hover); }
 html.newtab {
   --fg: #f1f5f9; --dim: #94a3b8; --card: #10141a; --line: rgba(255,255,255,.08); --link: #8ed5ff;
   background: radial-gradient(900px 520px at 90% -10%, rgba(56,189,248,.10), transparent 62%),

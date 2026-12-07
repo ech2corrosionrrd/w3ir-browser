@@ -16,12 +16,13 @@ const { needsConfirm, confirmModeFor, CONFIRM_MODES } = agentMod;
 Module._load = origLoad;
 
 test('режими підтверджень', () => {
-  assert.deepEqual(CONFIRM_MODES, ['off', 'risky', 'all']);
+  assert.deepEqual(CONFIRM_MODES, ['off', 'risky', 'all', 'auto']);
 });
 
-test('off ніколи не питає, all питає про все', () => {
+test('off і auto ніколи не питають про дії, all питає про все', () => {
   for (const kind of ['click', 'submit', 'press', 'select']) {
     assert.equal(needsConfirm('off', kind, { submit: true }), false);
+    assert.equal(needsConfirm('auto', kind, { submit: true, label: 'Купити' }), false);
     assert.equal(needsConfirm('all', kind, {}), true);
   }
 });
@@ -50,6 +51,17 @@ test('спільна вкладка: кожна дія незалежно від
   }
   assert.equal(needsConfirm(confirmModeFor('risky', null), 'click', { label: 'Натисни' }), false);
   assert.equal(needsConfirm(confirmModeFor('risky', null), 'type', {}), false);
+});
+
+test('нові сайти: без запиту лише в режимі auto і лише у власному вікні агента', () => {
+  const { siteNeedsApproval } = agentMod;
+  assert.equal(siteNeedsApproval('auto', true), false);
+  assert.equal(siteNeedsApproval('auto', false), true);
+  assert.equal(siteNeedsApproval('auto', true, true), true, 'спільна вкладка відкрита — нові сайти знову з підтвердженням');
+  for (const mode of ['off', 'risky', 'all']) {
+    assert.equal(siteNeedsApproval(mode, true), true, mode);
+    assert.equal(siteNeedsApproval(mode, false), true, mode);
+  }
 });
 
 test('автовимкнення: варіанти, типове значення і простій', () => {

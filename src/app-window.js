@@ -40,7 +40,7 @@ const webToInternal = (from, to) => {
 const GESTURE_MS = 2000; // external schemes only open shortly after a real click/key in that tab
 const INPUT_GESTURE = /^(mouseDown|mouseUp|rawKeyDown|keyDown|touchStart|touchEnd|gestureTap)$/;
 const ANCHORED_OVERLAYS = new Set(['menu', 'vault', 'github', 'site', 'shield']); // панелі під панеллю інструментів
-const { isWebUrl, NEWTAB, EXTERNAL_SCHEME } = require('./util');
+const { isWebUrl, NEWTAB, EXTERNAL_SCHEME, isServicePage } = require('./util');
 const docview = require('./docview');
 const containers = require('./containers');
 
@@ -322,7 +322,7 @@ class AppWindow {
   navigate(tab, input) {
     if (/^\s*magnet:/i.test(String(input))) { this.openMagnet(input); return; }
     const url = this.ctx.resolveInput(input);
-    if (!url) return;
+    if (!url || isServicePage(url)) return;
     if (tab.sleep) tab.sleep = null;
     const md = docview.docPathFromUrl(url);
     if (md) { this.openDoc(tab, md); return; }

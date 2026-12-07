@@ -201,7 +201,7 @@ button:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 22%, 
 .sidehead { display: flex; align-items: center; justify-content: space-between; font-size: 16px; font-weight: 650; }
 .sideboxes { display: flex; gap: 4px; }
 .sideboxes button { flex: 1; height: 28px; font-size: 12px; background: var(--bg2); }
-.sideboxes button.on { background: var(--accent); color: #fff; }
+.sideboxes button.on { background: var(--accent); color: var(--on-accent, #fff); }
 #notepane, #toolpane { display: flex; flex-direction: column; gap: 8px; min-height: 0; flex: 1; }
 #notepane[hidden], #toolpane[hidden], #noteform[hidden], #toolcalc[hidden], #tooltimer[hidden], #toolunits[hidden], #noteempty[hidden], #timerdone[hidden] { display: none !important; }
 #noteq, #notetitle, #notetext, #unitval, #unitkind, #unitfrom, #unitto { width: 100%; border: 1px solid var(--bg3); border-radius: 8px; background: var(--bg0); color: var(--fg); font: inherit; padding: 6px 8px; }
@@ -218,6 +218,6 @@ button:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 22%, 
 #calcdisp, #timerdisp, #unitout { font-size: 28px; text-align: right; padding: 12px; border-radius: 10px; background: var(--bg0); }
 #calckeys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .ckey { height: 42px; font-size: 16px; background: var(--bg2); }
-.ckey.op { background: var(--accent); color: #fff; }
+.ckey.op { background: var(--accent); color: var(--on-accent, #fff); }
 #tooltimer .noterow, #toolunits .noterow { flex-wrap: wrap; }
 #unitval { max-width: 120px; }

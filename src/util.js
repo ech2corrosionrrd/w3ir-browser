@@ -24,4 +24,7 @@ const queryMatcher = (q) => {
 
 const NEWTAB = 'w3ir://newtab';
 const EXTERNAL_SCHEME = /^(mailto|tel|magnet|x-github-client|vscode|vscode-insiders):/i;
-module.exports = { stripCtl, cleanStrict, isWebUrl, queryMatcher, NEWTAB, EXTERNAL_SCHEME };
+// Службові сторінки (міст Ledger у прихованому вікні) не відкриваються у вкладках
+const isServicePage = (u) => /^w3ir:\/\/ledger([/?#]|$)/i.test(String(u || ''));
+
+module.exports = { stripCtl, cleanStrict, isWebUrl, queryMatcher, NEWTAB, EXTERNAL_SCHEME, isServicePage };
