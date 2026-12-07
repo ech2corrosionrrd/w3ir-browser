@@ -20,6 +20,7 @@ const ICON = path.join(ROOT, 'build', 'icon.png');
 const SIDEBAR_W = 240;
 const SIDE_W = 320;
 const VERTICAL_MIN_W = 720; // вужче — бічна панель забирає в адресного рядка майже всю ширину
+const SIDE_MIN_W = 640; // вужче вільної ширини — панель приміток/інструментів тимчасово ховається
 const { SLEEP_ENV } = tabSleep;
 let counter = 0;
 let readabilitySrc = null;
@@ -101,8 +102,8 @@ class AppWindow {
     this.win.on('resize', () => {
       this.layout();
       if (this.glanceView) this.closeGlance();
-      const v = this.vertical();
-      if (v !== this._lastVertical) { this._lastVertical = v; this.push(); }
+      const v = this.vertical(), sm = this.sideMode();
+      if (v !== this._lastVertical || sm !== this._lastSideMode) { this._lastVertical = v; this._lastSideMode = sm; this.push(); }
     });
     this.win.on('enter-full-screen', () => this.layout());
     this.win.on('leave-full-screen', () => { this.userFs = false; if (this.htmlFullscreen) this.exitHtmlFullscreen(false); else this.layout(); });
@@ -148,6 +149,11 @@ class AppWindow {
   contentWidth() { try { return this.win.getContentSize()[0]; } catch { return Infinity; } }
   // Дійсний режим: налаштування діє, лише якщо вікно достатньо широке
   vertical() { return this.verticalPref() && this.contentWidth() >= VERTICAL_MIN_W; }
+  sideMode() {
+    if (this.ctx.presenting || this.agent || !this.side) return '';
+    const avail = this.contentWidth() - (this.vertical() ? SIDEBAR_W : 0);
+    return avail >= SIDE_MIN_W ? this.side : '';
+  }
   tabSes(tab) { return (tab && tab.ses) || this.ses; }
   snapshot() {
     const urls = [], pinned = [], containersOf = [], included = [];
@@ -179,7 +185,7 @@ class AppWindow {
     const [w, h] = this.win.getContentSize();
     const top = this.htmlFullscreen ? 0 : this.chromeHeight;
     const left = this.htmlFullscreen || !this.vertical() ? 0 : SIDEBAR_W;
-    const right = this.htmlFullscreen || this.ctx.presenting || this.agent || !this.side ? 0 : SIDE_W;
+    const right = this.htmlFullscreen || !this.sideMode() ? 0 : SIDE_W;
     const t = this.active();
     const area = { x: left, y: top, width: Math.max(0, w - left - right), height: Math.max(0, h - top) };
     const pair = this.htmlFullscreen ? null : this.splitPair();
@@ -259,8 +265,8 @@ class AppWindow {
       bookmarked: !!curUrl && !ctx.presenting && bookmarks.some(b => b.url === curUrl),
       bookmarks: cfg.showBookmarksBar && !ctx.presenting ? bookmarks.slice(0, 40) : [],
       presenting: !!ctx.presenting,
-      side: ctx.presenting || this.agent ? '' : (this.side || ''),
-      notes: !ctx.presenting && !this.agent && this.side === 'notes' ? ctx.notes.items().map(n => ({ id: n.id, title: n.title, text: n.text, url: n.url, box: n.box, updated: n.updated })) : [],
+      side: this.sideMode(),
+      notes: this.sideMode() === 'notes' ? ctx.notes.items().map(n => ({ id: n.id, title: n.title, text: n.text, url: n.url, box: n.box, updated: n.updated })) : [],
       media: this.mediaSummary(),
       groups: this.groupList(),
       adblock: cfg.adblock,
@@ -355,7 +361,15 @@ class AppWindow {
     });
     wc.on('page-favicon-updated', (e, favicons) => { if (!tab.sleep) { tab.favicon = favicons[0] || ''; push(); } });
     wc.on('did-start-navigation', (d) => {
-      if (d.isMainFrame && !d.isSameDocument) { tab.blocked = 0; tab.darkKey = null; tab.mediaFrames = new Map(); }
+      if (d.isSameDocument) return;
+      if (d.isMainFrame) {
+        tab.blocked = 0;
+        tab.darkKey = null;
+        if (tab.mediaFrames && tab.mediaFrames.size) { tab.mediaFrames = new Map(); push(); }
+        else tab.mediaFrames = new Map();
+      } else if (d.frame && tab.mediaFrames && tab.mediaFrames.delete(d.frame.routingId)) {
+        push();
+      }
     });
     wc.on('dom-ready', () => { if (!tab.sleep) this.applyDark(tab); });
     chromeIdentity(wc);
@@ -554,7 +568,7 @@ class AppWindow {
     const tab = this.tabs[i];
     const url = this.tabUrl(tab);
     if (url && !/^w3ir:\/\/(newtab|error|reader|doc)/.test(url) && url !== 'about:blank') {
-      this.closedStack.push({ url, container: tab.container });
+      this.closedStack.push({ url, container: tab.container, time: Date.now() });
       if (this.closedStack.length > 25) this.closedStack.shift();
     }
     if (this.tabs.length === 1) { this.win.close(); return; }

@@ -562,6 +562,7 @@ function installMediaWatch(token) {
   if (!md || token == null) return;
   const tracks = new Set();
   const displayTracks = new WeakSet();
+  let halting = false;
   const recount = () => {
     let video = 0;
     let audio = 0;
@@ -574,13 +575,38 @@ function installMediaWatch(token) {
     }
     window.dispatchEvent(new CustomEvent('__w3ir_media', { detail: { token, video, audio, display } }));
   };
+  const proto = typeof MediaStreamTrack === 'function' && MediaStreamTrack.prototype;
+  if (proto) {
+    const origStop = proto.stop;
+    if (typeof origStop === 'function') {
+      proto.stop = function () {
+        const had = tracks.has(this);
+        const r = origStop.apply(this, arguments);
+        if (had && !halting) recount();
+        return r;
+      };
+    }
+    const origClone = proto.clone;
+    if (typeof origClone === 'function') {
+      proto.clone = function () {
+        const c = origClone.apply(this, arguments);
+        if (tracks.has(this) && c) {
+          watchTrack(c, displayTracks.has(this));
+          if (!halting) recount();
+        }
+        return c;
+      };
+    }
+  }
+  function watchTrack(t, display) {
+    if (!t || tracks.has(t)) return;
+    if (display) displayTracks.add(t);
+    tracks.add(t);
+    if (typeof t.addEventListener === 'function') t.addEventListener('ended', recount);
+  }
   const watch = (stream, display) => {
     if (!stream || typeof stream.getTracks !== 'function') return;
-    for (const t of stream.getTracks()) {
-      if (display) displayTracks.add(t);
-      tracks.add(t);
-      t.addEventListener('ended', recount);
-    }
+    for (const t of stream.getTracks()) watchTrack(t, display);
     recount();
   };
   const wrap = (name, display) => {
@@ -593,8 +619,11 @@ function installMediaWatch(token) {
   wrap('getUserMedia', false);
   wrap('getDisplayMedia', true);
   window.addEventListener('__w3ir_media_halt', () => {
-    for (const t of tracks) { try { t.stop(); } catch { /* доріжка вже зупинена */ } }
-    tracks.clear();
+    halting = true;
+    try {
+      for (const t of [...tracks]) { try { t.stop(); } catch { /* доріжка вже зупинена */ } }
+      tracks.clear();
+    } finally { halting = false; }
     recount();
   });
 }
@@ -604,10 +633,17 @@ function setupMediaWatch() {
   if (p !== 'https:' && p !== 'http:') return;
   const token = (crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now());
   try { contextBridge.executeInMainWorld({ func: installMediaWatch, args: [token] }); } catch { return; }
+  let active = false;
   window.addEventListener('__w3ir_media', (e) => {
     const counts = acceptMediaEvent(e.detail, token);
     if (!counts) return;
+    active = (counts.video + counts.audio + counts.display) > 0;
     ipcRenderer.send('media:state', counts);
+  });
+  window.addEventListener('pagehide', () => {
+    if (!active) return;
+    active = false;
+    ipcRenderer.send('media:state', { video: 0, audio: 0, display: 0 });
   });
 }
 

@@ -19,6 +19,7 @@ function installMediaWatch(token, root) {
   if (!md || token == null) return;
   const tracks = new Set();
   const displayTracks = new WeakSet();
+  let halting = false;
   const recount = () => {
     let video = 0;
     let audio = 0;
@@ -31,13 +32,42 @@ function installMediaWatch(token, root) {
     }
     root.window.dispatchEvent(new root.CustomEvent('__w3ir_media', { detail: { token, video, audio, display } }));
   };
+  const proto = root.MediaStreamTrack && root.MediaStreamTrack.prototype;
+  const patchStopClone = (target, onInstance) => {
+    if (!target) return false;
+    const origStop = target.stop;
+    if (typeof origStop === 'function') {
+      target.stop = function () {
+        const had = tracks.has(this);
+        const r = origStop.apply(this, arguments);
+        if (had && !halting) recount();
+        return r;
+      };
+    }
+    const origClone = target.clone;
+    if (typeof origClone === 'function') {
+      target.clone = function () {
+        const c = origClone.apply(this, arguments);
+        if (tracks.has(this) && c) {
+          watchTrack(c, displayTracks.has(this));
+          if (!halting) recount();
+        }
+        return c;
+      };
+    }
+    return !onInstance && typeof origStop === 'function';
+  };
+  const protoPatched = patchStopClone(proto, false);
+  const watchTrack = (t, display) => {
+    if (!t || tracks.has(t)) return;
+    if (display) displayTracks.add(t);
+    tracks.add(t);
+    if (!protoPatched) patchStopClone(t, true);
+    if (typeof t.addEventListener === 'function') t.addEventListener('ended', recount);
+  };
   const watch = (stream, display) => {
     if (!stream || typeof stream.getTracks !== 'function') return;
-    for (const t of stream.getTracks()) {
-      if (display) displayTracks.add(t);
-      tracks.add(t);
-      t.addEventListener('ended', recount);
-    }
+    for (const t of stream.getTracks()) watchTrack(t, display);
     recount();
   };
   const wrap = (name, display) => {
@@ -53,8 +83,11 @@ function installMediaWatch(token, root) {
   wrap('getUserMedia', false);
   wrap('getDisplayMedia', true);
   root.window.addEventListener('__w3ir_media_halt', () => {
-    for (const t of tracks) { try { t.stop(); } catch { /* доріжка вже зупинена */ } }
-    tracks.clear();
+    halting = true;
+    try {
+      for (const t of [...tracks]) { try { t.stop(); } catch { /* доріжка вже зупинена */ } }
+      tracks.clear();
+    } finally { halting = false; }
     recount();
   });
 }
@@ -74,11 +107,14 @@ function haltInPage(wc) {
 
 // Запис екрана: спершу питання, і лише після згоди — джерело всього екрана. Без жесту й у вікні ШІ — відмова.
 function attachDisplayCapture(ses, { dialog, BrowserWindow, desktopCapturer, tr }) {
+  let asking = false;
   ses.setDisplayMediaRequestHandler(async (request, callback) => {
+    if (asking) { callback(null); return; }
     try {
       if (!request || ses.__w3irAgent || !request.userGesture || !request.frame) { callback(null); return; }
+      const origin = request.securityOrigin || '';
       let host = '';
-      try { host = new URL(request.securityOrigin).hostname; } catch { host = ''; }
+      try { host = new URL(origin).hostname; } catch { host = ''; }
       const ask = {
         type: 'question',
         buttons: [tr('Дозволити запис екрана'), tr('Заборонити')],
@@ -88,8 +124,16 @@ function attachDisplayCapture(ses, { dialog, BrowserWindow, desktopCapturer, tr 
         detail: tr('Буде показано весь екран, а не окреме вікно. Зупинити запис можна червоною крапкою на панелі інструментів.'),
       };
       const parent = BrowserWindow.fromWebContents(request.frame.webContents);
-      const r = parent ? await dialog.showMessageBox(parent, ask) : await dialog.showMessageBox(ask);
+      asking = true;
+      let r;
+      try { r = parent ? await dialog.showMessageBox(parent, ask) : await dialog.showMessageBox(ask); }
+      finally { asking = false; }
       if (!r || r.response !== 0) { callback(null); return; }
+      const f = request.frame;
+      if (!f || (typeof f.isDestroyed === 'function' && f.isDestroyed()) || (typeof f.origin === 'string' && origin && f.origin !== origin)) {
+        callback(null);
+        return;
+      }
       const sources = await desktopCapturer.getSources({ types: ['screen'], thumbnailSize: { width: 0, height: 0 }, fetchWindowIcons: false });
       if (!sources.length) { callback(null); return; }
       const stream = { video: sources[0] };

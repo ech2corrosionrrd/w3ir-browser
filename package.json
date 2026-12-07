@@ -1,7 +1,7 @@
 {
   "name": "w3ir-browser",
   "productName": "W3IR Browser",
-  "version": "1.44.18",
+  "version": "1.45.0",
   "description": "W3IR Browser — власний браузер на основі Chromium",
   "main": "main.js",
   "author": "W3IR",
@@ -109,10 +109,10 @@
     }
   },
   "devDependencies": {
-    "electron": "45.3.4",
+    "electron": "45.6.1",
     "electron-builder": "26.18.0",
-    "eslint": "10.15.0",
-    "globals": "17.14.0",
+    "eslint": "10.16.0",
+    "globals": "17.15.0",
     "jsqr": "1.4.0"
   },
   "dependencies": {
@@ -122,6 +122,9 @@
     "electron-updater": "6.8.11",
     "ethers": "6.17.0",
     "pdf-lib": "1.17.1",
-    "tldts-experimental": "7.5.4"
+    "tldts-experimental": "7.6.6"
+  },
+  "overrides": {
+    "ws": "8.23.1"
   }
 }

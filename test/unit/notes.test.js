@@ -14,6 +14,12 @@ test('нотатки: створення, пошук, архів і смітни
   assert.equal(notes.apply({ op: 'create', title: 'Банк', text: 'код домофона', url: 'https://bank.example/pay' }).ok, true);
   assert.equal(notes.apply({ op: 'nope' }).ok, false);
   const id = notes.items()[0].id;
+  assert.equal(notes.items()[0].url, 'https://bank.example/pay');
+  assert.equal(notes.apply({ op: 'update', id, title: 'Банк', text: 'код домофона', url: 'javascript:alert(1)' }).ok, true);
+  assert.equal(notes.items()[0].url, '');
+  assert.equal(notes.apply({ op: 'update', id, title: 'Банк', text: 'код домофона', url: 'file:///C:/secret.txt' }).ok, true);
+  assert.equal(notes.items()[0].url, '');
+  assert.equal(notes.apply({ op: 'update', id, title: 'Банк', text: 'код домофона', url: 'https://bank.example/pay' }).ok, true);
   assert.equal(notes.list('notes', 'домофон').length, 1);
   assert.equal(notes.list('notes', 'немає').length, 0);
   assert.equal(notes.list('notes', 'bank.example').length, 1);

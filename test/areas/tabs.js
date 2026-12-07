@@ -133,11 +133,16 @@ async function siteTests(ctx) {
   const ses = ctx.session;
   const origin = 'https://example.org';
 
-  // --- дозволи ---
-  ok(ctx.setSitePerm(ses, origin, 'media', false) && ctx.permDecision(ses, origin, 'media') === false && ctx.sitePerms(ses, origin).media === false && ctx.sitePerms(ses, origin).geolocation === null, 'sites: заборона дозволу зберігається, решта лишається «запитувати»');
-  ok(ctx.setSitePerm(ses, origin, 'media', true) && ctx.permDecision(ses, origin, 'media') === true, 'sites: дозвіл можна змінити');
-  ok(ctx.setSitePerm(ses, origin, 'media', null) && ctx.permDecision(ses, origin, 'media') === null, 'sites: «Запитувати» прибирає збережене рішення');
-  ok(!ctx.setSitePerm(ses, origin, 'camera-evil', true) && !ctx.setSitePerm(ses, 'null', 'media', true) && !ctx.setSitePerm(ses, 'javascript:alert(1)', 'media', true) && !ctx.setSitePerm(ses, '', 'media', true), 'sites: невідомі дозволи та некоректні адреси відхиляються');
+  // --- дозволи (камера й мікрофон окремо + зворотна сумісність із media) ---
+  ok(ctx.setSitePerm(ses, origin, 'camera', false) && ctx.permDecision(ses, origin, 'camera') === false && ctx.sitePerms(ses, origin).camera === false && ctx.sitePerms(ses, origin).microphone === null && ctx.sitePerms(ses, origin).geolocation === null, 'sites: заборона камери зберігається окремо від мікрофона та решти дозволів');
+  ok(ctx.setSitePerm(ses, origin, 'microphone', true) && ctx.permDecision(ses, origin, 'microphone') === true && ctx.permDecision(ses, origin, 'camera') === false, 'sites: дозвіл мікрофона не вмикає камеру');
+  ctx.permsStore.data['https://legacy.example|media'] = true;
+  ok(ctx.permDecision(ses, 'https://legacy.example', 'camera') === true && ctx.permDecision(ses, 'https://legacy.example', 'microphone') === true, 'sites: старий спільний запис media читається для камери й мікрофона');
+  ctx.setSitePerm(ses, 'https://legacy.example', 'camera', false);
+  ok(ctx.permDecision(ses, 'https://legacy.example', 'camera') === false && ctx.permDecision(ses, 'https://legacy.example', 'microphone') === true && !('https://legacy.example|media' in ctx.permsStore.data), 'sites: зміна камери розщеплює старий запис media і зберігає мікрофон');
+  ctx.setSitePerm(ses, 'https://legacy.example', 'media', null);
+  ok(ctx.setSitePerm(ses, origin, 'media', null) && ctx.permDecision(ses, origin, 'camera') === null && ctx.permDecision(ses, origin, 'microphone') === null, 'sites: скидання media очищує обидва дозволи');
+  ok(!ctx.setSitePerm(ses, origin, 'camera-evil', true) && !ctx.setSitePerm(ses, 'null', 'camera', true) && !ctx.setSitePerm(ses, 'javascript:alert(1)', 'camera', true) && !ctx.setSitePerm(ses, '', 'camera', true), 'sites: невідомі дозволи та некоректні адреси відхиляються');
   const inc = ctx.openWindow({ incognito: true });
   await sleep(2200);
   ctx.setSitePerm(inc.ses, origin, 'geolocation', true);
@@ -199,8 +204,8 @@ async function siteTests(ctx) {
   ok(dom.title === '127.0.0.1' && dom.selects === Object.keys(ASK).length && /не захищене/.test(dom.conn) && dom.hasAdblock, 'sites: панель показує хост, попередження про http, дозволи й перемикач блокувальника');
   await w.overlay.webContents.executeJavaScript(`(() => { const s = document.querySelector('.site select'); s.value = 'false'; s.dispatchEvent(new Event('change')); })()`);
   await sleep(500);
-  ok(ctx.permDecision(ses, base, 'media') === false, 'sites: вибір «Заблокувати» в панелі зберігає рішення для цього сайту');
-  ctx.setSitePerm(ses, base, 'media', null);
+  ok(ctx.permDecision(ses, base, 'camera') === false && ctx.permDecision(ses, base, 'microphone') === null, 'sites: вибір «Заблокувати» для камери в панелі не змінює мікрофон');
+  ctx.setSitePerm(ses, base, 'camera', null);
   await w.overlay.webContents.executeJavaScript(`(() => { const c = document.querySelector('.site input[type=checkbox]'); c.checked = false; c.dispatchEvent(new Event('change')); })()`);
   await sleep(1500);
   ok(ctx.adblockAllowed('127.0.0.1'), 'sites: вимкнення перемикача блокувальника додає сайт у винятки');

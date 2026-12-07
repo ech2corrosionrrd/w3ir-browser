@@ -216,15 +216,17 @@ const methods = {
       t.push({ label: tr('Вперед'), enabled: wc.navigationHistory.canGoForward(), click: () => wc.navigationHistory.goForward() });
       t.push({ label: tr('Оновити'), click: () => this.exec('reload') });
       t.push({ type: 'separator' });
-      t.push({ label: tr('Зберегти як закладку'), click: () => this.exec('bookmark') });
+      if (!this.ctx.presenting) t.push({ label: tr('Зберегти як закладку'), click: () => this.exec('bookmark') });
       t.push({ label: tr('Режим читання'), enabled: isWebUrl(this.tabUrl(tab)), click: () => this.openReader() });
       t.push({ label: tr('Друк…'), click: () => wc.print() });
       t.push({ label: tr('Зберегти сторінку як PDF…'), click: () => this.exec('savePdf') });
       const url = this.tabUrl(tab);
       if (isWebUrl(url)) t.push({ label: tr('Переглянути код сторінки'), click: () => this.createTab('view-source:' + url) });
     }
-    t.push({ type: 'separator' });
-    t.push({ label: tr('Дослідити елемент'), click: () => wc.inspectElement(p.x, p.y) });
+    if (!this.ctx.presenting) {
+      t.push({ type: 'separator' });
+      t.push({ label: tr('Дослідити елемент'), click: () => wc.inspectElement(p.x, p.y) });
+    }
     Menu.buildFromTemplate(t).popup({ window: this.win });
   },
 

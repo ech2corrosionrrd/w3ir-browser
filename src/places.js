@@ -143,6 +143,8 @@ class Places {
       placeCounters: p('SELECT visit_count, frecency FROM places WHERE id = ?'),
       setCounters: p('UPDATE places SET visit_count = ?, last_visit = ?, frecency = ? WHERE id = ?'),
       visitTotal: p('SELECT count(*) AS n FROM visits'),
+      visitCountSince: p('SELECT count(*) AS n FROM visits WHERE time >= ?'),
+      visitIdsSince: p('SELECT id FROM visits WHERE time >= ?'),
       placeTotal: p('SELECT count(*) AS n FROM places'),
       meta: p('SELECT value FROM meta WHERE key = ?'),
       setMeta: p('INSERT OR REPLACE INTO meta(key, value) VALUES (?, ?)'),
@@ -266,7 +268,7 @@ class Places {
   countSince(since) {
     since = Number(since) || 0;
     if (since <= 0) return this.visitCount();
-    return Number(this.db.prepare('SELECT count(*) AS n FROM visits WHERE time >= ?').get(since).n) || 0;
+    return Number(this.st.visitCountSince.get(since).n) || 0;
   }
 
   clearSince(since) {
@@ -276,9 +278,10 @@ class Places {
       this.clear();
       return n;
     }
-    const ids = this.db.prepare('SELECT id FROM visits WHERE time >= ?').all(since).map(r => r.id);
+    const ids = this.st.visitIdsSince.all(since).map(r => r.id);
     if (!ids.length) return 0;
     this.tx(() => { for (const id of ids) this._removeVisitRow(id); });
+    this._bump();
     return ids.length;
   }
 

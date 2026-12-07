@@ -12,6 +12,10 @@ test('калькулятор: дії, ділення на нуль, відсот
   s = calc.press(s, '0');
   s = calc.press(s, '=');
   assert.equal(s.err, true);
+  for (const k of ['+', 'sign', '%', 'back']) assert.equal(calc.press(s, k).err, true);
+  const recovered = calc.press(s, '7');
+  assert.equal(recovered.err, false);
+  assert.equal(recovered.display, '7');
   s = calc.start();
   for (const k of ['2', '0', '0', '%']) s = calc.press(s, k);
   assert.equal(s.display, '2');

@@ -31,10 +31,22 @@ async function main() {
   const cache = h('input', { type: 'checkbox', checked: false });
   const preview = h('div', { class: 'd' }, 'Рахуємо, що буде стерто…');
   const status = h('span', { class: 'note' });
+  const keepPinned = h('input', { type: 'checkbox', class: 'switch', checked: settings.clearKeepPinned !== false, onchange: async () => { await save({ clearKeepPinned: keepPinned.checked }); loadPreview(); } });
+  const keepSites = h('textarea', { rows: 2, spellcheck: false, placeholder: 'github.com, google.com' });
+  keepSites.value = settings.clearKeepSites || '';
+  keepSites.addEventListener('change', async () => { await save({ clearKeepSites: keepSites.value }); loadPreview(); });
+  const exitClean = h('input', { type: 'checkbox', class: 'switch', checked: !!settings.cleanOnExit, onchange: () => save({ cleanOnExit: exitClean.checked }) });
+  const exitHist = h('input', { type: 'checkbox', checked: settings.cleanOnExitHistory !== false, onchange: () => save({ cleanOnExitHistory: exitHist.checked }) });
+  const exitDowns = h('input', { type: 'checkbox', checked: settings.cleanOnExitDownloads !== false, onchange: () => save({ cleanOnExitDownloads: exitDowns.checked }) });
+  const exitCookies = h('input', { type: 'checkbox', checked: !!settings.cleanOnExitCookies, onchange: () => save({ cleanOnExitCookies: exitCookies.checked }) });
+  const exitCache = h('input', { type: 'checkbox', checked: !!settings.cleanOnExitCache, onchange: () => save({ cleanOnExitCache: exitCache.checked }) });
+
   const loadPreview = async () => {
     try {
       const p = await w3ir.invoke('clear:preview', { range: range.value });
-      preview.textContent = t('За період: {0} записів історії, {1} у списку завантажень. Кеш {2}, дані сайтів {3}. Кеш і дані сайтів стираються повністю.', p.history, p.downloads, fmtBytes(p.cacheBytes), fmtBytes(p.siteBytes));
+      preview.textContent = p.keptCount > 0
+        ? t('За період: {0} записів історії, {1} у списку завантажень. Кеш {2}, дані сайтів {3}. Захищено від виходу доменів: {4}.', p.history, p.downloads, fmtBytes(p.cacheBytes), fmtBytes(p.siteBytes), p.keptCount)
+        : t('За період: {0} записів історії, {1} у списку завантажень. Кеш {2}, дані сайтів {3}. Кеш і дані сайтів стираються повністю.', p.history, p.downloads, fmtBytes(p.cacheBytes), fmtBytes(p.siteBytes));
     } catch { preview.textContent = 'Не вдалося порахувати обсяг.'; }
   };
   range.addEventListener('change', loadPreview);
@@ -68,7 +80,7 @@ async function main() {
 
   // ---------- дозволи та винятки сайтів ----------
   const sitesBox = h('div', { class: 'list' });
-  const PERM_NAMES = { media: 'Камера/мікрофон', geolocation: 'Геолокація', notifications: 'Сповіщення', 'clipboard-read': 'Читання буфера обміну' };
+  const PERM_NAMES = { camera: 'Камера', microphone: 'Мікрофон', media: 'Камера/мікрофон', geolocation: 'Геолокація', notifications: 'Сповіщення', 'clipboard-read': 'Читання буфера обміну' };
   const renderSites = async () => {
     const r = await w3ir.invoke('sites:list');
     sitesBox.textContent = '';
@@ -478,6 +490,7 @@ async function main() {
       toggle('stripTracking', 'Прибирати трекінгові параметри з адрес', 'utm_*, fbclid, gclid та подібні'),
       toggle('fingerprintProtection', 'Захист від цифрових відбитків (Canvas, екран)', 'Маскування характеристик пристрою, округлення екрана та захист Canvas від зняття відбитків'),
       toggle('safeBrowsing', 'Захист від шахрайських сайтів', 'Блокує відомі фішингові та шкідливі сайти й попереджає про підробні адреси (двійники банків, бірж, гаманців). Перевірка локальна'),
+      toggle('blockCamera', 'Блокувати камеру за замовчуванням', 'Сайти не можуть запитувати вебкамеру, доки ви самі не виберете «Дозволити» для потрібного сайту в панелі замка в адресному рядку'),
       toggle('sendGpc', 'Надсилати «Не відстежувати» (DNT / GPC)', 'Сайти отримують сигнал, що ви не хочете персоналізації')),
     safeBox,
     h('h2', { id: 'sec-sites' }, 'Дозволи та винятки сайтів'),
@@ -566,6 +579,15 @@ async function main() {
         h('label', null, cache, ' Кеш'),
         preview),
       h('div', null, clear, status)),
+      h('div', { class: 'row' }, h('div', null, h('div', null, 'Не виходити із закріплених вкладок'), h('div', { class: 'd' }, 'Під час очищення даних сайтів зберігати cookie та вхід для сайтів, відкритих у закріплених вкладках.')), keepPinned),
+      h('div', { class: 'row' }, h('div', { style: 'flex:1' }, h('div', null, 'Залишити вхід на сайтах'), h('div', { class: 'd' }, 'Домени через кому або з нового рядка: їхні cookie та локальні дані не стираються ні вручну, ні при виході.'), keepSites)),
+      h('div', { class: 'row' }, h('div', null, h('div', null, 'Очищувати дані при виході з браузера'), h('div', { class: 'd' }, 'Виконується під час закриття останнього вікна. Сайти зі списку винятків та закріплених вкладок вище зберігають вхід.')), exitClean),
+      h('div', { class: 'row' }, h('div', null,
+        h('div', { class: 'd', style: 'margin-bottom:4px' }, 'Що саме прибирати при виході:'),
+        h('label', null, exitHist, ' Історія'), ' ',
+        h('label', null, exitDowns, ' Список завантажень'), ' ',
+        h('label', null, exitCookies, ' Cookie та дані сайтів'), ' ',
+        h('label', null, exitCache, ' Кеш'))),
       h('div', { class: 'row' }, h('div', { class: 'd' }, 'Файли завантажень на диску, паролі, гаманець і закладки це очищення не чіпає.'))),
     h('p', { id: 'sec-foot', class: 'note' }, `W3IR Browser ${version} · на основі Chromium/Electron`));
   if (location.hash && location.hash.length > 1) {

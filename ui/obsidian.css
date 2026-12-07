@@ -78,5 +78,8 @@ body.vertical #sleepall { margin: 8px 0 0; }
   #toolbar > button#copilot::before { content: "\2726"; font-size: 14px; }
 }
 @media (max-width: 600px) {
+  #toolbar { gap: 2px; padding: 0 4px; }
   #toolbar > button#home, #toolbar > button#vault, #toolbar > button#dl, #toolbar > button#notesbtn, #toolbar > button#toolsbtn { display: none; }
+  #sec.warn { font-size: 0; }
+  #sec.warn::before { content: "\26A0"; font-size: 12px; }
 }

@@ -210,7 +210,7 @@ function createApi(ctx, { fetchFn } = {}) {
       log: cleanupStore().data.log.slice(0, LOG_KEEP),
     };
   }
-  return async function dashboardApi(name, arg) {
+  const api = async function dashboardApi(name, arg) {
     try {
       switch (name) {
         case 'dashboard:state': return { ok: true, ...state(ctx) };
@@ -265,6 +265,8 @@ function createApi(ctx, { fetchFn } = {}) {
       }
     } catch (e) { return { ok: false, error: clean(e && e.message, 200) }; }
   };
+  api.invalidate = () => { storageCache = { t: 0, data: null }; };
+  return api;
 }
 
 module.exports = { engineLag, measureStorage, pingNetworks, state, metrics, aggregateProcesses, tabRows, createApi, CLIP_CLEAR_MS, cacheNudge };

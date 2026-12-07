@@ -64,9 +64,31 @@ app.on('second-instance', (e, argv) => {
   }
 });
 
-app.on('before-quit', () => {
-  if (manager) for (const c of manager.all()) { c.vault.lock(); c.saveSession(); c.quitting = true; }
+let exitCleaned = false;
+app.on('before-quit', (e) => {
+  if (manager) for (const c of manager.all()) {
+    c.vault.lock();
+    if (!exitCleaned) c.saveSession();
+    c.quitting = true;
+  }
   flushAll();
+  if (!exitCleaned && manager) {
+    const tasks = manager.all().filter(c => c.cfg().cleanOnExit);
+    if (tasks.length) {
+      exitCleaned = true;
+      e.preventDefault();
+      const { runExitClean } = require('./src/privacy-clean');
+      Promise.race([
+        Promise.allSettled(tasks.map(c => runExitClean(c))),
+        new Promise(r => setTimeout(r, 4000)),
+      ]).finally(() => {
+        try { flushAll(); } catch { /* ignore */ }
+        app.quit();
+      });
+    } else {
+      exitCleaned = true;
+    }
+  }
 });
 app.on('will-quit', () => {
   try { flushAll(); } catch (e) { crashLog.note('flush-on-quit', e); }

@@ -234,11 +234,13 @@ function paintTabs(s) {
 
 function render(s) {
   renderSplitBar(s.splitGeom);
+  const enteredPresenting = !!s.presenting && !state.presenting;
   state = s;
   window.__updState = s.update && s.update.state;
   document.body.classList.toggle('incog', s.incognito);
   document.body.classList.toggle('vertical', !!s.vertical);
   if (s.presenting && editing) editing = null;
+  if (enteredPresenting) $('find').value = '';
   document.body.classList.toggle('presenting', !!s.presenting);
   $('present').hidden = !s.presenting;
   if (s.presenting && sugg.open) closeSuggest();
@@ -601,10 +603,17 @@ function renderNotes(s) {
   }
   for (const n of items) {
     const card = el('div', 'notecard');
-    card.append(el('div', 'notet', n.title || 'Без назви'));
-    if (n.text) card.append(el('div', 'noteb', n.text));
+    const titleEl = el('div', 'notet', n.title || 'Без назви');
+    if (n.title) titleEl.setAttribute('data-notr', '');
+    card.append(titleEl);
+    if (n.text) {
+      const bodyEl = el('div', 'noteb', n.text);
+      bodyEl.setAttribute('data-notr', '');
+      card.append(bodyEl);
+    }
     if (n.url) {
       const link = el('button', 'noteu', n.url);
+      link.setAttribute('data-notr', '');
       link.onclick = () => api.cmd('go', n.url);
       card.append(link);
     }
@@ -632,7 +641,10 @@ function openNote(n) {
   $('noteerr').textContent = '';
   $('notetitle').value = n ? n.title : '';
   $('notetext').value = n ? n.text : '';
-  $('noteurl').checked = !n;
+  const canUrl = !state.incognito;
+  $('noteurl').disabled = !canUrl;
+  $('noteurl').parentElement.hidden = !canUrl;
+  $('noteurl').checked = canUrl && !n;
   $('notetext').focus();
 }
 
@@ -679,9 +691,11 @@ function fillUnits() {
 }
 
 function paintUnits() {
-  const n = Number(String($('unitval').value).replace(',', '.'));
+  const raw = String($('unitval').value).trim().replace(',', '.');
+  const n = raw === '' ? NaN : Number(raw);
   const r = w3irUnits.convert($('unitkind').value, $('unitfrom').value, $('unitto').value, n);
-  $('unitout').textContent = r == null || !Number.isFinite(r) ? '—' : String(Math.round(r * 1e6) / 1e6);
+  const shown = r == null ? null : w3irCalc.format(r);
+  $('unitout').textContent = shown == null ? '—' : shown;
 }
 
 $('notesbtn').onclick = () => api.cmd('sideToggle', 'notes');
@@ -692,7 +706,7 @@ $('notecancel').onclick = () => { $('noteform').hidden = true; noteEditing = nul
 $('notesave').onclick = async () => {
   const a = (state.tabs || []).find(t => t.id === state.activeId);
   const prev = noteEditing && (state.notes || []).find(n => n.id === noteEditing);
-  const url = $('noteurl').checked ? ((a && a.url) || '') : (prev ? prev.url : '');
+  const url = (!state.incognito && $('noteurl').checked) ? ((a && a.url) || '') : (prev ? prev.url : '');
   const r = await api.cmd('notesOp', { op: noteEditing ? 'update' : 'create', id: noteEditing, title: $('notetitle').value, text: $('notetext').value, url });
   $('noteerr').textContent = r && r.ok ? '' : (r && r.error) || 'Не вдалося зберегти.';
   if (r && r.ok) { $('noteform').hidden = true; noteEditing = null; }

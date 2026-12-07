@@ -362,6 +362,8 @@ function registerIpc(resolve) {
     homepage: 'string', searchEngine: 'string', startup: 'string', adblock: 'boolean', cookieBanners: 'boolean',
     sendGpc: 'boolean', showBookmarksBar: 'boolean', askDownload: 'boolean', downloadDir: 'string',
     httpsFirst: 'boolean', stripTracking: 'boolean', protection: 'string', fingerprintProtection: 'boolean', sleepTabs: 'boolean', sleepMinutes: 'number', verticalTabs: 'boolean', savePasswords: 'boolean', safeBrowsing: 'boolean', theme: 'string', language: 'string', keywords: 'string', torrentConfirm: 'boolean', arweaveForSites: 'boolean',
+    blockCamera: 'boolean', clearKeepSites: 'string', clearKeepPinned: 'boolean',
+    cleanOnExit: 'boolean', cleanOnExitHistory: 'boolean', cleanOnExitDownloads: 'boolean', cleanOnExitCookies: 'boolean', cleanOnExitCache: 'boolean',
   };
 
   ipcMain.handle('internal', async (e, name, arg) => {
@@ -437,7 +439,7 @@ function registerIpc(resolve) {
             setImmediate(() => reloadUi(ctx));
             continue;
           }
-          cfg[k] = k === 'keywords' ? v.slice(0, 4000) : v;
+          cfg[k] = (k === 'keywords' || k === 'clearKeepSites') ? v.slice(0, 4000) : v;
         }
         ctx.settingsStore.save();
         ctx.relayoutAll();
@@ -503,20 +505,24 @@ function registerIpc(resolve) {
         return items;
       }
       case 'resolve': return ctx.resolveInput(arg.text);
-      case 'topsites': return ctx.topSites(8);
+      case 'topsites': return ctx.presenting ? [] : ctx.topSites(8);
       case 'startinfo': return require('./startpage').info(ctx);
       case 'history:get': return ctx.places.visits({ query: arg && arg.query, limit: 500 });
       case 'history:remove': ctx.places.removeVisit(arg && arg.id); return true;
-      case 'history:clear': ctx.places.clear(); return true;
+      case 'history:clear':
+        ctx.places.clear();
+        for (const w of ctx.windows) if (!w.incognito) w.closedStack = [];
+        return true;
       case 'bookmarks:get': return ctx.bookmarks();
       case 'bookmarks:remove': {
         ctx.bookmarkDelete(arg.url);
         return true;
       }
-      case 'stash:list': return ctx.places.listStashes(arg && arg.limit);
-      case 'stash:get': return ctx.places.getStash(arg && arg.id);
+      case 'stash:list': return ctx.presenting ? [] : ctx.places.listStashes(arg && arg.limit);
+      case 'stash:get': return ctx.presenting ? null : ctx.places.getStash(arg && arg.id);
       case 'stash:delete': return ctx.places.deleteStash(arg && arg.id);
       case 'stash:restore': {
+        if (ctx.presenting) return false;
         const s = ctx.places.getStash(arg && arg.id);
         if (s && s.tabs && entry.win) {
           s.tabs.forEach(tab => { if (tab.url && STASH_URL_RE.test(tab.url)) entry.win.createTab(tab.url, { activate: false }); });
@@ -528,27 +534,35 @@ function registerIpc(resolve) {
       case 'downloads:action': ctx.downloads.action(arg.id, arg.action, entry.win); return true;
       case 'clear:preview':
       case 'clear': {
-        const { sinceFor, sessionList, measureSessions, clearSessionData } = require('./privacy-clean');
+        const { sinceFor, sessionList, measureSessions, clearSessionData, effectiveKeepHosts } = require('./privacy-clean');
         const since = sinceFor((arg && arg.range) || 'all');
         if (since == null) throw new Error('Невідомий період');
         const sessions = sessionList(ctx, entry.win);
+        const keepHosts = entry.win.incognito ? [] : effectiveKeepHosts(ctx);
         const { measureStorage } = require('./dashboard');
         if (name === 'clear:preview') {
           const measured = await measureSessions(sessions, measureStorage);
-          return { history: ctx.places.countSince(since), downloads: ctx.downloads.countSince(since), cacheBytes: measured.cache, siteBytes: measured.site };
+          return { history: ctx.places.countSince(since), downloads: ctx.downloads.countSince(since), cacheBytes: measured.cache, siteBytes: measured.site, keptCount: keepHosts.length };
         }
         const wantCache = !!arg.cache;
         const wantSites = !!arg.cookies;
         const before = (wantCache || wantSites) ? await measureSessions(sessions, measureStorage) : null;
         const history = arg.history ? ctx.places.clearSince(since) : 0;
+        if (arg.history && !entry.win.incognito) {
+          for (const w of ctx.windows) {
+            if (w.incognito) continue;
+            w.closedStack = since > 0 ? w.closedStack.filter(c => c && c.time && c.time < since) : [];
+          }
+        }
         const downloads = arg.downloads ? ctx.downloads.clearSince(since) : 0;
-        for (const s of sessions) await clearSessionData(s, { cache: wantCache, cookies: wantSites });
+        for (const s of sessions) await clearSessionData(s, { cache: wantCache, cookies: wantSites, keepHosts });
+        if ((wantCache || wantSites) && ctx.dashboardApi && typeof ctx.dashboardApi.invalidate === 'function') ctx.dashboardApi.invalidate();
         let freed = 0;
         if (before) {
           const after = await measureSessions(sessions, measureStorage);
           freed = Math.max(0, (before.cache + before.site) - (after.cache + after.site));
         }
-        return { history, downloads, freed };
+        return { history, downloads, freed, keptCount: wantSites ? keepHosts.length : 0 };
       }
       default: throw new Error('unknown');
     }

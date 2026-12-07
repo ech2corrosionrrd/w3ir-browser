@@ -21,9 +21,12 @@
   function start() { return { display: '0', acc: null, op: null, fresh: true, err: false }; }
 
   function press(state, key) {
-    const s = { ...state, err: false };
     if (key === 'ac') return start();
-    if (s.err) return key === 'ac' ? start() : s;
+    if (state.err) {
+      if (/^[0-9]$/.test(key) || key === '.') return press(start(), key);
+      return state;
+    }
+    const s = { ...state, err: false };
     if (key === 'back') {
       if (s.fresh) return s;
       const next = s.display.length > 1 ? s.display.slice(0, -1) : '0';

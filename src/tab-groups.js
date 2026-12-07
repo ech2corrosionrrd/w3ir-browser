@@ -212,7 +212,7 @@ const methods = {
     const g = this.groups.get(groupId);
     if (!g) return;
     Menu.buildFromTemplate([
-      { label: tr('Перейменувати групу'), click: () => this.chrome.send('group-edit', { id: groupId }) },
+      ...(this.ctx.presenting ? [] : [{ label: tr('Перейменувати групу'), click: () => this.chrome.send('group-edit', { id: groupId }) }]),
       { label: tr('Колір групи'), submenu: GROUP_COLORS.map(c => ({ label: `${c.dot} ${tr(c.name)}`, type: 'radio', checked: c.key === g.color, click: () => this.setGroupColor(groupId, c.key) })) },
       { label: g.collapsed ? tr('Розгорнути групу') : tr('Згорнути групу'), click: () => this.setGroupCollapsed(groupId, !g.collapsed) },
       { label: tr('Нова вкладка в групі'), click: () => this.exec('groupNewTab', groupId) },
@@ -225,14 +225,15 @@ const methods = {
   // пункти групової частини меню вкладки
   tabGroupMenuItems(tab) {
     if (tab.pinned) return [];
-    const items = [{ label: tr('Додати до нової групи'), click: () => { const id = this.newGroup([tab.id]); if (id) this.chrome.send('group-edit', { id }); } }];
+    const items = [{ label: tr('Додати до нової групи'), click: () => { const id = this.newGroup([tab.id]); if (id && !this.ctx.presenting) this.chrome.send('group-edit', { id }); } }];
     const others = this.groupList().filter(g => g.id !== tab.group);
     if (others.length) {
       items.push({
         label: tr('Додати до групи'),
         submenu: others.map(g => {
           const c = GROUP_COLORS.find(x => x.key === g.color) || GROUP_COLORS[0];
-          return { label: `${c.dot} ${g.name || 'Без назви'} (${g.count})`, click: () => this.addToGroup(tab.id, g.id) };
+          const labelName = (!this.ctx.presenting && g.name) ? g.name : tr('Без назви');
+          return { label: `${c.dot} ${labelName} (${g.count})`, click: () => this.addToGroup(tab.id, g.id) };
         }),
       });
     }

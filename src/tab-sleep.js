@@ -2,6 +2,7 @@
 // Керування сплячими вкладками для економії пам'яті:
 // автоматичний перехід у сон після періоду неактивності та відновлення стану.
 const { isWebUrl } = require('./util');
+const { hasActiveMedia } = require('./media-capture');
 
 const SLEEP_ENV = Number(process.env.W3IR_SLEEP_MS) || 0; // перекриває налаштування (для тестів)
 const SLEEP_MINUTES = [5, 15, 30, 60, 120];
@@ -9,7 +10,7 @@ const SLEEP_MINUTES = [5, 15, 30, 60, 120];
 const methods = {
   // ---------- сплячі вкладки (економія пам'яті) ----------
   sleepTab(tab) {
-    if (tab.sleep || tab.id === this.activeId) return false;
+    if (tab.sleep || tab.id === this.activeId || hasActiveMedia(tab)) return false;
     const wc = tab.view.webContents;
     const url = this.tabUrl(tab);
     if (!isWebUrl(url) || wc.isCurrentlyAudible() || wc.isLoading()) return false;
@@ -60,7 +61,7 @@ const methods = {
       const after = this.sleepDelay();
       for (const t of this.tabs.slice()) {
         if (this.split && (t.id === this.split.a || t.id === this.split.b)) continue;
-        if (t.sleep || t.pinned || t.playing || t.id === this.activeId || now - t.lastActive <= after) continue;
+        if (t.sleep || t.pinned || t.playing || hasActiveMedia(t) || t.id === this.activeId || now - t.lastActive <= after) continue;
         if (await this.hasUnsavedInput(t)) continue;
         if (this.tabs.includes(t) && t.id !== this.activeId) this.sleepTab(t);
       }
@@ -75,7 +76,7 @@ const methods = {
     try {
       for (const t of this.tabs.slice()) {
         if (this.split && (t.id === this.split.a || t.id === this.split.b)) continue;
-        if (t.sleep || t.pinned || t.playing || t.id === this.activeId) continue;
+        if (t.sleep || t.pinned || t.playing || hasActiveMedia(t) || t.id === this.activeId) continue;
         if (await this.hasUnsavedInput(t)) continue;
         if (this.tabs.includes(t) && t.id !== this.activeId && this.sleepTab(t)) n++;
       }

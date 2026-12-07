@@ -85,7 +85,10 @@ function pill(ic, label, value, href, cls = '') {
     h('span', { class: 'pi' }, icon(ic, 17)), h('span', { class: 'pt' }, h('span', { class: 'pl' }, label), h('span', { class: 'pv' }, value)));
 }
 
+const PRESENTING_ALLOW = new Set(['w3ir://help', 'w3ir://settings']);
+
 function statusRow(i) {
+  if (i.presenting) return '';
   const up = i.update && i.update.state === 'ready';
   const wallet = { none: t('Не створено'), locked: t('Заблоковано'), ready: t('Готовий') }[i.wallet] || '—';
   const dl = i.downloads.active ? (i.downloads.percent >= 0 ? t('{0} активних · {1} %', i.downloads.active, i.downloads.percent) : t('{0} активних', i.downloads.active)) : t('Немає активних');
@@ -98,8 +101,11 @@ function statusRow(i) {
     pill('download', t('Завантаження'), dl, 'w3ir://downloads'));
 }
 
-function launchers(hideWallet) {
-  return h('div', { class: 'groups' }, LAUNCHERS.map(([group, all], gi) => [group, hideWallet ? all.filter(x => x[3] !== 'w3ir://wallet') : all, gi]).map(([group, items, gi]) => h('section', { class: 'group g' + gi },
+function launchers(hideWallet, presenting) {
+  const groups = LAUNCHERS
+    .map(([group, all], gi) => [group, all.filter(x => (!hideWallet || x[3] !== 'w3ir://wallet') && (!presenting || PRESENTING_ALLOW.has(x[3]))), gi])
+    .filter(([, items]) => items.length > 0);
+  return h('div', { class: 'groups' }, groups.map(([group, items, gi]) => h('section', { class: 'group g' + gi },
     h('h3', null, group),
     h('div', { class: 'lcs' }, items.map(([ic, name, desc, href, key]) => h('a', { class: 'lc', href, title: t(name) + ' — ' + t(desc) + (key ? ' (' + key + ')' : '') },
       h('span', { class: 'lic' }, icon(ic, 21)),
@@ -173,10 +179,11 @@ async function main() {
     return row;
   })) : null;
 
+  const presenting = !!(info && info.presenting);
   const main = h('div', { class: 'col-main' },
-    h('h2', null, 'Швидкий доступ'), launchers(info && info.wallet === 'hidden'),
-    ...(stashBox ? [h('h2', null, 'Відкладені вкладки'), stashBox] : []),
-    h('h2', null, 'Мої сайти'), tiles);
+    h('h2', null, 'Швидкий доступ'), launchers(info && info.wallet === 'hidden', presenting),
+    ...(!presenting && stashBox ? [h('h2', null, 'Відкладені вкладки'), stashBox] : []),
+    ...(presenting ? [] : [h('h2', null, 'Мої сайти'), tiles]));
 
   // бокова колонка: закладки, порада, гарячі клавіші
   const bms = info && info.bookmarks.length
@@ -189,8 +196,10 @@ async function main() {
     h('button', { class: 'link', type: 'button', onclick: () => { tipIndex = (tipIndex + 1) % TIPS.length; tipText.textContent = t(TIPS[tipIndex]); } }, t('Ще порада')));
   const keys = h('div', { class: 'keys' }, KEYS.map(([k, d]) => h('div', { class: 'key' }, h('kbd', null, k), h('span', null, d))));
   const side = h('aside', { class: 'col-side' },
-    h('h2', null, 'Закладки'), bms,
-    info && info.bookmarkCount > info.bookmarks.length ? h('a', { class: 'more', href: 'w3ir://bookmarks' }, t('Усі закладки ({0})', info.bookmarkCount)) : h('a', { class: 'more', href: 'w3ir://bookmarks' }, 'Відкрити закладки'),
+    ...(presenting ? [] : [
+      h('h2', null, 'Закладки'), bms,
+      info && info.bookmarkCount > info.bookmarks.length ? h('a', { class: 'more', href: 'w3ir://bookmarks' }, t('Усі закладки ({0})', info.bookmarkCount)) : h('a', { class: 'more', href: 'w3ir://bookmarks' }, 'Відкрити закладки'),
+    ]),
     h('h2', null, 'Порада'), tipCard,
     h('h2', null, 'Гарячі клавіші'), keys);
 

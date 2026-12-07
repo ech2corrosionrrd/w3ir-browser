@@ -4,9 +4,15 @@ const crypto = require('crypto');
 
 const MAX = { notes: 200, title: 200, text: 8000, url: 2000, query: 200 };
 const BOXES = new Set(['notes', 'archive', 'trash']);
+const SAFE_NOTE_URL = /^(https?|w3ir|ar|ipfs|ipns):\/\//i;
 
 function clean(value, max) {
   return String(value == null ? '' : value).replace(/\u0000/g, '').slice(0, max);
+}
+
+function cleanUrl(value) {
+  const u = clean(value, MAX.url).trim();
+  return u && SAFE_NOTE_URL.test(u) ? u : '';
 }
 
 function viewOf(items, box, query) {
@@ -33,7 +39,7 @@ class Notes {
     if (op === 'create' || op === 'update') {
       const title = clean(arg.title, MAX.title);
       const text = clean(arg.text, MAX.text);
-      const url = clean(arg.url, MAX.url);
+      const url = cleanUrl(arg.url);
       if (!title && !text) return fail('Порожня нотатка.');
       if (op === 'create') {
         if (items.filter((n) => n.box !== 'trash').length >= MAX.notes) return fail('Забагато нотаток.');

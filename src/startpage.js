@@ -21,6 +21,7 @@ function recentBookmarks(list, limit = 8) {
 }
 
 function info(ctx, deps = {}) {
+  const presenting = !!ctx.presenting;
   const base = ctx.manager ? ctx.manager.ctx('default') : ctx;
   let total = 0, sleeping = 0;
   for (const w of base.windows) {
@@ -28,20 +29,22 @@ function info(ctx, deps = {}) {
     for (const t of w.tabs) { total++; if (t.sleep) sleeping++; }
   }
   const w = ctx.wallet;
-  const walletState = w && w.hidden() ? 'hidden' : (!w || !w.exists() ? 'none' : (ctx.vault.status() === 'unlocked' ? 'ready' : 'locked'));
-  const up = ctx.manager && ctx.manager.updater ? ctx.manager.updater.brief() : null;
+  const walletState = presenting || (w && w.hidden()) ? 'hidden' : (!w || !w.exists() ? 'none' : (ctx.vault.status() === 'unlocked' ? 'ready' : 'locked'));
+  const up = !presenting && ctx.manager && ctx.manager.updater ? ctx.manager.updater.brief() : null;
   const s = ctx.stats || { blocked: 0, cookies: 0, https: 0, threats: 0 };
-  const dl = ctx.downloads ? ctx.downloads.summary() : { active: 0, percent: -1 };
+  const dl = !presenting && ctx.downloads ? ctx.downloads.summary() : { active: 0, percent: -1 };
   const cfg = ctx.cfg();
+  const bms = presenting || !ctx.bookmarks ? [] : ctx.bookmarks();
   return {
     version: deps.version || require('electron').app.getVersion(),
+    presenting,
     tabs: { total, sleeping },
     protection: { mode: cfg.protection || 'standard', adblock: !!cfg.adblock, safe: cfg.safeBrowsing !== false, blocked: s.blocked + s.cookies + s.https + s.threats },
     update: up ? { state: up.state, version: up.version || '' } : null,
     wallet: walletState,
     downloads: { active: dl.active, percent: dl.percent },
-    bookmarks: recentBookmarks(ctx.bookmarks ? ctx.bookmarks() : [], 8),
-    bookmarkCount: (ctx.bookmarks ? ctx.bookmarks() : []).length,
+    bookmarks: recentBookmarks(bms, 8),
+    bookmarkCount: bms.length,
     engine: (ctx.ENGINES[cfg.searchEngine] || ctx.ENGINES.google).name,
   };
 }

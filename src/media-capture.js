@@ -55,13 +55,27 @@ const methods = {
     for (const t of this.tabs) {
       const s = sumFrames(t.mediaFrames);
       if (s.video + s.audio + s.display === 0) continue;
-      let origin = '';
-      try {
-        const u = new URL(this.tabUrl(t));
-        if (u.protocol === 'https:' || u.protocol === 'http:') origin = u.origin;
-      } catch { /* немає адреси */ }
-      if (origin) this.ctx.setSitePerm(t.ses || this.ses, origin, 'media', null);
+      const origins = new Set();
+      const addOrigin = (raw) => {
+        try {
+          const u = new URL(raw);
+          if (u.protocol === 'https:' || u.protocol === 'http:') origins.add(u.origin);
+        } catch { /* немає адреси */ }
+      };
+      addOrigin(this.tabUrl(t));
       const wc = t.view && t.view.webContents;
+      if (wc) {
+        try {
+          const tree = wc.mainFrame && wc.mainFrame.framesInSubtree;
+          if (Array.isArray(tree)) for (const f of tree) addOrigin(f && f.url);
+        } catch { /* фрейми вже закрито */ }
+      }
+      const ses = t.ses || this.ses;
+      for (const origin of origins) {
+        if (s.video > 0) this.ctx.setSitePerm(ses, origin, 'camera', null);
+        if (s.audio > 0) this.ctx.setSitePerm(ses, origin, 'microphone', null);
+        if (s.video === 0 && s.audio === 0) this.ctx.setSitePerm(ses, origin, 'media', null);
+      }
       if (wc) haltInPage(wc);
       t.mediaFrames = new Map();
     }
@@ -69,4 +83,10 @@ const methods = {
   },
 };
 
-module.exports = { methods, sumFrames, hostOf, sameCounts };
+function hasActiveMedia(tab) {
+  if (!tab || !tab.mediaFrames) return false;
+  const s = sumFrames(tab.mediaFrames);
+  return (s.video + s.audio + s.display) > 0;
+}
+
+module.exports = { methods, sumFrames, hostOf, sameCounts, hasActiveMedia };

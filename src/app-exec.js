@@ -84,7 +84,7 @@ const methods = {
         this.switchTab(vis[(i + (cmd === 'nextTab' ? 1 : n - 1) + n) % n].id);
         break;
       }
-      case 'groupNew': { const id = this.newGroup([arg]); if (id) this.chrome.send('group-edit', { id }); break; }
+      case 'groupNew': { const id = this.newGroup([arg]); if (id && !ctx.presenting) this.chrome.send('group-edit', { id }); break; }
       case 'groupAdd': if (arg) this.addToGroup(arg.tabId, arg.groupId); break;
       case 'groupRemoveTab': this.removeFromGroup(arg); break;
       case 'groupMenu': this.groupMenu(arg); break;
@@ -131,7 +131,7 @@ const methods = {
         break;
       case 'home': if (t) this.navigate(t, ctx.cfg().homepage || NEWTAB); break;
       case 'focusUrl': this.focusUrlBar(); break;
-      case 'bookmark': this.toggleBookmark(); break;
+      case 'bookmark': if (!ctx.presenting) this.toggleBookmark(); break;
       case 'removeBookmark': {
         ctx.bookmarkDelete(arg);
         break;
@@ -216,17 +216,24 @@ const methods = {
       }
       case 'sleepInactive': this.sleepNow().then((n) => this.toast(n ? tr('Приспано вкладок: {0}', n) : 'Немає неактивних вкладок, які можна приспати')); break;
       case 'newWindow': ctx.openWindow({}); break;
-      case 'openProfile': if (ctx.manager && ctx.manager.has(arg)) ctx.manager.open(arg); break;
+      case 'openProfile': if (!ctx.presenting && ctx.manager && ctx.manager.has(arg)) ctx.manager.open(arg); break;
       case 'newIncognito': ctx.openWindow({ incognito: true }); break;
       case 'togglePresenting':
         ctx.presenting = !ctx.presenting;
-        if (ctx.presenting) for (const win of ctx.windows) {
-          win.closeSuggest();
-          win.closeOverlay();
-          win.side = '';
-          win.layout();
-          try { const c = win.wc(); if (c) c.stopFindInPage('clearSelection'); } catch { /* ignore */ }
-          win.chrome.send('find-close');
+        for (const win of ctx.windows) {
+          if (ctx.presenting) {
+            win.closeSuggest();
+            win.closeOverlay();
+            win.side = '';
+            win.layout();
+            try { const c = win.wc(); if (c) c.stopFindInPage('clearSelection'); } catch { /* ignore */ }
+            win.chrome.send('find-close');
+          }
+          for (const tb of win.tabs) {
+            if (!tb.sleep && win.tabUrl(tb) === NEWTAB) {
+              try { tb.view.webContents.reload(); } catch { /* ignore */ }
+            }
+          }
         }
         ctx.pushAll();
         break;
@@ -241,8 +248,9 @@ const methods = {
       }
       case 'notesOp': {
         if (ctx.presenting || this.agent) return { ok: false, error: 'Зараз недоступно.' };
-        const r = ctx.notes.apply(arg || {});
-        this.push();
+        const payload = this.incognito && arg && arg.op === 'create' ? { ...arg, url: '' } : (arg || {});
+        const r = ctx.notes.apply(payload);
+        ctx.pushAll();
         return r;
       }
       case 'tabToWindow': {

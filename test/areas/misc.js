@@ -646,6 +646,7 @@ async function privacyUiTests(ctx) {
   const prev = ctx.presenting;
   ctx.bookmarkSet('https://privacy-ui.example/', 'Секретна закладка');
   ctx.historyAdd('https://privacy-ui.example/page', 'Секретна історія');
+  const st = ctx.places.saveStash('Секретний набір', [{ url: 'https://privacy-ui.example/stash', title: 'Секрет' }]);
   try {
     ctx.presenting = true;
     w.closeSuggest();
@@ -667,6 +668,24 @@ async function privacyUiTests(ctx) {
     ok(pal.tabs.every(t => t.title === 'Вкладка' && t.url === ''), 'presenting: палітра без назв і адрес вкладок');
     ok(!pal.commands.some(c => c.cmd === 'devtools' || (c.cmd === 'openPage' && (c.arg === 'pdftools' || c.arg === 'passwords' || c.arg === 'history'))), 'presenting: палітра без інструментів, паролів та історії');
     ok(await w.chrome.executeJavaScript(`document.querySelector('.tab .title').textContent === 'Вкладка' && !document.querySelector('.tab').title.includes('http')`), 'presenting: на панелі замість назви сторінки написано «Вкладка», без адреси в підказці');
+
+    const nt = w.createTab('w3ir://newtab', { activate: true });
+    await sleep(1200);
+    const ntState = await nt.view.webContents.executeJavaScript(`({
+      tiles: document.querySelectorAll('.tile').length,
+      bms: document.querySelectorAll('.bmlist .bm').length,
+      stashes: document.querySelectorAll('.stash').length,
+      historyLink: !!document.querySelector('a[href="w3ir://history"]'),
+      passwordsLink: !!document.querySelector('a[href="w3ir://passwords"]'),
+    })`);
+    ok(ntState.tiles === 0 && ntState.bms === 0 && ntState.stashes === 0 && !ntState.historyLink && !ntState.passwordsLink, 'presenting: нова вкладка не показує історію, закладки, відкладені набори та посилання на паролі');
+    w.closeTab(nt.id);
+
+    const bg = w.createTab('https://example.com', { activate: false });
+    w.noteMedia(bg, 3, { video: 0, audio: 1, display: 0 });
+    ok(w.sleepTab(bg) === false, 'media: вкладка з активним мікрофоном не засинає');
+    w.closeTab(bg.id);
+
     w.noteMedia(w.active(), 7, { video: 1, audio: 0, display: 0 });
     await sleep(250);
     ok(await w.chrome.executeJavaScript(`document.getElementById('media').hidden === false && document.getElementById('media').title.includes('запис')`), 'media: червона крапка, поки вкладка тримає камеру');
@@ -679,9 +698,24 @@ async function privacyUiTests(ctx) {
     ok(preview && typeof preview.history === 'number' && typeof preview.downloads === 'number' && typeof preview.cacheBytes === 'number' && typeof preview.siteBytes === 'number', 'clear:preview повертає лічильники історії, завантажень, кешу й даних сайтів');
     const bad = await tab.view.webContents.executeJavaScript(`w3ir.invoke('clear:preview', { range: 'nope' }).then(() => 'ok', () => 'err')`);
     ok(bad === 'err', 'clear:preview відхиляє невідомий період');
+
+    // Винятки очищення cookie («Залишити вхід») на реальній сесії Chromium
+    const prevKeep = ctx.cfg().clearKeepSites;
+    await ctx.session.cookies.set({ url: 'https://keep-login.example/', name: 'sid', value: 'stay' });
+    await ctx.session.cookies.set({ url: 'https://drop-tracker.example/', name: 'tid', value: 'gone' });
+    await tab.view.webContents.executeJavaScript(`w3ir.invoke('settings:set', { clearKeepSites: 'keep-login.example', blockCamera: true })`);
+    ok(ctx.cfg().blockCamera === true, 'settings: перемикач блокування камери зберігається');
+    await tab.view.webContents.executeJavaScript(`w3ir.invoke('clear', { history: false, downloads: false, cookies: true, cache: false, range: 'hour' })`);
+    const keptCk = await ctx.session.cookies.get({ url: 'https://keep-login.example/' });
+    const droppedCk = await ctx.session.cookies.get({ url: 'https://drop-tracker.example/' });
+    ok(keptCk.length === 1 && keptCk[0].value === 'stay' && droppedCk.length === 0, 'clear: cookie захищеного домену лишаються, інші стираються');
+    await ctx.session.cookies.remove('https://keep-login.example/', 'sid');
+    await tab.view.webContents.executeJavaScript(`w3ir.invoke('settings:set', { clearKeepSites: ${JSON.stringify(prevKeep || '')}, blockCamera: false })`);
+
     w.closeTab(tab.id);
   } finally {
     ctx.presenting = !!prev;
+    try { ctx.places.deleteStash(st.id); } catch { /* немає */ }
     try { ctx.bookmarkDelete('https://privacy-ui.example/'); } catch { /* немає */ }
     try { ctx.places.removeUrl('https://privacy-ui.example/page'); } catch { /* немає */ }
     w.sendState();
@@ -695,13 +729,31 @@ async function sidePanelTests(ctx) {
   ok(made.ok, 'notes: нотатка створюється локально');
   const id = ctx.notes.items().find(n => n.title === 'Секретна нотатка').id;
   const prev = ctx.presenting;
+  const prevBounds = w.win.getBounds();
   try {
     w.exec('sideToggle', 'notes');
     await sleep(250);
-    ok(await w.chrome.executeJavaScript(`document.getElementById('side').hidden === false && document.getElementById('notelist').textContent.includes('Секретна нотатка')`), 'side: панель приміток показує нотатку');
+    ok(await w.chrome.executeJavaScript(`document.getElementById('side').hidden === false && document.getElementById('notelist').textContent.includes('Секретна нотатка') && document.querySelector('#notelist .notet')?.hasAttribute('data-notr') && document.querySelector('#notelist .noteb')?.hasAttribute('data-notr')`), 'side: панель приміток показує нотатку із захистом data-notr');
     w.exec('sideToggle', 'tools');
     await sleep(200);
     ok(await w.chrome.executeJavaScript(`document.getElementById('toolpane').hidden === false && document.getElementById('calcdisp').textContent === '0'`), 'side: калькулятор відкривається з нуля');
+    const unitCheck = await w.chrome.executeJavaScript(`(() => {
+      document.querySelector('#tooltabs button[data-tool="units"]').click();
+      document.getElementById('unitkind').value = 'temp';
+      document.getElementById('unitkind').dispatchEvent(new Event('change'));
+      document.getElementById('unitval').value = '';
+      document.getElementById('unitval').dispatchEvent(new Event('input'));
+      return document.getElementById('unitout').textContent;
+    })()`);
+    ok(unitCheck === '—', 'side: порожнє поле одиниць показує тире замість нуля температури', unitCheck);
+    w.win.setSize(540, prevBounds.height);
+    w.layout(); w.push();
+    await sleep(250);
+    ok(w.side === 'tools' && w.sideMode() === '' && await w.chrome.executeJavaScript(`document.getElementById('side').hidden === true`), 'side: на вузькому вікні панель тимчасово ховається');
+    w.win.setBounds(prevBounds);
+    w.layout(); w.push();
+    await sleep(250);
+    ok(w.sideMode() === 'tools' && await w.chrome.executeJavaScript(`document.getElementById('side').hidden === false`), 'side: на широкому вікні панель повертається');
     ctx.presenting = true;
     w.side = '';
     w.layout();
@@ -710,6 +762,7 @@ async function sidePanelTests(ctx) {
     ok(await w.chrome.executeJavaScript(`document.getElementById('side').hidden === true && getComputedStyle(document.getElementById('notesbtn')).display === 'none'`), 'side: демонстрація ховає панель і кнопку');
   } finally {
     ctx.presenting = prev;
+    w.win.setBounds(prevBounds);
     ctx.notes.apply({ op: 'move', id, box: 'trash' });
     ctx.notes.apply({ op: 'purge', id });
     w.side = '';

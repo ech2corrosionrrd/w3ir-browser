@@ -9,10 +9,10 @@
   "pages/import.js:57"
  ],
  ". Для цього сайту збережено облікових записів: {0} — клік, щоб заповнити": [
-  "ui/renderer.js:329"
+  "ui/renderer.js:331"
  ],
  ". Клік — заповнити пароль на цій сторінці": [
-  "ui/renderer.js:329"
+  "ui/renderer.js:331"
  ],
  ". Частково:": [
   "pages/import.js:25"
@@ -21,10 +21,10 @@
   "pages/profiles.js:16"
  ],
  "· вікно ШІ відкрито": [
-  "pages/settings.js:221"
+  "pages/settings.js:233"
  ],
  "· перевірено {0}": [
-  "pages/settings.js:121"
+  "pages/settings.js:133"
  ],
  "· призупинено": [
   "pages/downloads.js:32"
@@ -55,16 +55,16 @@
   "pages/wallet-accounts.js:9"
  ],
  "(Інкогніто)": [
-  "src/app-window.js:286"
+  "src/app-window.js:292"
  ],
  "(керування)": [
   "pages/dashboard.js:244"
  ],
  "(Керує ШІ)": [
-  "src/app-window.js:286"
+  "src/app-window.js:292"
  ],
  "(особливих дозволів не просить)": [
-  "src/ipc.js:482"
+  "src/ipc.js:484"
  ],
  "(понад рік)": [
   "src/wallet-signguard.js:113"
@@ -76,7 +76,7 @@
   "pages/dashboard.js:244"
  ],
  "(F1). Наведіть курсор на параметр, щоб побачити пояснення.": [
-  "pages/settings.js:436"
+  "pages/settings.js:448"
  ],
  "), натисніть «Експортувати паролі» і збережіть файл.": [
   "pages/import.js:56"
@@ -118,13 +118,13 @@
   "pages/help-data.js:218"
  ],
  "{0} — {1}, до {2}": [
-  "pages/settings.js:249"
+  "pages/settings.js:261"
  ],
  "{0} · контракт {1}": [
   "src/wallet-evm-nft.js:251"
  ],
  "{0} · сплять: {1}": [
-  "pages/newtab.js:95"
+  "pages/newtab.js:98"
  ],
  "{0} (ваш рахунок)": [
   "src/solana.js:443"
@@ -143,16 +143,16 @@
   "src/wallet-simulate.js:127"
  ],
  "{0} {1} Клік — відкрити · Правий клік — видалити закладку": [
-  "ui/renderer.js:306"
+  "ui/renderer.js:308"
  ],
  "{0} {1} Клік — відкрити у новій вкладці": [
   "ui/overlay.js:243"
  ],
  "{0} активних": [
-  "pages/newtab.js:91"
+  "pages/newtab.js:94"
  ],
  "{0} активних · {1} %": [
-  "pages/newtab.js:91"
+  "pages/newtab.js:94"
  ],
  "{0} байт": [
   "src/wallet-arweave.js:220"
@@ -186,13 +186,14 @@
   "ui/overlay.js:469"
  ],
  "{0} заблоковано · {1}": [
-  "pages/newtab.js:93"
+  "pages/newtab.js:96"
  ],
  "{0} запитує доступ до {1}": [
-  "src/context.js:624"
+  "src/context.js:679",
+  "src/context.js:702"
  ],
  "{0} зараз записує камеру, мікрофон або екран. Клік зупиняє запис і забирає збережений дозвіл.": [
-  "ui/renderer.js:340"
+  "ui/renderer.js:342"
  ],
  "{0} інструкцій": [
   "src/wallet-solana.js:689"
@@ -225,13 +226,13 @@
  "{0} хв": [
   "pages/dashboard.js:27",
   "pages/passwords.js:69",
-  "pages/settings.js:461"
+  "pages/settings.js:473"
  ],
  "{0} хв тому": [
   "pages/dashboard.js:16"
  ],
  "{0} хоче записати весь екран.": [
-  "src/media-watch.js:87"
+  "src/media-watch.js:123"
  ],
  "{0} SOL (без комісії мережі)": [
   "src/solana.js:580"
@@ -250,7 +251,7 @@
   "src/wallet-solana.js:700"
  ],
  "{0}Під час роздачі та завантаження торентів ваша IP-адреса видима іншим учасникам. Завантажуйте лише те, на що маєте право.": [
-  "src/app-window.js:475"
+  "src/app-window.js:489"
  ],
  "{0}Транзакція": [
   "src/wallet-solana.js:689"
@@ -430,19 +431,19 @@
   "pages/wallet-staking.js:14"
  ],
  "⚠ Не захищено": [
-  "ui/renderer.js:270"
+  "ui/renderer.js:272"
  ],
  "✔ {0} {1} підключився {2}": [
-  "pages/settings.js:230"
+  "pages/settings.js:242"
  ],
  "✔ Браузер уже додано в Claude Code. Після нового токена чи порту запис оновлюється сам.": [
-  "pages/settings.js:227"
+  "pages/settings.js:239"
  ],
  "✔ Сервер відповідає ({0} мс), інструментів: {1}.": [
-  "pages/settings.js:208"
+  "pages/settings.js:220"
  ],
  "✘ {0} Перевірте порт, файрвол і чи ввімкнено перемикач.": [
-  "pages/settings.js:208"
+  "pages/settings.js:220"
  ],
  "✦ Помічник": [
   "ui/index.html:34"
@@ -494,22 +495,22 @@
   "ui/overlay.js:467"
  ],
  "1 год": [
-  "pages/settings.js:217"
+  "pages/settings.js:229"
  ],
  "12 слів, з яких програма виводить усі ваші ключі й адреси. Це «головний ключ» від усього: хто її знає, той може забрати кошти. Її не можна змінити чи «скинути» — лише зберегти.": [
   "pages/help-data.js:315"
  ],
  "2 год (типово)": [
-  "pages/settings.js:217"
+  "pages/settings.js:229"
  ],
  "24 год": [
-  "pages/settings.js:218"
+  "pages/settings.js:230"
  ],
  "4 год": [
-  "pages/settings.js:217"
+  "pages/settings.js:229"
  ],
  "8 год": [
-  "pages/settings.js:218"
+  "pages/settings.js:230"
  ],
  "Або введіть vote-адресу валідатора вручну": [
   "pages/wallet-staking.js:92"
@@ -524,7 +525,7 @@
   "pages/passwords.js:138"
  ],
  "Автовимкнення не налаштовано.": [
-  "ui/renderer.js:292"
+  "ui/renderer.js:294"
  ],
  "Автозаповнення": [
   "pages/help-data.js:192"
@@ -533,11 +534,11 @@
   "ui/overlay.js:292"
  ],
  "Автоматичні оновлення": [
-  "pages/settings.js:539",
+  "pages/settings.js:552",
   "pages/help-data.js:397"
  ],
  "Автоматично відкривати http-сайти через https, якщо це можливо": [
-  "pages/settings.js:477"
+  "pages/settings.js:489"
  ],
  "Автоматично: коли з’явиться кнопка ⬆ або пункт меню «Оновити до …», натисніть його. Вручну: Налаштування → «Оновлення браузера» → «Перевірити оновлення». Дані й налаштування при оновленні зберігаються. Портативна версія автоматично не оновлюється — завантажте нову.": [
   "pages/help-data.js:489"
@@ -657,7 +658,7 @@
   "pages/wallet.js:141"
  ],
  "Активні фільтри EasyList / EasyPrivacy / uBlock + приховування рекламних блоків": [
-  "pages/settings.js:475"
+  "pages/settings.js:487"
  ],
  "Активно": [
   "ui/overlay.js:490",
@@ -667,7 +668,7 @@
   "pages/dashboard.js:174"
  ],
  "Актуальна версія {0}": [
-  "pages/newtab.js:94"
+  "pages/newtab.js:97"
  ],
  "Аналізуємо транзакцію локально…": [
   "ui/overlay.js:171"
@@ -676,7 +677,7 @@
   "ui/index.html:69"
  ],
  "Архів порожній.": [
-  "ui/renderer.js:599"
+  "ui/renderer.js:601"
  ],
  "Б": [
   "pages/common.js:19",
@@ -704,7 +705,7 @@
  "Без назви": [
   "src/app-commands.js:51",
   "src/tab-groups.js:235",
-  "ui/renderer.js:604"
+  "ui/renderer.js:606"
  ],
  "без обмеження": [
   "src/wallet-signguard.js:111"
@@ -716,7 +717,7 @@
   "ui/overlay.js:498"
  ],
  "Без скриптів частина сайтів не працює.": [
-  "pages/settings.js:554"
+  "pages/settings.js:567"
  ],
  "Без скриптів частина сторінок не працює або виглядає порожньою: тоді вимкніть перемикач і сторінка перезавантажиться.": [
   "pages/help-data.js:129"
@@ -741,16 +742,16 @@
   "pages/newtab.js:48"
  ],
  "Бета": [
-  "pages/settings.js:558"
+  "pages/settings.js:571"
  ],
  "Бета-версії виходять раніше за стабільні й можуть містити помилки": [
-  "pages/settings.js:129"
+  "pages/settings.js:141"
  ],
  "Бета-канал оновлень": [
   "pages/help-data.js:399"
  ],
  "Більше не питати": [
-  "src/app-window.js:476",
+  "src/app-window.js:490",
   "src/downloads.js:97"
  ],
  "Більше не пропонувати зберігати паролі для цього сайту": [
@@ -770,7 +771,7 @@
   "pages/dashboard.js:183"
  ],
  "Блокувальник реклами й трекерів": [
-  "pages/settings.js:536"
+  "pages/settings.js:549"
  ],
  "Блокування реклами (заблоковано: {0})": [
   "ui/overlay.js:88"
@@ -779,7 +780,7 @@
   "ui/overlay.js:88"
  ],
  "Блокування реклами вимкнено для цього сайту": [
-  "pages/settings.js:81"
+  "pages/settings.js:93"
  ],
  "Блокування реклами вимкнено.": [
   "pages/dashboard.js:193"
@@ -793,14 +794,17 @@
  "Блокування трекерів, реклами та відбитків": [
   "ui/overlay.js:411"
  ],
+ "Блокувати камеру за замовчуванням": [
+  "pages/settings.js:493"
+ ],
  "Блокувати рекламу та трекери": [
-  "pages/settings.js:475"
+  "pages/settings.js:487"
  ],
  "Блокувати сторонні iFrames для поточного сайту (перезавантажить сторінку)": [
   "ui/overlay.js:451"
  ],
  "Блокує відомі фішингові та шкідливі сайти й попереджає про підробні адреси (двійники банків, бірж, гаманців). Перевірка локальна": [
-  "pages/settings.js:480"
+  "pages/settings.js:492"
  ],
  "Блокуються (режим «{0}»)": [
   "ui/overlay.js:480"
@@ -815,7 +819,7 @@
   "src/agent.js:378"
  ],
  "Браузер за замовчуванням": [
-  "pages/settings.js:524",
+  "pages/settings.js:537",
   "pages/help-data.js:396"
  ],
  "Браузер заблокував цю сторінку, щоб захистити ваші паролі, гроші та гаманець. Не вводьте на ній жодних даних.": [
@@ -858,7 +862,7 @@
   "src/ipc.js:142"
  ],
  "Буде показано весь екран, а не окреме вікно. Зупинити запис можна червоною крапкою на панелі інструментів.": [
-  "src/media-watch.js:88"
+  "src/media-watch.js:124"
  ],
  "буде показано після розблокування": [
   "src/wallet-import.js:262"
@@ -870,7 +874,7 @@
   "src/solana.js:524"
  ],
  "В архів": [
-  "ui/renderer.js:615"
+  "ui/renderer.js:624"
  ],
  "Важку обробку виконує окремий короткоживучий воркер: якщо файл пошкоджено, він завеликий або обробка зависла, браузер і вкладки не страждають — операція завершується повідомленням про помилку (таймаут 120 секунд).": [
   "pages/help-data.js:363"
@@ -892,7 +896,7 @@
   "pages/help-data.js:323"
  ],
  "вашого місцезнаходження": [
-  "src/context.js:87"
+  "src/context.js:96"
  ],
  "Вбудований гаманець для мереж **EVM** (Ethereum, Polygon, Base, Arbitrum, Optimism, BNB Chain, Avalanche та власні) і для **Solana**. Сайти бачать його як `window.ethereum`, `window.solana` та «W3IR Wallet» у списку гаманців. Працює у звичайних вікнах на https-сайтах.": [
   "pages/help-data.js:255"
@@ -907,7 +911,7 @@
   "pages/dashboard.js:191"
  ],
  "Вбудовані: gh owner/repo, ghi, ghp, gha, ghc, npm, mdn, yt, wiki, crates, pypi": [
-  "pages/settings.js:522"
+  "pages/settings.js:535"
  ],
  "Введіть адресу або пошуковий запит": [
   "ui/index.html:27"
@@ -916,7 +920,7 @@
   "pages/wallet-staking.js:113"
  ],
  "Введіть майстер-пароль для показу гаманця:": [
-  "pages/settings.js:502"
+  "pages/settings.js:515"
  ],
  "Введіть майстер-пароль, щоб розблокувати сховище.": [
   "ui/overlay.js:272"
@@ -946,7 +950,7 @@
   "src/wallet-safety.js:96"
  ],
  "Версію {0} завантажено й перевірено — готово до встановлення": [
-  "pages/settings.js:109"
+  "pages/settings.js:121"
  ],
  "Версію браузера (розділ «Про програму»), що ви робили перед помилкою та її текст. За потреби додайте `crash.log`, але спершу перегляньте його й приберіть особисте. Ніколи не надсилайте фразу відновлення, приватні ключі, майстер-пароль чи файли `vault.bin`.": [
   "pages/help-data.js:463"
@@ -955,12 +959,12 @@
   "pages/dashboard.js:178"
  ],
  "Версія {0}": [
-  "pages/settings.js:121"
+  "pages/settings.js:133"
  ],
  "Вертикальні вкладки": [
   "src/app-commands.js:53",
   "src/app-commands.js:101",
-  "pages/settings.js:458"
+  "pages/settings.js:470"
  ],
  "Взаємодія": [
   "src/wallet-dapp.js:338"
@@ -969,7 +973,7 @@
   "pages/help-data.js:371"
  ],
  "Ви в режимі інкогніто: історія та cookie не зберігаються.": [
-  "pages/settings.js:437"
+  "pages/settings.js:449"
  ],
  "Ви отримаєте (позицій)": [
   "src/wallet-signguard.js:204"
@@ -985,7 +989,7 @@
  ],
  "Виберіть модель Ollama.": [
   "src/assistant.js:81",
-  "src/ipc.js:453"
+  "src/ipc.js:455"
  ],
  "Виберіть модель.": [
   "src/ollama.js:85"
@@ -994,7 +998,7 @@
   "pages/pdftools.js:138"
  ],
  "Виберіть папку, яку синхронізує OneDrive, Dropbox, Google Drive чи Syncthing. У ній буде лише зашифрований файл.": [
-  "pages/settings.js:283"
+  "pages/settings.js:295"
  ],
  "Виберіть рівно один файл": [
   "pages/pdftools.js:39"
@@ -1018,7 +1022,7 @@
   "pages/pdftools.js:143"
  ],
  "Вибрати папку…": [
-  "pages/settings.js:284"
+  "pages/settings.js:296"
  ],
  "Вибрати файл і відновити": [
   "pages/wallet-setup.js:74"
@@ -1069,7 +1073,7 @@
  "Видалити": [
   "pages/bookmarks.js:20",
   "pages/history.js:30",
-  "pages/newtab.js:167"
+  "pages/newtab.js:173"
  ],
  "Видалити всі збережені cookie та локальні дані для цього сайту": [
   "ui/overlay.js:523"
@@ -1085,7 +1089,7 @@
   "src/ipc-wallet.js:45"
  ],
  "Видалити з групи": [
-  "src/tab-groups.js:240"
+  "src/tab-groups.js:241"
  ],
  "Видалити імпортований рахунок із гаманця?": [
   "src/ipc-wallet.js:122"
@@ -1137,6 +1141,9 @@
  "Виконувані й небезпечні типи (`.js`, `.ps1`, `.bat`, HTML, SVG) у переглядач не входять, а розмір обмежено 5 МБ. Сирий HTML у Markdown показується текстом, посилання дозволені лише `http(s)` і `mailto`.": [
   "pages/help-data.js:87"
  ],
+ "Виконується під час закриття останнього вікна. Сайти зі списку винятків та закріплених вкладок вище зберігають вхід.": [
+  "pages/settings.js:584"
+ ],
  "Використання IPFS / Pinata заборонено: медіафайли NFT мають зберігатися на Arweave (ar://).": [
   "src/arweave.js:295"
  ],
@@ -1144,19 +1151,19 @@
   "pages/help-data.js:111"
  ],
  "Використовується для запитів в адресному рядку": [
-  "pages/settings.js:454"
+  "pages/settings.js:466"
  ],
  "Вимикає сервер керування браузером ШІ й закриває вікно агента. Знову ввімкнути можна в налаштуваннях.": [
-  "src/tips.js:40"
+  "src/tips.js:43"
  ],
  "Вимикати після простою": [
-  "pages/settings.js:224"
+  "pages/settings.js:236"
  ],
  "Вимкнення CPI Guard для токен-акаунта": [
   "src/solana.js:512"
  ],
  "Вимкнення JavaScript і кадрів для сайту": [
-  "pages/settings.js:554"
+  "pages/settings.js:567"
  ],
  "Вимкнено": [
   "pages/dashboard.js:238",
@@ -1167,16 +1174,16 @@
   "ui/overlay.js:468"
  ],
  "Вимкнено за замовчуванням.": [
-  "pages/settings.js:546"
+  "pages/settings.js:559"
  ],
  "Вимкнено, доки не увімкнено в розділі «Гаманець». Лише підпис даних; транзакції не підтримуються.": [
-  "pages/settings.js:555"
+  "pages/settings.js:568"
  ],
  "Вимкнено: лише IPFS, Arweave/Irys і дані з блокчейну (сторонні сайти не бачать вашого IP). Увімкніть, якщо ваші NFT зберігаються на звичайних сайтах: такі сайти побачать ваш IP. Завантаження виконує браузер із захистом від локальних адрес і ліміти розміру.": [
   "pages/wallet-settings.js:68"
  ],
  "Вимкнеться сам після {0} год без дій ШІ.": [
-  "ui/renderer.js:292"
+  "ui/renderer.js:294"
  ],
  "Вимкніть перемикач «Приховувати банери cookie» в Налаштуваннях → Приватність або вимкніть блокувальник лише для цього сайту в панелі інформації про замок біля адреси. Банери приховуються, а не приймаються за вас.": [
   "pages/help-data.js:508"
@@ -1189,7 +1196,7 @@
  ],
  "Вимкнути": [
   "pages/dashboard.js:248",
-  "pages/settings.js:275"
+  "pages/settings.js:287"
  ],
  "Вимкнути блокування реклами": [
   "src/app-commands.js:54"
@@ -1240,7 +1247,7 @@
   "src/wallet-signguard.js:204"
  ],
  "Відкладені вкладки": [
-  "pages/newtab.js:178"
+  "pages/newtab.js:185"
  ],
  "Відкладені набори видно на сторінці нової вкладки: звідти можна відновити весь набір, відкрити окрему вкладку або видалити набір.": [
   "pages/help-data.js:59"
@@ -1256,23 +1263,29 @@
   "pages/wallet-settings.js:40"
  ],
  "Відключити": [
-  "pages/settings.js:148",
+  "pages/settings.js:160",
   "pages/wallet-activity.js:31"
  ],
+ "Відкриває бічну панель локальних приміток профілю.": [
+  "src/tips.js:8"
+ ],
+ "Відкриває бічну панель офлайн-інструментів: калькулятор, таймер і перетворення одиниць.": [
+  "src/tips.js:9"
+ ],
  "Відкриває вікно іншого профілю з окремими даними.": [
-  "src/tips.js:54"
+  "src/tips.js:57"
  ],
  "Відкриває востаннє закриту вкладку.": [
-  "src/tips.js:10"
+  "src/tips.js:13"
  ],
  "відкриває довідку будь-коли.": [
   "pages/help.js:60"
  ],
  "Відкриває друк або збереження сторінки у PDF.": [
-  "src/tips.js:26"
+  "src/tips.js:29"
  ],
  "Відкриває зовнішню програму (GitHub Desktop або VS Code) після вашого підтвердження.": [
-  "src/tips.js:58"
+  "src/tips.js:61"
  ],
  "Відкриває нове вікно браузера в поточному профілі.": [
   "src/tips.js:5"
@@ -1281,13 +1294,13 @@
   "src/tips.js:4"
  ],
  "Відкриває цю вкладку в новому вікні (сторінка завантажиться знову). Також можна перетягнути вкладку за межі панелі вкладок. У приватних вікнах недоступно.": [
-  "src/tips.js:32"
+  "src/tips.js:35"
  ],
  "Відкриває цю сторінку в новій вкладці вибраного контейнера: там сайт не бачить ваших входів з інших контейнерів.": [
-  "src/tips.js:9"
+  "src/tips.js:12"
  ],
  "Відкриє системні налаштування «Програми за замовчуванням» (працює для встановленої версії)": [
-  "pages/settings.js:526"
+  "pages/settings.js:539"
  ],
  "Відкриє сторінку, де потрібно задати майстер-пароль": [
   "ui/overlay.js:269"
@@ -1315,12 +1328,12 @@
   "pages/dashboard.js:241"
  ],
  "Відкрити": [
-  "src/app-window.js:494",
+  "src/app-window.js:508",
   "pages/profiles.js:17",
-  "pages/settings.js:490"
+  "pages/settings.js:503"
  ],
  "Відкрити в {0}": [
-  "src/app-window.js:473"
+  "src/app-window.js:487"
  ],
  "Відкрити в контейнері": [
   "src/app-menus.js:145"
@@ -1329,10 +1342,10 @@
   "src/downloads.js:95"
  ],
  "Відкрити вкладки набору й видалити сам набір": [
-  "pages/newtab.js:166"
+  "pages/newtab.js:172"
  ],
  "Відкрити закладки": [
-  "pages/newtab.js:193"
+  "pages/newtab.js:201"
  ],
  "Відкрити закриту вкладку": [
   "pages/help-data.js:470"
@@ -1341,7 +1354,7 @@
   "src/app-menus.js:187"
  ],
  "Відкрити зовнішню програму?": [
-  "src/app-window.js:495"
+  "src/app-window.js:509"
  ],
  "Відкрити інсталятор": [
   "src/updater.js:222"
@@ -1350,10 +1363,10 @@
   "pages/import.js:59"
  ],
  "Відкрити налаштування": [
-  "pages/settings.js:527"
+  "pages/settings.js:540"
  ],
  "Відкрити нову вкладку": [
-  "pages/settings.js:456"
+  "pages/settings.js:468"
  ],
  "Відкрити посилання в інкогніто": [
   "src/app-menus.js:182"
@@ -1368,13 +1381,13 @@
   "pages/warning.js:40"
  ],
  "Відкрити сторінку гаманця": [
-  "pages/settings.js:499"
+  "pages/settings.js:512"
  ],
  "Відкрити ar://": [
   "pages/wallet-arweave.js:41"
  ],
  "Відкрити magnet-посилання у торент-клієнті?": [
-  "src/app-window.js:474"
+  "src/app-window.js:488"
  ],
  "Відкритих вкладок звичайних вікон немає.": [
   "pages/dashboard.js:161"
@@ -1389,10 +1402,10 @@
   "src/app-menus.js:153"
  ],
  "Відновити": [
-  "ui/renderer.js:621"
+  "ui/renderer.js:630"
  ],
  "Відновити всі": [
-  "pages/newtab.js:165"
+  "pages/newtab.js:171"
  ],
  "Відновити гаманець із резервної копії": [
   "src/ipc-wallet.js:105"
@@ -1407,7 +1420,7 @@
   "src/app-commands.js:43"
  ],
  "Відновити й видалити": [
-  "pages/newtab.js:166"
+  "pages/newtab.js:172"
  ],
  "Відновити його неможливо — це особливість надійного шифрування. Якщо у вас є резервна копія та її пароль, створіть нове сховище та відновіть дані з копії.": [
   "pages/help-data.js:485"
@@ -1416,7 +1429,7 @@
   "src/app-commands.js:45"
  ],
  "Відновити попередню сесію": [
-  "pages/settings.js:456"
+  "pages/settings.js:468"
  ],
  "Відновлення з копії": [
   "pages/passwords.js:121"
@@ -1425,13 +1438,13 @@
   "src/app-exec.js:71"
  ],
  "Відновлено у фонових вкладках": [
-  "pages/newtab.js:163"
+  "pages/newtab.js:169"
  ],
  "Відновлено: рахунків {0}, контактів {1}, імпортованих ключів {2}.": [
   "pages/wallet-setup.js:72"
  ],
  "Відновлює останній збережений набір вкладок.": [
-  "src/tips.js:12"
+  "src/tips.js:15"
  ],
  "Відповідь": [
   "pages/assistant.js:30"
@@ -1467,7 +1480,7 @@
   "src/ollama.js:20"
  ],
  "Вкажіть модель Ollama у Налаштуваннях (Ctrl+,) -> ШІ-помічник.": [
-  "src/app-menus.js:243"
+  "src/app-menus.js:245"
  ],
  "Вкажіть назву контакту.": [
   "src/wallet-extras.js:158"
@@ -1512,10 +1525,10 @@
  "Вкладки": [
   "pages/dashboard.js:95",
   "pages/dashboard.js:104",
-  "pages/newtab.js:95"
+  "pages/newtab.js:98"
  ],
  "Вкладки ({0})": [
-  "src/places.js:393"
+  "src/places.js:396"
  ],
  "Вкладки відкладено у Tab Stash ({0})": [
   "src/app-exec.js:58"
@@ -1528,7 +1541,7 @@
   "pages/help-data.js:469"
  ],
  "Вкладки, закладки та історія": [
-  "pages/settings.js:535"
+  "pages/settings.js:548"
  ],
  "Вкладки, команди, закладки, історія — або введіть адресу чи запит": [
   "ui/overlay.js:324"
@@ -1546,7 +1559,7 @@
   "src/ipc.js:248"
  ],
  "Вкладок: {0}": [
-  "pages/newtab.js:170"
+  "pages/newtab.js:176"
  ],
  "власник токен-акаунта": [
   "src/solana.js:433"
@@ -1558,13 +1571,13 @@
   "pages/help-data.js:34"
  ],
  "Власні: по одному в рядку, формат «слово = https://сайт/?q=%s»": [
-  "pages/settings.js:523"
+  "pages/settings.js:536"
  ],
  "Власного торент-клієнта в браузері немає навмисно (безпека й приватність). Натискання `magnet:` або завантаження `.torrent` пропонує відкрити файл у вашому торент-клієнті (qBittorrent, Transmission…). Перед відкриттям показується застереження, що ваша IP-адреса буде видима іншим учасникам. Запит можна вимкнути («Більше не питати» або в налаштуваннях). Якщо клієнта немає, браузер підкаже, що встановити.": [
   "pages/help-data.js:335"
  ],
  "Вмикає або вимикає блокування реклами й трекерів та перезавантажує сторінку.": [
-  "src/tips.js:19"
+  "src/tips.js:22"
  ],
  "Вміст": [
   "src/wallet-arweave.js:222"
@@ -1621,16 +1634,16 @@
   "src/app-exec.js:163"
  ],
  "Встановити та перезапустити": [
-  "pages/settings.js:124"
+  "pages/settings.js:136"
  ],
  "Встановіть торент-клієнт (наприклад, qBittorrent або Transmission) — і magnet-посилання відкриватимуться в ньому.": [
-  "src/app-window.js:464"
+  "src/app-window.js:478"
  ],
  "Встановлення йде у фоні без вікон і триває 15–30 секунд: браузер закривається, оновлюється й запускається сам. Не відкривайте його вручну під час цього. Якщо версія не змінилась, при наступному запуску браузер запропонує відкрити інсталятор. Хід оновлення записується в журнал `updater.log` (шлях — у налаштуваннях).": [
   "pages/help-data.js:490"
  ],
  "Встановлено найновішу версію": [
-  "pages/settings.js:108"
+  "pages/settings.js:120"
  ],
  "Встановлювач реєструє W3IR Browser у Windows. У налаштуваннях кнопка відкриває системне вікно, де його треба вибрати для http/https. Portable-версія в системі не реєструється.": [
   "pages/help-data.js:396"
@@ -1646,7 +1659,7 @@
   "pages/common.js:34"
  ],
  "г": [
-  "ui/renderer.js:572"
+  "ui/renderer.js:574"
  ],
  "Гаманець": [
   "src/dashboard.js:177",
@@ -1698,7 +1711,7 @@
   "pages/wallet-setup.js:23"
  ],
  "Гаманець приховано. Дані збережено в зашифрованому сховищі.": [
-  "pages/settings.js:499"
+  "pages/settings.js:512"
  ],
  "Гаманець приховано. Натисніть «Показати гаманець», щоб повернути його.": [
   "pages/wallet-setup.js:24"
@@ -1716,16 +1729,16 @@
   "src/wallet.js:147"
  ],
  "Гаманець Arweave для сайтів": [
-  "pages/settings.js:511"
+  "pages/settings.js:524"
  ],
  "Гаманець Arweave для сайтів вимкнено в налаштуваннях": [
   "src/wallet-arweave.js:136"
  ],
  "Гаманець EVM": [
-  "pages/settings.js:541"
+  "pages/settings.js:554"
  ],
  "Гаманець Solana": [
-  "pages/settings.js:542"
+  "pages/settings.js:555"
  ],
  "Гаманець Web3 та NFT": [
   "pages/help-data.js:253"
@@ -1734,14 +1747,14 @@
   "pages/dashboard.js:210"
  ],
  "Гаманець Web3: рахунки, мережі, підключені сайти, журнал дій.": [
-  "src/tips.js:49"
+  "src/tips.js:52"
  ],
  "Гаманця немає в меню, на стартовій сторінці й панелі, а сайти його не бачать. Дані лишаються в зашифрованому сховищі. Щоб показати гаманець, введіть майстер-пароль.": [
   "pages/wallet-setup.js:24"
  ],
  "Гарячі клавіші": [
   "pages/help.js:44",
-  "pages/newtab.js:195"
+  "pages/newtab.js:204"
  ],
  "ГБ": [
   "pages/common.js:20",
@@ -1754,7 +1767,7 @@
   "pages/help-data.js:194"
  ],
  "Геолокація": [
-  "pages/settings.js:71"
+  "pages/settings.js:83"
  ],
  "Головне меню: вікна, закладки, історія, масштаб, налаштування, довідка (F1)": [
   "ui/index.html:41"
@@ -1773,7 +1786,7 @@
   "pages/dashboard.js:174"
  ],
  "Готовий": [
-  "pages/newtab.js:90"
+  "pages/newtab.js:93"
  ],
  "Готовий маніфест NFT (Arweave)": [
   "pages/wallet-arweave.js:67"
@@ -1786,7 +1799,7 @@
   "pages/pdftools.js:118"
  ],
  "Готово: записів історії {0}, у списку завантажень {1}.": [
-  "pages/settings.js:47"
+  "pages/settings.js:59"
  ],
  "Готово: резервну копію підтверджено.": [
   "pages/wallet-settings.js:59",
@@ -1845,10 +1858,10 @@
   "pages/dashboard.js:278"
  ],
  "Дані сайту очищено": [
-  "src/app-exec.js:394"
+  "src/app-exec.js:402"
  ],
  "Дані сайту очищено (cookie: {0})": [
-  "src/app-exec.js:394"
+  "src/app-exec.js:402"
  ],
  "Дані сховища пошкоджено.": [
   "src/vault.js:241"
@@ -1913,7 +1926,7 @@
  "Демонстрація екрана": [
   "src/app-commands.js:39",
   "src/app-commands.js:96",
-  "pages/settings.js:550"
+  "pages/settings.js:563"
  ],
  "Демонстрація екрана увімкнена: закладки, назви вкладок, підказки, профіль, паролі й інструменти сховані. Клік вимикає.": [
   "ui/index.html:17"
@@ -1928,10 +1941,10 @@
   "pages/help-data.js:325"
  ],
  "Джерело оновлень": [
-  "pages/settings.js:130"
+  "pages/settings.js:142"
  ],
  "Джерело оновлень не налаштовано": [
-  "pages/settings.js:108"
+  "pages/settings.js:120"
  ],
  "Джерело оновлень не налаштовано.": [
   "src/updater.js:144"
@@ -1992,7 +2005,7 @@
   "ui/overlay.js:115"
  ],
  "Для цієї сторінки режим читання недоступний": [
-  "src/app-window.js:614"
+  "src/app-window.js:628"
  ],
  "Для Scoop: додайте маніфест `scoop bucket add w3ir https://github.com/ech2corrosionrrd/w3ir-browser` і виконайте `scoop install w3ir-browser`. Для Chocolatey: `choco install w3ir-browser` (пакет із `bucket/w3ir-browser.json`). Також підтримується Windows Package Manager (`winget install W3IR.Browser`).": [
   "pages/help-data.js:511"
@@ -2039,16 +2052,16 @@
   "pages/help.js:59"
  ],
  "Довідка: швидкий старт, функції, гарячі клавіші, безпека, усунення проблем і поширені запитання. Відкривається також клавішею F1.": [
-  "src/tips.js:53"
+  "src/tips.js:56"
  ],
  "довідку": [
-  "pages/settings.js:436"
+  "pages/settings.js:448"
  ],
  "Додавайте лише розширення, яким довіряєте.": [
-  "src/ipc.js:484"
+  "src/ipc.js:486"
  ],
  "Додає поточну сторінку в закладки або прибирає її звідти.": [
-  "src/tips.js:20"
+  "src/tips.js:23"
  ],
  "Додайте великі й малі літери, цифри або символи (або зробіть пароль довшим за 20 символів).": [
   "src/vault.js:43"
@@ -2069,7 +2082,7 @@
   "pages/wallet-tokens.js:75"
  ],
  "Додати": [
-  "src/ipc.js:479",
+  "src/ipc.js:481",
   "pages/wallet-dialogs.js:6",
   "pages/wallet-tokens.js:58"
  ],
@@ -2101,13 +2114,13 @@
   "pages/pdftools.js:145"
  ],
  "Додати розширення «{0}» {1}?": [
-  "src/ipc.js:480"
+  "src/ipc.js:482"
  ],
  "Додати розширення?": [
-  "src/ipc.js:480"
+  "src/ipc.js:482"
  ],
  "Додати розширення…": [
-  "pages/settings.js:65"
+  "pages/settings.js:77"
  ],
  "Додати токен": [
   "src/wallet-dapp.js:58",
@@ -2126,7 +2139,7 @@
   "pages/help-data.js:342"
  ],
  "Додаткові списки приховують запити згоди на cookie. Якщо сайт зламався, вимкніть блокувальник для нього в панелі інформації про сайт": [
-  "pages/settings.js:476"
+  "pages/settings.js:488"
  ],
  "Додатково: фраза-пароль і шлях деривації (для сумісності з іншими гаманцями)": [
   "pages/wallet-setup.js:78"
@@ -2165,10 +2178,10 @@
   "src/wallet-signguard.js:177"
  ],
  "Дозволені сайти цього сеансу": [
-  "pages/settings.js:251"
+  "pages/settings.js:263"
  ],
  "дозволено": [
-  "pages/settings.js:77"
+  "pages/settings.js:89"
  ],
  "Дозволено": [
   "ui/overlay.js:481"
@@ -2189,20 +2202,21 @@
   "pages/help-data.js:152"
  ],
  "Дозволи та винятки сайтів": [
-  "pages/settings.js:483"
+  "pages/settings.js:496"
  ],
  "Дозволи: перевіряйте й скасовуйте": [
   "pages/help-data.js:305"
  ],
  "Дозволити": [
-  "src/context.js:621",
+  "src/context.js:676",
+  "src/context.js:699",
   "ui/overlay.js:73"
  ],
  "Дозволити запис екрана": [
-  "src/media-watch.js:84"
+  "src/media-watch.js:120"
  ],
  "Дозволити ШІ керувати браузером": [
-  "pages/settings.js:195"
+  "pages/settings.js:207"
  ],
  "Дозволити ШІ керувати цією вкладкою": [
   "src/agent.js:666"
@@ -2211,13 +2225,13 @@
   "src/agent.js:666"
  ],
  "Дозволяє ШІ (Claude Code через MCP) працювати з цією вкладкою: читання або керування. Доступ тимчасовий, лише для цього сайту; ви бачите значок «ШІ» на вкладці.": [
-  "src/tips.js:38"
+  "src/tips.js:41"
  ],
  "Документ": [
   "pages/doc.html:5"
  ],
  "Домашня сторінка": [
-  "pages/settings.js:455",
+  "pages/settings.js:467",
   "pages/help-data.js:473"
  ],
  "Домашня сторінка (Alt+Home) — змінюється в налаштуваннях": [
@@ -2238,6 +2252,9 @@
  "Домен у повідомленні ({0}) НЕ збігається з сайтом ({1}). Так діють фішингові сайти: не підписуйте.": [
   "src/wallet-signguard.js:79"
  ],
+ "Домени через кому або з нового рядка: їхні cookie та локальні дані не стираються ні вручну, ні при виході.": [
+  "pages/settings.js:583"
+ ],
  "Допускається лише локальна адреса (127.0.0.1, localhost або [::1]): дані не мають залишати комп’ютер.": [
   "src/ollama.js:19"
  ],
@@ -2245,7 +2262,7 @@
   "pages/help-data.js:374"
  ],
  "Дослідити елемент": [
-  "src/app-menus.js:227"
+  "src/app-menus.js:228"
  ],
  "доступ до адреси вашого рахунку та право пропонувати транзакції": [
   "src/wallet-dapp.js:113"
@@ -2260,10 +2277,10 @@
   "src/wallet-solana.js:577"
  ],
  "Доступне {0}: натисніть ⬆": [
-  "pages/newtab.js:94"
+  "pages/newtab.js:97"
  ],
  "Доступне оновлення {0}. Клік — відкрити налаштування оновлень": [
-  "ui/renderer.js:285"
+  "ui/renderer.js:287"
  ],
  "Досягнуто ліміт записів.": [
   "src/vault.js:334"
@@ -2296,10 +2313,10 @@
   "src/wallet-dapp.js:331"
  ],
  "дюйм": [
-  "ui/renderer.js:571"
+  "ui/renderer.js:573"
  ],
  "Експериментальна": [
-  "pages/settings.js:558"
+  "pages/settings.js:571"
  ],
  "Експериментальна функція: перевірена лише на імітованому пристрої. Спершу спробуйте з невеликою сумою. Підключіть Ledger, розблокуйте його й відкрийте застосунок «Ethereum». Адреса з’явиться на екрані пристрою: звірте її з тією, що покаже браузер, і підтвердьте.": [
   "pages/wallet-dialogs.js:26"
@@ -2311,7 +2328,7 @@
   "pages/dashboard.js:197"
  ],
  "Єдиний пошук по відкритих вкладках, командах, закладках та історії.": [
-  "src/tips.js:22"
+  "src/tips.js:25"
  ],
  "жовтий": [
   "src/tab-groups.js:10"
@@ -2326,7 +2343,7 @@
   "pages/wallet.js:137"
  ],
  "Журнал оновлень": [
-  "pages/settings.js:131"
+  "pages/settings.js:143"
  ],
  "Журнал очищення": [
   "pages/dashboard.js:285"
@@ -2362,13 +2379,16 @@
   "pages/pdftools.js:104"
  ],
  "за замовчуванням: {0}": [
-  "pages/settings.js:111"
+  "pages/settings.js:123"
  ],
  "За останні 24 години надіслано ≈ {0} USD.": [
   "pages/wallet-settings.js:39"
  ],
+ "За період: {0} записів історії, {1} у списку завантажень. Кеш {2}, дані сайтів {3}. Захищено від виходу доменів: {4}.": [
+  "pages/settings.js:48"
+ ],
  "За період: {0} записів історії, {1} у списку завантажень. Кеш {2}, дані сайтів {3}. Кеш і дані сайтів стираються повністю.": [
-  "pages/settings.js:37"
+  "pages/settings.js:49"
  ],
  "За симуляцією з вашого рахунку підуть активи, а нічого не прийде. Підтверджуйте лише якщо це продаж, пожертва чи інша дія, яку ви свідомо робите.": [
   "src/wallet-simulate.js:119"
@@ -2387,7 +2407,7 @@
   "src/solana.js:124"
  ],
  "Забагато нотаток.": [
-  "src/notes.js:39"
+  "src/notes.js:45"
  ],
  "Забагато перенаправлень": [
   "pages/error.js:17"
@@ -2408,25 +2428,25 @@
   "pages/pdftools.js:12"
  ],
  "заблоковано": [
-  "pages/settings.js:77"
+  "pages/settings.js:89"
  ],
  "Заблоковано": [
-  "pages/newtab.js:90",
+  "pages/newtab.js:93",
   "ui/overlay.js:481"
  ],
  "заблоковано: {0}": [
   "pages/dashboard.js:167"
  ],
  "Заблокувати": [
-  "src/context.js:621",
-  "pages/passwords.js:139",
-  "pages/wallet-accounts.js:29"
+  "src/context.js:676",
+  "src/context.js:699",
+  "pages/passwords.js:139"
  ],
  "Заблокувати сховище паролів": [
   "src/app-commands.js:70"
  ],
  "Заборонити": [
-  "src/media-watch.js:84"
+  "src/media-watch.js:120"
  ],
  "Завантаження": [
   "src/app-commands.js:61",
@@ -2434,7 +2454,7 @@
   "pages/dashboard.js:185"
  ],
  "Завантаження (Ctrl+J): прогрес, пауза, відкриття файлів": [
-  "ui/renderer.js:347",
+  "ui/renderer.js:349",
   "ui/index.html:38"
  ],
  "завантаження {0} %": [
@@ -2450,16 +2470,16 @@
   "src/downloads.js:58"
  ],
  "Завантаження оновлення{0}…": [
-  "ui/renderer.js:284"
+  "ui/renderer.js:286"
  ],
  "Завантаження фільтрів… тимчасово діє базовий список доменів": [
-  "pages/settings.js:475"
+  "pages/settings.js:487"
  ],
  "Завантаження: пауза, відкриття файлу, показ у папці. PDF відкривається в новій вкладці, а небезпечні типи файлів — лише після підтвердження.": [
-  "src/tips.js:44"
+  "src/tips.js:47"
  ],
  "Завантаження…": [
-  "src/app-window.js:240"
+  "src/app-window.js:246"
  ],
  "Завантажено .torrent-файл": [
   "src/downloads.js:96"
@@ -2468,19 +2488,19 @@
   "pages/downloads.js:28"
  ],
  "Завантажити оновлення": [
-  "pages/settings.js:126"
+  "pages/settings.js:138"
  ],
  "Завантажувати картинки й метадані NFT з будь-яких сайтів": [
   "pages/wallet-settings.js:68"
  ],
  "Завантажувати оновлення автоматично": [
-  "pages/settings.js:128"
+  "pages/settings.js:140"
  ],
  "Завантажуємо {0}… {1} %": [
-  "pages/settings.js:109"
+  "pages/settings.js:121"
  ],
  "Завантажується файлів: {0}{1}. Клік — відкрити список": [
-  "ui/renderer.js:347"
+  "ui/renderer.js:349"
  ],
  "Завершено": [
   "pages/downloads.js:8"
@@ -2489,8 +2509,8 @@
   "pages/help-data.js:263"
  ],
  "Загальні": [
-  "pages/settings.js:298",
-  "pages/settings.js:441"
+  "pages/settings.js:310",
+  "pages/settings.js:453"
  ],
  "Заголовок": [
   "ui/index.html:75"
@@ -2530,7 +2550,7 @@
   "pages/help-data.js:225"
  ],
  "Закладки, історія та паролі": [
-  "pages/settings.js:490"
+  "pages/settings.js:503"
  ],
  "Закладки, історія, завантаження": [
   "pages/help-data.js:97"
@@ -2539,7 +2559,7 @@
   "pages/help-data.js:434"
  ],
  "Закладок поки немає: натисніть Ctrl+D на потрібній сторінці або імпортуйте їх з іншого браузера.": [
-  "pages/newtab.js:185"
+  "pages/newtab.js:192"
  ],
  "Закладок поки немає. Натисніть ☆ в адресному рядку.": [
   "pages/bookmarks.js:11"
@@ -2548,19 +2568,19 @@
   "pages/import.js:23"
  ],
  "Закриває активну вкладку (Ctrl+W або Ctrl+F4). Закриту вкладку можна повернути комбінацією Ctrl+Shift+T.": [
-  "src/tips.js:7"
+  "src/tips.js:10"
  ],
  "Закриває браузер, встановлює завантажене та перевірене оновлення й запускає його знову.": [
-  "src/tips.js:31"
+  "src/tips.js:34"
  ],
  "Закриває всі вікна браузера. Сховища паролів блокуються.": [
-  "src/tips.js:30"
- ],
- "Закриває всі інші вкладки цієї групи; вкладки поза групою не чіпає.": [
   "src/tips.js:33"
  ],
+ "Закриває всі інші вкладки цієї групи; вкладки поза групою не чіпає.": [
+  "src/tips.js:36"
+ ],
  "Закриє браузер, встановить оновлення й запустить його знову": [
-  "pages/settings.js:124"
+  "pages/settings.js:136"
  ],
  "Закрийте вкладку (Ctrl+W) або відкрийте [налаштування](w3ir://settings).": [
   "pages/help.js:74"
@@ -2571,20 +2591,20 @@
  "Закрити": [
   "src/app-menus.js:163",
   "pages/passwords.js:104",
-  "pages/settings.js:177"
+  "pages/settings.js:189"
  ],
  "Закрити без збереження": [
   "ui/index.html:47"
  ],
  "Закрити вікно ШІ": [
-  "pages/settings.js:252"
+  "pages/settings.js:264"
  ],
  "Закрити вкладки праворуч": [
   "src/app-menus.js:165"
  ],
  "Закрити вкладку": [
   "src/app-commands.js:42",
-  "src/app-window.js:510",
+  "src/app-window.js:524",
   "pages/help-data.js:470"
  ],
  "Закрити вкладку (Ctrl+W)": [
@@ -2598,7 +2618,7 @@
  ],
  "Закрити інші вкладки групи": [
   "src/app-commands.js:49",
-  "src/tab-groups.js:241"
+  "src/tab-groups.js:242"
  ],
  "Закрити меню, підказки, вікно підтвердження": [
   "pages/help-data.js:477"
@@ -2638,13 +2658,16 @@
   "pages/help-data.js:47"
  ],
  "Закріплені вкладки стають вужчими, лишаються зліва та зберігаються між запусками.": [
-  "src/tips.js:15"
+  "src/tips.js:18"
  ],
  "Закріплені вкладки, вкладки зі звуком чи відео й вкладки з незбереженим введенням у формах не присипляються.": [
-  "pages/settings.js:463"
+  "pages/settings.js:475"
  ],
  "Залишити": [
   "src/ipc.js:95"
+ ],
+ "Залишити вхід на сайтах": [
+  "pages/settings.js:583"
  ],
  "Залишити файл": [
   "src/downloads.js:95"
@@ -2653,7 +2676,7 @@
   "pages/pdftools.js:139"
  ],
  "Залиште порожнім, щоб використовувати офіційне джерело. Лише https або github:власник/репозиторій. Кожне оновлення перевіряється підписом випускача (Ed25519, відбиток ключа: {0}) — підроблений файл не буде встановлено.": [
-  "pages/settings.js:130"
+  "pages/settings.js:142"
  ],
  "Замок і попередження": [
   "pages/help-data.js:31"
@@ -2662,10 +2685,11 @@
   "src/wallet-evm-nft.js:37"
  ],
  "Запам'ятати вибір для цього сайту": [
-  "src/context.js:625"
+  "src/context.js:680",
+  "src/context.js:703"
  ],
  "Запис іде на {0} сайтах. Клік зупиняє його й забирає збережені дозволи.": [
-  "ui/renderer.js:341"
+  "ui/renderer.js:343"
  ],
  "Запис не знайдено.": [
   "src/ipc.js:59",
@@ -2681,7 +2705,8 @@
   "ui/overlay.js:176"
  ],
  "Запит дозволу": [
-  "src/context.js:623"
+  "src/context.js:678",
+  "src/context.js:701"
  ],
  "Запит заблоковано": [
   "pages/error.js:18"
@@ -2747,10 +2772,10 @@
   "src/downloads.js:140"
  ],
  "Зараз недоступно.": [
-  "src/app-exec.js:243"
+  "src/app-exec.js:250"
  ],
  "Захист": [
-  "pages/newtab.js:93"
+  "pages/newtab.js:96"
  ],
  "Захист буфера обміну": [
   "pages/help-data.js:274"
@@ -2765,13 +2790,13 @@
   "pages/help-data.js:124"
  ],
  "Захист від цифрових відбитків (Canvas, екран)": [
-  "pages/settings.js:479"
+  "pages/settings.js:491"
  ],
  "Захист від шахраїв": [
   "pages/help-data.js:259"
  ],
  "Захист від шахрайських сайтів": [
-  "pages/settings.js:480",
+  "pages/settings.js:492",
   "pages/help-data.js:146"
  ],
  "Захист від шахрайських сайтів вимкнено.": [
@@ -2787,7 +2812,7 @@
   "ui/overlay.js:410"
  ],
  "Захищене сховище ключів недоступне в цій системі — синхронізація вимкнена.": [
-  "pages/settings.js:267"
+  "pages/settings.js:279"
  ],
  "Захищене сховище ключів недоступне в цій системі.": [
   "src/sync.js:99"
@@ -2799,7 +2824,7 @@
   "ui/overlay.js:500"
  ],
  "Зачекайте приблизно 30 секунд — браузер запуститься сам після завершення.": [
-  "main.js:90"
+  "main.js:112"
  ],
  "Зачекайте ще {0} с: це велика сума.": [
   "src/app-vault-ui.js:156"
@@ -2841,7 +2866,7 @@
   "src/ipc-wallet.js:85"
  ],
  "Зберегти пароль для {0}{1}?": [
-  "ui/renderer.js:532"
+  "ui/renderer.js:534"
  ],
  "Зберегти резервну копію гаманця": [
   "src/ipc-wallet.js:99"
@@ -2872,7 +2897,7 @@
   "src/pdf-tools.js:373"
  ],
  "Збережених дозволів і винятків немає. Їх можна змінити кліком на замок в адресному рядку.": [
-  "pages/settings.js:75"
+  "pages/settings.js:87"
  ],
  "Збережених записів: {0}": [
   "pages/passwords.js:177"
@@ -2910,10 +2935,10 @@
   "pages/wallet-setup.js:115"
  ],
  "Зберігає всі незакріплені вкладки у набір (Tab Stash) та закриває їх, звільняючи пам’ять.": [
-  "src/tips.js:11"
+  "src/tips.js:14"
  ],
  "Зберігає всю сторінку у файл PDF (з вибором місця). Діапазон сторінок задається в PDF-інструментах.": [
-  "src/tips.js:27"
+  "src/tips.js:30"
  ],
  "Збігів логінів: {0}": [
   "pages/passwords.js:179"
@@ -2931,10 +2956,10 @@
   "src/app-commands.js:72"
  ],
  "Збільшує масштаб поточного сайту.": [
-  "src/tips.js:23"
+  "src/tips.js:26"
  ],
  "Зведений стан: мережі гаманця з пінгом вузлів, адреса з копіюванням, керування ШІ, захист і журнал подій.": [
-  "src/tips.js:47"
+  "src/tips.js:50"
  ],
  "Звичайний": [
   "ui/overlay.js:500"
@@ -2986,7 +3011,7 @@
   "pages/newtab.js:56"
  ],
  "Злиття, розділення, підпис: перевіряйте результат.": [
-  "pages/settings.js:543"
+  "pages/settings.js:556"
  ],
  "Зменшити": [
   "src/app-commands.js:112"
@@ -2995,7 +3020,7 @@
   "src/app-commands.js:73"
  ],
  "Зменшує масштаб поточного сайту.": [
-  "src/tips.js:24"
+  "src/tips.js:27"
  ],
  "Зміна балансу SOL": [
   "src/wallet-solana.js:700"
@@ -3024,17 +3049,17 @@
  "Змінити": [
   "pages/passwords.js:131",
   "pages/passwords.js:237",
-  "ui/renderer.js:614"
+  "ui/renderer.js:623"
  ],
  "Змінити майстер-пароль": [
   "pages/passwords.js:128",
   "pages/passwords.js:136"
  ],
  "Змінює браузер і сайти, що підтримують світлу/темну тему": [
-  "pages/settings.js:446"
+  "pages/settings.js:458"
  ],
  "Змінює ширину панелей розділеного екрана.": [
-  "src/tips.js:37"
+  "src/tips.js:40"
  ],
  "Знайдені токени": [
   "pages/wallet-tokens.js:65"
@@ -3043,7 +3068,7 @@
   "pages/wallet-arweave.js:20"
  ],
  "Знайдено версію {0}": [
-  "pages/settings.js:109"
+  "pages/settings.js:121"
  ],
  "Знайдено моделей: {0}": [
   "pages/assistant.js:46"
@@ -3097,7 +3122,7 @@
   "pages/help-data.js:302"
  ],
  "Зробити W3IR Browser основним": [
-  "pages/settings.js:526"
+  "pages/settings.js:539"
  ],
  "Зрозумілі імена замість довгих адрес: `ім’я.eth` (Ethereum Name Service) і `ім’я.sol` (Solana Name Service). У полі отримувача браузер покаже адресу, на яку вказує ім’я: звірте її, бо хтось міг зареєструвати схоже ім’я.": [
   "pages/help-data.js:327"
@@ -3109,7 +3134,7 @@
  ],
  "Зупинити": [
   "pages/assistant.js:8",
-  "ui/renderer.js:265"
+  "ui/renderer.js:267"
  ],
  "Зупинити керування браузером ШІ": [
   "src/app-commands.js:80"
@@ -3155,7 +3180,7 @@
   "pages/help-data.js:265"
  ],
  "Імпорт із Chrome, Edge, Firefox": [
-  "pages/settings.js:490"
+  "pages/settings.js:503"
  ],
  "Імпорт CSV": [
   "pages/passwords.js:111"
@@ -3196,7 +3221,7 @@
   "ui/overlay.js:100"
  ],
  "Індикатор камери": [
-  "pages/settings.js:552"
+  "pages/settings.js:565"
  ],
  "Ініціалізація стейк-акаунта {0} (виведення коштів: {1})": [
   "src/solana.js:539",
@@ -3206,7 +3231,7 @@
   "src/solana.js:508"
  ],
  "Інкогніто": [
-  "ui/renderer.js:246",
+  "ui/renderer.js:248",
   "ui/index.html:16"
  ],
  "Інсталятор свідомо не підписано сертифікатом видавця: це особиста збірка, тож Windows показує «невідомий видавець». Заявку на безкоштовний підпис відхилено, і підпис сертифікатом не планується. Завантажуйте браузер лише зі сторінки Releases у репозиторії проєкту; автооновлення перевіряються власним цифровим підписом і не залежать від SmartScreen.": [
@@ -3235,16 +3260,16 @@
   "pages/help-data.js:475"
  ],
  "Інструменти розробника: елементи, консоль, мережа.": [
-  "src/tips.js:29"
+  "src/tips.js:32"
  ],
  "Інструменти PDF": [
-  "pages/settings.js:543"
+  "pages/settings.js:556"
  ],
  "Інструменти: калькулятор, таймер і одиниці, без мережі": [
   "ui/index.html:40"
  ],
  "Інтеграції": [
-  "pages/settings.js:302"
+  "pages/settings.js:314"
  ],
  "Інтерфейс": [
   "pages/help-data.js:9"
@@ -3265,7 +3290,7 @@
   "pages/help-data.js:175"
  ],
  "Інші клієнти MCP (JSON)": [
-  "pages/settings.js:247"
+  "pages/settings.js:259"
  ],
  "Історія": [
   "src/app-commands.js:60",
@@ -3273,13 +3298,13 @@
   "pages/history.js:7"
  ],
  "Історія відвідувань за днями з пошуком і видаленням.": [
-  "src/tips.js:43"
+  "src/tips.js:46"
  ],
  "Історія й список завантажень — за вибраний час. Кеш і дані сайтів стираються повністю.": [
-  "pages/settings.js:551"
+  "pages/settings.js:564"
  ],
  "Історія й список завантажень — лише за цей час. Кеш і дані сайтів стираються повністю, бо рушій не вміє прибрати їх за датою.": [
-  "pages/settings.js:561"
+  "pages/settings.js:574"
  ],
  "Історія EVM": [
   "pages/wallet.js:117"
@@ -3293,20 +3318,27 @@
  "Калькулятор": [
   "ui/index.html:89"
  ],
+ "Камера": [
+  "pages/settings.js:83",
+  "ui/overlay.js:68"
+ ],
  "Камера й мікрофон": [
   "pages/help-data.js:156"
  ],
  "Камера та мікрофон": [
   "ui/overlay.js:68"
  ],
- "Камера, мікрофон, геолокація, сповіщення й читання буфера обміну вимагають вашого підтвердження; вибір можна запам’ятати. Інші дозволи заборонені.": [
+ "Камера, мікрофон, геолокація, сповіщення й читання буфера обміну запитуються окремо; вибір можна запам’ятати для сайту. У налаштуваннях приватності можна заблокувати камеру для всіх сайтів за замовчуванням (запити вебкамери відхиляються без діалогу, доки ви самі не виберете «Дозволити» у панелі замка). Інші дозволи заборонені.": [
   "pages/help-data.js:152"
  ],
  "Камера/мікрофон": [
-  "pages/settings.js:71"
+  "pages/settings.js:83"
  ],
- "камери та/або мікрофона": [
-  "src/context.js:86"
+ "камери": [
+  "src/context.js:94"
+ ],
+ "камери та мікрофона": [
+  "src/context.js:672"
  ],
  "Картка **«Сховище профілю»** показує розмір кешу й даних сайтів у профілі та кнопку «Очистити кеш»: прибирається лише кеш, а паролі, закладки й cookie лишаються.": [
   "pages/help-data.js:139"
@@ -3315,10 +3347,10 @@
   "pages/common.js:20"
  ],
  "кг": [
-  "ui/renderer.js:572"
+  "ui/renderer.js:574"
  ],
  "керування": [
-  "pages/settings.js:249"
+  "pages/settings.js:261"
  ],
  "Керування": [
   "pages/passwords.js:141",
@@ -3332,21 +3364,21 @@
   "pages/dashboard.js:236"
  ],
  "Керування браузером ШІ (MCP)": [
-  "pages/settings.js:518",
-  "pages/settings.js:546",
+  "pages/settings.js:531",
+  "pages/settings.js:559",
   "pages/help-data.js:141"
  ],
  "Керування браузером ШІ (MCP) увімкнено, ШІ має доступ до ваших вкладок: {0}.": [
-  "ui/renderer.js:291"
+  "ui/renderer.js:293"
  ],
  "Керування браузером ШІ (MCP) увімкнено: локальний сервер чекає на команди.": [
-  "ui/renderer.js:291"
+  "ui/renderer.js:293"
  ],
  "Керування браузером ШІ (MCP) увімкнено. Клік — налаштування": [
   "ui/index.html:33"
  ],
  "Керування браузером ШІ вимкнено": [
-  "src/app-exec.js:307"
+  "src/app-exec.js:315"
  ],
  "Керування браузером ШІ вимкнено: {0} год без дій. Увімкнути знову можна в налаштуваннях.": [
   "src/agent.js:441"
@@ -3364,10 +3396,11 @@
   "ui/overlay.js:304"
  ],
  "Керує ШІ": [
-  "ui/renderer.js:246"
+  "ui/renderer.js:248"
  ],
  "Кеш": [
-  "pages/settings.js:566"
+  "pages/settings.js:579",
+  "pages/settings.js:590"
  ],
  "Кеш більший за 200 МБ. Кнопка вище прибирає лише його.": [
   "pages/dashboard.js:281"
@@ -3402,13 +3435,13 @@
   "pages/dashboard.js:243"
  ],
  "Клієнт підключався: {0}.": [
-  "pages/settings.js:208"
+  "pages/settings.js:220"
  ],
  "Клієнт ще не підключався: виконайте команду підключення.": [
-  "pages/settings.js:208"
+  "pages/settings.js:220"
  ],
  "Клік — налаштування.": [
-  "ui/renderer.js:292"
+  "ui/renderer.js:294"
  ],
  "Клік на замок біля адреси показує інформацію про сайт і його дозволи; кнопка 🛡 — скільки запитів заблоковано на сторінці.": [
   "pages/help-data.js:418"
@@ -3447,14 +3480,14 @@
   "pages/help-data.js:501"
  ],
  "Ключові слова адресного рядка": [
-  "pages/settings.js:520",
+  "pages/settings.js:533",
   "pages/help-data.js:32"
  ],
  "км": [
-  "ui/renderer.js:571"
+  "ui/renderer.js:573"
  ],
  "Кнопка «⌂» та нові вікна": [
-  "pages/settings.js:455"
+  "pages/settings.js:467"
  ],
  "Кнопка «Генератор» або «Згенерувати» при додаванні запису створює випадковий пароль із 20 символів (літери, цифри, символи).": [
   "pages/help-data.js:194"
@@ -3493,7 +3526,7 @@
   "pages/pdftools.js:104"
  ],
  "Кожну дію": [
-  "pages/settings.js:214"
+  "pages/settings.js:226"
  ],
  "Колекція": [
   "src/wallet-approvals.js:117"
@@ -3550,7 +3583,7 @@
   "pages/help-data.js:53"
  ],
  "Контейнер «{0}»": [
-  "src/app-window.js:253"
+  "src/app-window.js:259"
  ],
  "Контейнер «{0}»: cookie й сховище цього сайту окремі від інших вкладок.": [
   "src/app-menus.js:89"
@@ -3559,13 +3592,13 @@
   "pages/help-data.js:53"
  ],
  "Контекстна дія для відкритого репозиторію GitHub: відкриває сторінку в новій вкладці.": [
-  "src/tips.js:57"
+  "src/tips.js:60"
  ],
  "Контекстна дія для відкритого репозиторію GitHub: завантажує архів.": [
-  "src/tips.js:56"
+  "src/tips.js:59"
  ],
  "Контекстна дія для відкритого репозиторію GitHub: копіює команду в буфер обміну.": [
-  "src/tips.js:55"
+  "src/tips.js:58"
  ],
  "Контекстне меню": [
   "pages/help-data.js:88"
@@ -3591,7 +3624,7 @@
  "Копіювати": [
   "src/app-menus.js:195",
   "src/app-menus.js:198",
-  "src/app-menus.js:273"
+  "src/app-menus.js:275"
  ],
  "Копіювати адресу зображення": [
   "src/app-menus.js:190"
@@ -3618,7 +3651,7 @@
   "src/wallet-arweave.js:226"
  ],
  "Короткий зміст (Ollama)": [
-  "src/app-menus.js:254"
+  "src/app-menus.js:256"
  ],
  "Короткий зміст (TL;DR)": [
   "src/app-menus.js:211"
@@ -3657,7 +3690,7 @@
   "pages/assistant.js:73"
  ],
  "Лише дії з наслідками (типово)": [
-  "pages/settings.js:214"
+  "pages/settings.js:226"
  ],
  "Лише перегляд: ключа немає, надсилати, підписувати чи підключати до сайтів цю адресу неможливо.": [
   "pages/wallet-accounts.js:91"
@@ -3693,23 +3726,23 @@
   "pages/reader.js:97"
  ],
  "Локальний сервер MCP на 127.0.0.1 (ззовні недоступний). ШІ працює в окремому тимчасовому вікні без ваших входів, паролів і гаманця; кожен новий сайт ви підтверджуєте самі.": [
-  "pages/settings.js:196"
+  "pages/settings.js:208"
  ],
  "Локальний файл": [
   "ui/overlay.js:57"
  ],
  "Локальний ШІ-помічник": [
-  "pages/settings.js:545",
+  "pages/settings.js:558",
   "pages/help-data.js:370"
  ],
  "Локальний ШІ-помічник: модель Ollama на вашому ПК виконує завдання в браузері, а ви бачите кожен крок і підтверджуєте нові сайти.": [
-  "src/tips.js:48"
+  "src/tips.js:51"
  ],
  "Локальний ШІ-помічник: працює на вашому комп’ютері, дані нікуди не надсилаються": [
   "ui/index.html:34"
  ],
  "м": [
-  "ui/renderer.js:571"
+  "ui/renderer.js:573"
  ],
  "Майстер-пароль": [
   "pages/passwords.js:8",
@@ -3737,7 +3770,7 @@
  "Максимальний": [
   "pages/dashboard.js:112",
   "pages/newtab.js:75",
-  "pages/settings.js:469"
+  "pages/settings.js:481"
  ],
  "Максимум 10 рахунків.": [
   "src/wallet.js:165"
@@ -3746,7 +3779,7 @@
   "ui/index.html:111"
  ],
  "Маскування характеристик пристрою, округлення екрана та захист Canvas від зняття відбитків": [
-  "pages/settings.js:479"
+  "pages/settings.js:491"
  ],
  "Масштаб": [
   "pages/help-data.js:76"
@@ -3767,22 +3800,22 @@
   "pages/passwords.js:22"
  ],
  "Менеджер паролів заблоковано — клік, щоб розблокувати": [
-  "ui/renderer.js:329"
+  "ui/renderer.js:331"
  ],
  "Менеджер паролів і гаманець можна негайно заблокувати командою в Ctrl+K (пошукайте «заблокувати»).": [
   "pages/help-data.js:419"
  ],
  "Менеджер паролів розблоковано{0}": [
-  "ui/renderer.js:329"
+  "ui/renderer.js:331"
  ],
  "Менеджер паролів: автозаповнення та збережені паролі": [
   "ui/index.html:35"
  ],
  "Менеджер паролів: записи, генератор, резервна копія, імпорт CSV.": [
-  "src/tips.js:46"
+  "src/tips.js:49"
  ],
  "Менеджер паролів: сховища ще немає — клік, щоб створити": [
-  "ui/renderer.js:329"
+  "ui/renderer.js:331"
  ],
  "Менший шрифт": [
   "pages/doc.js:139",
@@ -3866,13 +3899,20 @@
   "src/wallet-arweave.js:231"
  ],
  "миля": [
-  "ui/renderer.js:571"
+  "ui/renderer.js:573"
+ ],
+ "Мікрофон": [
+  "pages/settings.js:83",
+  "ui/overlay.js:68"
+ ],
+ "мікрофона": [
+  "src/context.js:95"
  ],
  "Мінімум 12 символів: великі й малі літери, цифри чи символи (або понад 20 символів). Майстер-пароль неможливо відновити — якщо ви його забудете, дані буде втрачено.": [
   "pages/passwords.js:16"
  ],
  "Міняє ліву й праву сторінки місцями.": [
-  "src/tips.js:36"
+  "src/tips.js:39"
  ],
  "Місцезнаходження": [
   "ui/overlay.js:68"
@@ -3881,14 +3921,14 @@
   "pages/help-data.js:50"
  ],
  "мм": [
-  "ui/renderer.js:571"
+  "ui/renderer.js:573"
  ],
  "Мова": [
-  "pages/settings.js:452",
+  "pages/settings.js:464",
   "pages/help-data.js:388"
  ],
  "Мова інтерфейсу браузера та внутрішніх сторінок. Сайти не змінюються": [
-  "pages/settings.js:452"
+  "pages/settings.js:464"
  ],
  "Моделей не знайдено": [
   "pages/assistant.js:37"
@@ -3907,7 +3947,7 @@
   "src/assistant.js:107"
  ],
  "Модель не повернула відповіді.": [
-  "src/app-menus.js:267"
+  "src/app-menus.js:269"
  ],
  "Можна встановити його вручну: відкриється інсталятор оновлення (натисніть «Далі» й «Встановити»). Файл перевірено підписом випускача.": [
   "src/updater.js:224"
@@ -3919,7 +3959,7 @@
   "pages/help-data.js:143"
  ],
  "Мої сайти": [
-  "pages/newtab.js:179"
+  "pages/newtab.js:186"
  ],
  "На [сторінці гаманця](w3ir://wallet) оберіть активну мережу й за потреби вкажіть власний RPC-вузол (https або localhost). Через RPC проходять запити про баланси та транзакції, тому для приватності краще власний вузол. Сайти можуть запропонувати додати мережу — ви побачите деталі й підтверджуєте.": [
   "pages/help-data.js:260"
@@ -4008,10 +4048,10 @@
   "pages/help-data.js:263"
  ],
  "надсилання сповіщень": [
-  "src/context.js:88"
+  "src/context.js:97"
  ],
  "Надсилати «Не відстежувати» (DNT / GPC)": [
-  "pages/settings.js:481"
+  "pages/settings.js:494"
  ],
  "Надсилати лише на мої рахунки та адреси з адресної книги": [
   "pages/wallet-settings.js:35"
@@ -4193,17 +4233,17 @@
   "pages/pdftools.js:15"
  ],
  "Не вдалося відкрити документ": [
-  "src/app-window.js:624"
+  "src/app-window.js:638"
  ],
  "Не вдалося відкрити сторінку": [
   "pages/error.js:20",
   "pages/error.html:5"
  ],
  "Не вдалося відкрити торент-клієнт": [
-  "src/app-window.js:481"
+  "src/app-window.js:495"
  ],
  "Не вдалося відновити": [
-  "pages/newtab.js:163"
+  "pages/newtab.js:169"
  ],
  "Не вдалося завершити за {0} кроків. Уточніть запит або розбийте його на частини.": [
   "src/assistant.js:121"
@@ -4212,12 +4252,12 @@
   "pages/pdftools.js:14"
  ],
  "Не вдалося зберегти сторінку в PDF": [
-  "src/app-exec.js:319",
-  "src/app-exec.js:320",
+  "src/app-exec.js:327",
+  "src/app-exec.js:328",
   "pages/pdftools.js:15"
  ],
  "Не вдалося зберегти.": [
-  "ui/renderer.js:697"
+  "ui/renderer.js:711"
  ],
  "Не вдалося зв’язатися з RPC-вузлом мережі. Вкажіть інший RPC на сторінці гаманця або перевірте з’єднання.": [
   "pages/help-data.js:487"
@@ -4252,7 +4292,7 @@
   "src/wallet-solana-staking.js:176"
  ],
  "Не вдалося очистити.": [
-  "pages/settings.js:49"
+  "pages/settings.js:61"
  ],
  "Не вдалося перевірити власника NFT: {0}": [
   "src/wallet-evm-nft.js:236"
@@ -4276,16 +4316,16 @@
   "src/wallet-dapp.js:380"
  ],
  "Не вдалося поділитися вкладкою": [
-  "src/app-exec.js:303"
+  "src/app-exec.js:311"
  ],
  "Не вдалося показати гаманець.": [
   "pages/wallet-setup.js:20"
  ],
  "Не вдалося показати гаманець. Перевірте майстер-пароль.": [
-  "pages/settings.js:508"
+  "pages/settings.js:521"
  ],
  "Не вдалося порахувати обсяг.": [
-  "pages/settings.js:38"
+  "pages/settings.js:50"
  ],
  "Не вдалося прочитати баланс токена: {0}": [
   "src/wallet-evm-tokens.js:166"
@@ -4298,7 +4338,7 @@
   "src/update-verify.js:45"
  ],
  "Не вдалося прочитати розширення: {0}": [
-  "src/ipc.js:476"
+  "src/ipc.js:478"
  ],
  "Не вдалося прочитати токен": [
   "src/wallet-solana.js:411"
@@ -4331,7 +4371,7 @@
   "src/wallet-solana.js:706"
  ],
  "Не вдалося увімкнути режим читання": [
-  "src/app-window.js:617"
+  "src/app-window.js:631"
  ],
  "Не видаляйте файли `.corrupt-…` одразу: іноді з них можна дістати дані вручну. Файли лежать у папці даних.": [
   "pages/help-data.js:435"
@@ -4341,6 +4381,9 @@
  ],
  "Не вистачило пам'яті для обробки PDF": [
   "pages/pdftools.js:16"
+ ],
+ "Не виходити із закріплених вкладок": [
+  "pages/settings.js:582"
  ],
  "не виявлено (за журналами подій)": [
   "src/wallet-simulate.js:118"
@@ -4378,7 +4421,7 @@
   "pages/pdftools.js:14"
  ],
  "Не питати": [
-  "pages/settings.js:214"
+  "pages/settings.js:226"
  ],
  "Не підтверджено.": [
   "pages/wallet-settings.js:58"
@@ -4393,7 +4436,7 @@
   "pages/help-data.js:494"
  ],
  "Не створено": [
-  "pages/newtab.js:90"
+  "pages/newtab.js:93"
  ],
  "Не Mainnet Beta: ціни й підсумок не рахуються": [
   "pages/wallet-portfolio.js:29"
@@ -4402,7 +4445,7 @@
   "pages/newtab.js:69"
  ],
  "Неактивні вкладки звільняють оперативну пам’ять і оновлюються при поверненні": [
-  "pages/settings.js:465"
+  "pages/settings.js:477"
  ],
  "небезпечна адреса RPC": [
   "src/dashboard.js:20"
@@ -4421,7 +4464,7 @@
   "pages/dashboard.js:137"
  ],
  "Невідома дія.": [
-  "src/notes.js:61",
+  "src/notes.js:67",
   "src/wallet-extras.js:91"
  ],
  "Невідома мережа": [
@@ -4448,7 +4491,7 @@
   "src/wallet-evm-core.js:114"
  ],
  "Невідомий період": [
-  "src/ipc.js:533"
+  "src/ipc.js:539"
  ],
  "Невідомий рахунок": [
   "src/wallet-dapp.js:187",
@@ -4478,13 +4521,13 @@
   "src/wallet.js:131"
  ],
  "Негайно блокує менеджер паролів і гаманець; для доступу знадобиться майстер-пароль.": [
-  "src/tips.js:41"
+  "src/tips.js:44"
  ],
  "Негайно заблокувати сховище паролів і гаманець": [
   "ui/overlay.js:309"
  ],
  "Негайно припиняє доступ ШІ до цієї вкладки.": [
-  "src/tips.js:39"
+  "src/tips.js:42"
  ],
  "Недійсний формат посилання ar://": [
   "src/ipc-wallet.js:198"
@@ -4535,8 +4578,8 @@
   "src/dashboard.js:257"
  ],
  "Незалежного аудиту ще немає: не тримайте великі суми.": [
-  "pages/settings.js:541",
-  "pages/settings.js:542"
+  "pages/settings.js:554",
+  "pages/settings.js:555"
  ],
  "Некоректна адреса": [
   "src/wallet-dapp.js:172"
@@ -4656,14 +4699,14 @@
   "src/arweave.js:300"
  ],
  "Некоректне magnet-посилання": [
-  "src/app-window.js:457"
+  "src/app-window.js:471"
  ],
  "Некоректний вибір.": [
   "src/app-vault-ui.js:159",
   "src/app-vault-ui.js:162"
  ],
  "Некоректний діапазон сторінок": [
-  "src/app-exec.js:318",
+  "src/app-exec.js:326",
   "pages/pdftools.js:15"
  ],
  "Некоректний заголовок транзакції": [
@@ -4761,7 +4804,7 @@
   "ui/overlay.js:60"
  ],
  "Немає активних": [
-  "pages/newtab.js:91"
+  "pages/newtab.js:94"
  ],
  "немає відповіді": [
   "src/dashboard.js:23",
@@ -4806,7 +4849,7 @@
   "src/ollama.js:132"
  ],
  "Немає. Поділитися вкладкою: правий клік по вкладці → «ШІ: дозволити…» або Ctrl+K.": [
-  "pages/settings.js:249"
+  "pages/settings.js:261"
  ],
  "необмежена сума": [
   "src/wallet-approvals.js:92"
@@ -4848,13 +4891,13 @@
   "src/solana.js:501"
  ],
  "Ніколи": [
-  "pages/settings.js:218"
+  "pages/settings.js:230"
  ],
  "Ніколи для цього сайту": [
   "ui/index.html:46"
  ],
  "Нічого не вибрано.": [
-  "pages/settings.js:42"
+  "pages/settings.js:54"
  ],
  "Нічого не знайдено": [
   "pages/bookmarks.js:11",
@@ -4865,7 +4908,7 @@
   "pages/help.js:104"
  ],
  "Нова версія завантажується у фоні; встановлюється після вашого підтвердження або при наступному виході з браузера": [
-  "pages/settings.js:128"
+  "pages/settings.js:140"
  ],
  "Нова вкладка": [
   "src/app-commands.js:35",
@@ -4885,7 +4928,7 @@
   "src/app-commands.js:36"
  ],
  "Нова вкладка з окремими cookie й сховищем: вхід у контейнері «Робота» не видно в «Соцмережах» чи поза контейнерами. Кольорова смужка на вкладці показує контейнер.": [
-  "src/tips.js:8"
+  "src/tips.js:11"
  ],
  "Нова група з поточної вкладки": [
   "src/app-commands.js:50"
@@ -4897,7 +4940,7 @@
   "src/wallet-dapp.js:137"
  ],
  "Нова функція: на окремих сайтах можливі проблеми.": [
-  "pages/settings.js:540"
+  "pages/settings.js:553"
  ],
  "Нове вікно": [
   "src/app-commands.js:37",
@@ -4925,7 +4968,7 @@
   "pages/profiles.js:52"
  ],
  "Новий токен": [
-  "pages/settings.js:237"
+  "pages/settings.js:249"
  ],
  "Нових токенів з балансом не знайдено.": [
   "pages/wallet-tokens.js:51"
@@ -4934,7 +4977,7 @@
   "pages/passwords.js:133"
  ],
  "Нові функції: повідомляйте про проблеми.": [
-  "pages/settings.js:549"
+  "pages/settings.js:562"
  ],
  "Номер рахунку": [
   "pages/wallet-dialogs.js:27"
@@ -4946,15 +4989,15 @@
   "pages/passwords.js:90"
  ],
  "Нотатки лише на цьому комп’ютері. Калькулятор, таймер і одиниці працюють без мережі.": [
-  "pages/settings.js:553"
+  "pages/settings.js:566"
  ],
  "Нотатку не знайдено.": [
-  "src/notes.js:44",
-  "src/notes.js:52",
-  "src/notes.js:57"
+  "src/notes.js:50",
+  "src/notes.js:58",
+  "src/notes.js:63"
  ],
  "Нотаток ще немає. Натисніть «Створити нотатку».": [
-  "ui/renderer.js:599"
+  "ui/renderer.js:601"
  ],
  "Нульова адреса не може бути рахунком для перегляду.": [
   "src/wallet-import.js:180"
@@ -5010,10 +5053,10 @@
   "ui/index.html:91"
  ],
  "Одна кнопка: браузер сам додасть себе в Claude Code для всіх папок, токен не потрапить ні в буфер обміну, ні в чат. Потім перезапустіть Claude Code.": [
-  "pages/settings.js:227"
+  "pages/settings.js:239"
  ],
  "Однакова на всіх ваших пристроях. Її неможливо відновити. Не зберігається на диску — лише ключ, захищений вашим акаунтом Windows.": [
-  "pages/settings.js:285"
+  "pages/settings.js:297"
  ],
  "Одне й те саме ім’я користувача вживається на кількох сайтах": [
   "pages/passwords.js:179"
@@ -5042,16 +5085,16 @@
   "pages/help-data.js:473"
  ],
  "Оновити (Ctrl+R)": [
-  "ui/renderer.js:265"
+  "ui/renderer.js:267"
  ],
  "Оновити браузер до {0} (перезапуск)": [
   "src/app-commands.js:91"
  ],
  "Оновити пароль для {0}{1}?": [
-  "ui/renderer.js:532"
+  "ui/renderer.js:534"
  ],
  "Оновити списки": [
-  "pages/settings.js:94"
+  "pages/settings.js:106"
  ],
  "Оновити список моделей": [
   "pages/assistant.js:20"
@@ -5064,20 +5107,20 @@
  ],
  "Оновлення": [
   "pages/dashboard.js:179",
-  "pages/newtab.js:94",
-  "pages/settings.js:304"
+  "pages/newtab.js:97",
+  "pages/settings.js:316"
  ],
  "Оновлення {0} готове до встановлення.": [
   "pages/dashboard.js:189"
  ],
  "Оновлення {0} готове й перевірене — натисніть ⬆ у панелі, щоб встановити": [
-  "main.js:105"
+  "main.js:127"
  ],
  "Оновлення {0} готове й перевірене. Клік — встановити та перезапустити": [
-  "ui/renderer.js:283"
+  "ui/renderer.js:285"
  ],
  "Оновлення браузера": [
-  "pages/settings.js:514"
+  "pages/settings.js:527"
  ],
  "Оновлення не знаходяться": [
   "pages/help-data.js:491"
@@ -5092,13 +5135,13 @@
   "pages/dashboard.js:137"
  ],
  "Оновлено: {0}. Джерела: {1}. Оновлення раз на добу.": [
-  "pages/settings.js:97"
+  "pages/settings.js:109"
  ],
  "Оновлень ще не перевіряли": [
-  "pages/settings.js:108"
+  "pages/settings.js:120"
  ],
  "Оновлюємо…": [
-  "pages/settings.js:94"
+  "pages/settings.js:106"
  ],
  "Оператор": [
   "src/wallet-evm-core.js:133"
@@ -5133,7 +5176,7 @@
   "pages/help-data.js:326"
  ],
  "Основний": [
-  "src/context.js:128",
+  "src/context.js:137",
   "src/profiles.js:10"
  ],
  "Основний профіль": [
@@ -5153,7 +5196,7 @@
   "pages/settings.js:25"
  ],
  "Останні дії ШІ": [
-  "pages/settings.js:253"
+  "pages/settings.js:265"
  ],
  "Останній тиждень": [
   "pages/settings.js:24"
@@ -5168,7 +5211,7 @@
   "pages/settings.js:23"
  ],
  "Остання синхронізація: {0}": [
-  "pages/settings.js:271"
+  "pages/settings.js:283"
  ],
  "Отримання стейк-акаунтів Solana…": [
   "pages/wallet-staking.js:24"
@@ -5184,7 +5227,7 @@
   "ui/overlay.js:167"
  ],
  "Отримувати бета-версії": [
-  "pages/settings.js:129"
+  "pages/settings.js:141"
  ],
  "Отримувач": [
   "src/wallet-evm-core.js:138",
@@ -5215,13 +5258,13 @@
   "src/wallet-signguard.js:153"
  ],
  "Очистити": [
-  "pages/settings.js:51"
+  "pages/settings.js:63"
  ],
  "Очистити вибрані дані? Цю дію не можна скасувати. Паролі, гаманець і закладки лишаться.": [
-  "pages/settings.js:43"
+  "pages/settings.js:55"
  ],
  "Очистити дані перегляду": [
-  "pages/settings.js:559"
+  "pages/settings.js:572"
  ],
  "Очистити історію": [
   "pages/history.js:5"
@@ -5246,13 +5289,16 @@
   "pages/help-data.js:154"
  ],
  "Очищення за період": [
-  "pages/settings.js:551"
+  "pages/settings.js:564"
  ],
  "Очищення трекінгових параметрів": [
   "pages/help-data.js:150"
  ],
  "Очищення…": [
   "pages/dashboard.js:271"
+ ],
+ "Очищувати дані при виході з браузера": [
+  "pages/settings.js:584"
  ],
  "Очищується лише кеш: паролі, cookie та збережені дані сайтів не чіпаються.": [
   "pages/dashboard.js:280"
@@ -5290,7 +5336,7 @@
   "pages/help-data.js:138"
  ],
  "Панель закладок": [
-  "pages/settings.js:457"
+  "pages/settings.js:469"
  ],
  "Панель оновлюється кожні 5 секунд, поки відкрита.": [
   "pages/help-data.js:140"
@@ -5302,13 +5348,13 @@
   "src/pdf-tools.js:358"
  ],
  "Папка завантажень": [
-  "pages/settings.js:487"
+  "pages/settings.js:500"
  ],
  "Папка розпакованого розширення": [
-  "src/ipc.js:470"
+  "src/ipc.js:472"
  ],
  "Папка синхронізації": [
-  "pages/settings.js:283"
+  "pages/settings.js:295"
  ],
  "Папка синхронізації (наприклад, у OneDrive або Dropbox)": [
   "src/ipc-browser.js:76"
@@ -5317,7 +5363,7 @@
   "src/sync.js:154"
  ],
  "Папку не вибрано": [
-  "pages/settings.js:279"
+  "pages/settings.js:291"
  ],
  "Папку не знайдено.": [
   "src/sync.js:100"
@@ -5328,7 +5374,7 @@
  "Паролі": [
   "pages/import.js:52",
   "pages/newtab.js:49",
-  "pages/settings.js:300"
+  "pages/settings.js:312"
  ],
  "Паролі не збігаються.": [
   "pages/passwords.js:33"
@@ -5368,10 +5414,10 @@
   "src/wallet-backup.js:14"
  ],
  "Парольна фраза": [
-  "pages/settings.js:285"
+  "pages/settings.js:297"
  ],
  "Парольна фраза (мін. 12 символів)": [
-  "pages/settings.js:280"
+  "pages/settings.js:292"
  ],
  "Парольна фраза має містити щонайменше 12 символів.": [
   "src/sync.js:101"
@@ -5399,7 +5445,7 @@
   "src/github.js:130"
  ],
  "Перевірено лише на імітованому пристрої; починайте з малої суми.": [
-  "pages/settings.js:548"
+  "pages/settings.js:561"
  ],
  "Перевірити": [
   "pages/dashboard.js:249",
@@ -5415,10 +5461,10 @@
   "pages/passwords.js:155"
  ],
  "Перевірити оновлення": [
-  "pages/settings.js:127"
+  "pages/settings.js:139"
  ],
  "Перевірити підключення": [
-  "pages/settings.js:210"
+  "pages/settings.js:222"
  ],
  "Перевірити фразу": [
   "pages/wallet-settings.js:59"
@@ -5436,7 +5482,7 @@
   "src/wallet-safety.js:184"
  ],
  "Перевірка кожні 6 годин. Без цього параметра браузер лише повідомляє про нову версію": [
-  "pages/settings.js:128"
+  "pages/settings.js:140"
  ],
  "Перевірка паролів на витоки": [
   "pages/help-data.js:200"
@@ -5453,7 +5499,7 @@
  "Перевірка…": [
   "pages/dashboard.js:229",
   "pages/dashboard.js:249",
-  "pages/settings.js:206"
+  "pages/settings.js:218"
  ],
  "Перевірку пройдено ✓": [
   "pages/dashboard.js:249"
@@ -5477,7 +5523,7 @@
   "pages/wallet-setup.js:103"
  ],
  "Перевіряємо…": [
-  "pages/settings.js:108"
+  "pages/settings.js:120"
  ],
  "Перевіряйте адресу сайту у вікні підтвердження. Якщо пропонують «безкоштовний» NFT або «перевірити гаманець» — це частіше шахрайство.": [
   "pages/help-data.js:259"
@@ -5505,7 +5551,7 @@
   "pages/help-data.js:58"
  ],
  "Перегляд PDF": [
-  "pages/settings.js:538"
+  "pages/settings.js:551"
  ],
  "Перегляд PDF у вкладці": [
   "pages/help-data.js:341"
@@ -5529,16 +5575,16 @@
   "pages/wallet-send.js:80"
  ],
  "Перед надсиланням звірте початок і кінець адреси з README у репозиторії.": [
-  "pages/settings.js:184"
+  "pages/settings.js:196"
  ],
  "Перед натисканням кнопок надсилання, «купити», «видалити», Enter у формі браузер питатиме вас. «Кожну дію» питає і про кожен клік; «Не питати» залишає лише підтвердження нових сайтів. У вкладці, якою ви поділилися для керування, браузер завжди питає про кожну дію.": [
-  "pages/settings.js:223"
+  "pages/settings.js:235"
  ],
  "Перед підтвердженням виклику контракту браузер просить вузол RPC змоделювати його (eth_simulateV1) і показує: що піде з вашого рахунку, що прийде, які дозволи видаються і чи не завершиться виклик помилкою. Необмежені дозволи, доступ до всіх NFT і виклики, що віддають активи нічого не повертаючи, позначаються небезпечними. Не всі публічні вузли підтримують симуляцію (тоді так і написано), а відповідь вузла лишається підказкою, а не гарантією.": [
   "pages/help-data.js:273"
  ],
  "Перезавантажити сторінку": [
-  "src/app-window.js:510"
+  "src/app-window.js:524"
  ],
  "Перейменувати": [
   "pages/profiles.js:23",
@@ -5619,7 +5665,7 @@
   "src/solana.js:582"
  ],
  "Переклад (Ollama)": [
-  "src/app-menus.js:251"
+  "src/app-menus.js:253"
  ],
  "Перекласти (ШІ)": [
   "pages/reader.js:84",
@@ -5629,10 +5675,10 @@
   "src/app-menus.js:210"
  ],
  "Перемикає вкладки між верхнім рядом і боковою панеллю.": [
-  "src/tips.js:18"
+  "src/tips.js:21"
  ],
  "Перемикає повноекранний режим. Вихід — F11 або Esc.": [
-  "src/tips.js:28"
+  "src/tips.js:31"
  ],
  "Перемикання": [
   "pages/help-data.js:44"
@@ -5653,7 +5699,7 @@
   "pages/doc.js:133"
  ],
  "Перенесення закладок, історії та паролів з Chrome, Edge, Brave, Vivaldi, Opera, Firefox та інших браузерів.": [
-  "src/tips.js:50"
+  "src/tips.js:53"
  ],
  "Перенос": [
   "pages/doc.js:136"
@@ -5677,10 +5723,10 @@
   "ui/index.html:58"
  ],
  "Переходить до першої вкладки групи (згорнута група розгортається).": [
-  "src/tips.js:14"
+  "src/tips.js:17"
  ],
  "Період": [
-  "pages/settings.js:561"
+  "pages/settings.js:574"
  ],
  "перша взаємодія з цією адресою": [
   "src/wallet-dapp.js:338"
@@ -5692,10 +5738,10 @@
   "pages/help-data.js:12"
  ],
  "Питати перед відкриттям торентів": [
-  "pages/settings.js:489"
+  "pages/settings.js:502"
  ],
  "Питати, куди зберегти кожен файл": [
-  "pages/settings.js:488"
+  "pages/settings.js:501"
  ],
  "Під рядком з’являються підказки із закладок та історії. Стрілки ↑ ↓ вибирають варіант, Enter — відкрити, Esc — закрити підказки.": [
   "pages/help-data.js:30"
@@ -5705,6 +5751,9 @@
  ],
  "Під час закриття браузера чи вимкнення Windows незбережені дані скидаються на диск; нічого робити не потрібно. Щоб повернути вкладки після перезапуску, виберіть в налаштуваннях «При запуску → Відновити попередню сесію»; **Ctrl+Shift+T** повертає останню закриту вкладку.": [
   "pages/help-data.js:437"
+ ],
+ "Під час очищення даних сайтів зберігати cookie та вхід для сайтів, відкритих у закріплених вкладках.": [
+  "pages/settings.js:582"
  ],
  "Підготовка виведення коштів…": [
   "pages/wallet-staking.js:64"
@@ -5738,7 +5787,7 @@
   "pages/help-data.js:257"
  ],
  "Підключення клієнта": [
-  "pages/settings.js:229"
+  "pages/settings.js:241"
  ],
  "Підключення локальне (127.0.0.1) і захищене токеном. Журнал дій — у налаштуваннях.": [
   "pages/help-data.js:145"
@@ -5748,18 +5797,18 @@
  ],
  "Підключення…": [
   "pages/dashboard.js:251",
-  "pages/settings.js:228"
+  "pages/settings.js:240"
  ],
  "Підключити": [
-  "pages/settings.js:161",
+  "pages/settings.js:173",
   "pages/wallet-dialogs.js:20",
   "pages/wallet-dialogs.js:23"
  ],
  "Підключити знову": [
-  "pages/settings.js:228"
+  "pages/settings.js:240"
  ],
  "Підключити Claude Code": [
-  "pages/settings.js:228"
+  "pages/settings.js:240"
  ],
  "Підключити Ledger": [
   "pages/wallet-dialogs.js:25"
@@ -5850,7 +5899,7 @@
   "pages/help-data.js:258"
  ],
  "Підтвердження дій ШІ": [
-  "pages/settings.js:222"
+  "pages/settings.js:234"
  ],
  "Підтвердження транзакції": [
   "src/wallet-dapp.js:346",
@@ -5887,10 +5936,10 @@
   "pages/wallet.js:7"
  ],
  "Підтримати проєкт (за бажанням)": [
-  "pages/settings.js:530"
+  "pages/settings.js:543"
  ],
  "Підтримується частина API Chrome (контентні скрипти, прості розширення). Завантажте розпаковану папку з manifest.json.": [
-  "pages/settings.js:62"
+  "pages/settings.js:74"
  ],
  "Підтримуються лише прості імена .sol (латиниця, цифри, дефіс).": [
   "src/wallet-solana.js:352"
@@ -5909,7 +5958,7 @@
   "src/updater.js:222"
  ],
  "Після входу на сайті браузер запитає, чи зберегти пароль": [
-  "pages/settings.js:493"
+  "pages/settings.js:506"
  ],
  "Після входу на сайті зверху з’явиться запитання: **Зберегти / Оновити / Ніколи для цього сайту**. Запит викликає лише справжній вхід користувача, а не скрипт сторінки. Якщо сховище заблоковане, браузер попросить розблокувати його.": [
   "pages/help-data.js:191"
@@ -5930,7 +5979,7 @@
   "pages/pdftools.js:85"
  ],
  "Повернути": [
-  "ui/renderer.js:618"
+  "ui/renderer.js:627"
  ],
  "Повернути сторінки": [
   "pages/pdftools.js:141"
@@ -5939,10 +5988,10 @@
   "pages/help.js:74"
  ],
  "Повертає звичайний режим із однією сторінкою на екрані; обидві вкладки лишаються відкритими.": [
-  "src/tips.js:35"
+  "src/tips.js:38"
  ],
  "Повертає масштаб 100 %.": [
-  "src/tips.js:25"
+  "src/tips.js:28"
  ],
  "Повідомлення": [
   "src/wallet-dapp.js:207",
@@ -6006,7 +6055,7 @@
   "pages/wallet-activity.js:42"
  ],
  "Пожертва в SOL": [
-  "pages/settings.js:174"
+  "pages/settings.js:186"
  ],
  "Позначити всі сповіщення прочитаними на GitHub": [
   "ui/overlay.js:251"
@@ -6034,15 +6083,15 @@
  ],
  "Показати": [
   "pages/passwords.js:232",
-  "pages/settings.js:236",
-  "pages/settings.js:510"
+  "pages/settings.js:248",
+  "pages/settings.js:523"
  ],
  "Показати в папці": [
   "pages/downloads.js:46",
   "pages/pdftools.js:21"
  ],
  "Показати гаманець": [
-  "pages/settings.js:497",
+  "pages/settings.js:510",
   "pages/wallet-setup.js:25"
  ],
  "Показати ключ": [
@@ -6064,19 +6113,19 @@
   "pages/wallet-tokens.js:207"
  ],
  "Показувати закладки під адресним рядком": [
-  "pages/settings.js:457"
+  "pages/settings.js:469"
  ],
  "Показувати орієнтовні ціни в USD": [
   "pages/wallet-settings.js:66"
  ],
  "Показує лише текст статті — чисто, зі зміною шрифту й теми. Працює на сторінках-статтях.": [
-  "src/tips.js:17"
+  "src/tips.js:20"
  ],
  "Показує пошук і плитки найчастіше відвідуваних сайтів (закладки + історія).": [
   "pages/help-data.js:102"
  ],
  "Поки жодного. Закриття вікна ШІ скидає сеанс.": [
-  "pages/settings.js:251"
+  "pages/settings.js:263"
  ],
  "Поки сайт тримає камеру, мікрофон або запис екрана, на панелі інструментів горить червона крапка. Клік по ній зупиняє запис і забирає збережений дозвіл цього сайту.": [
   "pages/help-data.js:156"
@@ -6105,7 +6154,7 @@
   "src/github.js:155"
  ],
  "Помилка оновлення": [
-  "pages/settings.js:109"
+  "pages/settings.js:121"
  ],
  "помилка перевірки": [
   "pages/dashboard.js:174"
@@ -6117,7 +6166,7 @@
   "pages/error.js:16"
  ],
  "Помилка ШІ (Ollama)": [
-  "src/app-menus.js:281"
+  "src/app-menus.js:283"
  ],
  "Помилка Ledger (0x{0}).": [
   "src/ledger.js:29"
@@ -6141,7 +6190,7 @@
   "ui/index.html:52"
  ],
  "Порада": [
-  "pages/newtab.js:194"
+  "pages/newtab.js:203"
  ],
  "Поради та хитрощі": [
   "pages/help-data.js:403"
@@ -6160,10 +6209,10 @@
   "ui/overlay.js:238"
  ],
  "Порожньо — стандартна папка «Завантаження»": [
-  "pages/settings.js:487"
+  "pages/settings.js:500"
  ],
  "Порожня нотатка.": [
-  "src/notes.js:37"
+  "src/notes.js:43"
  ],
  "Порт": [
   "pages/dashboard.js:240"
@@ -6198,10 +6247,10 @@
   "pages/wallet-settings.js:71"
  ],
  "Потрібен classic personal access token зі scope «notifications» (для приватних репозиторіїв — також «repo»). Токен шифрується захистом Windows і недоступний сайтам.": [
-  "pages/settings.js:154"
+  "pages/settings.js:166"
  ],
  "Потрібна допомога? Відкрийте": [
-  "pages/settings.js:436"
+  "pages/settings.js:448"
  ],
  "Потрібно ввести три слова.": [
   "src/wallet-safety.js:185"
@@ -6219,8 +6268,8 @@
   "src/sync.js:93"
  ],
  "Пошук або адреса": [
-  "pages/newtab.js:116",
-  "pages/newtab.js:116"
+  "pages/newtab.js:122",
+  "pages/newtab.js:122"
  ],
  "пошук або перехід (Shift+Enter — у новій вкладці)": [
   "ui/overlay.js:358"
@@ -6246,7 +6295,7 @@
   "pages/help-data.js:475"
  ],
  "Пошук налаштувань…": [
-  "pages/settings.js:362"
+  "pages/settings.js:374"
  ],
  "Пошук неповний (обмеження RPC): додайте решту вручну.": [
   "pages/wallet-tokens.js:40",
@@ -6278,16 +6327,16 @@
   "pages/help-data.js:389"
  ],
  "Пошук: {0}": [
-  "pages/newtab.js:143"
+  "pages/newtab.js:149"
  ],
  "Пошукова система": [
-  "pages/settings.js:454"
+  "pages/settings.js:466"
  ],
  "Пошукова система (Google, DuckDuckGo, Bing, Brave), адреса домашньої сторінки, поведінка при запуску (нова вкладка чи відновлення сесії), панель закладок, вертикальні вкладки, сплячі вкладки.": [
   "pages/help-data.js:389"
  ],
  "Пояснення (Ollama)": [
-  "src/app-menus.js:257"
+  "src/app-menus.js:259"
  ],
  "Пояснення ШІ (локально)": [
   "ui/overlay.js:184"
@@ -6326,19 +6375,19 @@
   "pages/assistant.js:17"
  ],
  "При запуску": [
-  "pages/settings.js:456"
+  "pages/settings.js:468"
  ],
  "При імпорті фрази можна вказати фразу-пароль (25-те слово BIP39) і шлях деривації (MetaMask/Trezor, Ledger Live, старі MEW/Ledger для EVM; Phantom/Solflare чи Ledger Live для Solana). Кнопка «Показати перші адреси» дає звірити їх зі своїм іншим гаманцем до імпорту. Параметри зберігаються у сховищі й у зашифрованій резервній копії; змінити їх для вже створеного гаманця не можна (адреси зміняться).": [
   "pages/help-data.js:269"
  ],
  "Прибирає гаманець з меню, стартової сторінки й панелі та вимикає його для сайтів. Дані лишаються у зашифрованому сховищі. Показати знову можна на сторінці гаманця з майстер-паролем. Видалення гаманця — там само, у розділі «Безпека».": [
-  "pages/settings.js:500"
+  "pages/settings.js:513"
  ],
  "Прибирає гаманець з меню, стартової сторінки й панелі та вимикає його для сайтів. Ключі лишаються у сховищі; показати знову можна лише з майстер-паролем.": [
   "pages/wallet-settings.js:76"
  ],
  "Прибирати трекінгові параметри з адрес": [
-  "pages/settings.js:478"
+  "pages/settings.js:490"
  ],
  "Прибрано небезпечних дій: {0}": [
   "pages/pdftools.js:27"
@@ -6372,7 +6421,7 @@
   "ui/overlay.js:64"
  ],
  "Приватне вікно: історія, cookie та паролі не зберігаються і стираються після закриття": [
-  "ui/renderer.js:247",
+  "ui/renderer.js:249",
   "ui/index.html:16"
  ],
  "Приватне вікно: історія, cookie та паролі не зберігаються, а після закриття всі дані стираються.": [
@@ -6396,8 +6445,8 @@
   "pages/wallet-dialogs.js:32"
  ],
  "Приватність": [
-  "pages/settings.js:299",
-  "pages/settings.js:466",
+  "pages/settings.js:311",
+  "pages/settings.js:478",
   "ui/overlay.js:86"
  ],
  "Приватність і безпека": [
@@ -6418,10 +6467,10 @@
  "Примітки": [
   "src/app-commands.js:57",
   "src/app-commands.js:115",
-  "ui/renderer.js:584"
+  "ui/renderer.js:586"
  ],
  "Примітки й інструменти": [
-  "pages/settings.js:553",
+  "pages/settings.js:566",
   "pages/help-data.js:92"
  ],
  "Примітки: нотатки лише на цьому комп’ютері": [
@@ -6434,7 +6483,7 @@
   "src/dashboard.js:261"
  ],
  "Припинити всі": [
-  "pages/settings.js:250"
+  "pages/settings.js:262"
  ],
  "Припинити спільні вкладки": [
   "pages/dashboard.js:250"
@@ -6465,22 +6514,22 @@
   "ui/index.html:15"
  ],
  "Приспляти вкладку через": [
-  "pages/settings.js:462"
+  "pages/settings.js:474"
  ],
  "Приспляти неактивні вкладки": [
-  "pages/settings.js:465"
+  "pages/settings.js:477"
  ],
  "Приховати": [
-  "pages/settings.js:510",
+  "pages/settings.js:523",
   "pages/wallet-settings.js:77"
  ],
  "Приховати гаманець": [
-  "pages/settings.js:497",
+  "pages/settings.js:510",
   "pages/wallet-settings.js:76",
   "pages/help-data.js:280"
  ],
  "Приховувати банери cookie": [
-  "pages/settings.js:476"
+  "pages/settings.js:488"
  ],
  "Пріоритетна комісія": [
   "src/solana.js:523",
@@ -6497,7 +6546,7 @@
   "pages/help-data.js:329"
  ],
  "Пробні збірки з новими можливостями приходять раніше за стабільні й можуть працювати нестабільно. Вимкнення не повертає стару версію: наступна стабільна встановиться, коли стане новішою.": [
-  "pages/settings.js:129"
+  "pages/settings.js:141"
  ],
  "Програма інструкції поза списком акаунтів": [
   "src/solana.js:151"
@@ -6512,7 +6561,7 @@
   "pages/downloads.js:44"
  ],
  "Пропонувати зберігати паролі": [
-  "pages/settings.js:493"
+  "pages/settings.js:506"
  ],
  "Пропустити перевірку": [
   "pages/wallet-setup.js:119"
@@ -6523,7 +6572,7 @@
   "pages/profiles.html:5"
  ],
  "Профілі з окремими закладками, історією, паролями та cookie.": [
-  "src/tips.js:51"
+  "src/tips.js:54"
  ],
  "Профілі Chrome, Edge, Brave, Vivaldi, Opera, Firefox та інших підтримуваних браузерів не знайдено на цьому комп’ютері.": [
   "pages/import.js:10"
@@ -6535,7 +6584,7 @@
   "pages/help-data.js:217"
  ],
  "Профіль «{0}»: окремі закладки, історія, паролі та cookie. Клік — керування профілями": [
-  "ui/renderer.js:254"
+  "ui/renderer.js:256"
  ],
  "Профіль із такою назвою вже існує.": [
   "src/profiles.js:46",
@@ -6640,8 +6689,8 @@
  ],
  "Режим захисту": [
   "pages/dashboard.js:182",
-  "pages/settings.js:472",
-  "pages/settings.js:472"
+  "pages/settings.js:484",
+  "pages/settings.js:484"
  ],
  "Режим захисту (Стандартний, Суворий, Максимальний), блокування реклами, приховування банерів cookie, «Спершу HTTPS», очищення параметрів, захист від відбитків, захист від шахрайських сайтів, DNT/GPC, пропозиції зберігати паролі, очищення даних. Докладно — у розділі «Приватність і безпека».": [
   "pages/help-data.js:390"
@@ -6650,7 +6699,7 @@
   "pages/dashboard.js:198"
  ],
  "Режим розробки: оновлення працюють лише в встановленій версії.": [
-  "pages/settings.js:132"
+  "pages/settings.js:144"
  ],
  "Режим сам вмикає блокувальник, GPC, «Спершу HTTPS», очищення параметрів і захист від шахрайства; окремі перемикачі можна вимкнути вручну. Сторонні cookie, створені скриптами (`document.cookie`) у сторонніх рамках, режим не блокує. Сайти з вимкненим блокувальником і вхід через Google виключені з обмежень.": [
   "pages/help-data.js:122"
@@ -6667,7 +6716,7 @@
   "pages/newtab.js:68"
  ],
  "Режими захисту": [
-  "pages/settings.js:540",
+  "pages/settings.js:553",
   "pages/help-data.js:115"
  ],
  "Режими обережності": [
@@ -6725,7 +6774,7 @@
   "ui/overlay.js:278"
  ],
  "Розблокувати і зберегти": [
-  "ui/renderer.js:533"
+  "ui/renderer.js:535"
  ],
  "Розблокувати сховище (Enter)": [
   "ui/overlay.js:287"
@@ -6755,7 +6804,7 @@
   "pages/help-data.js:135"
  ],
  "Розділений екран: відкриває нову вкладку поруч з поточною, щоб бачити дві сторінки одночасно. Закрити: меню вкладки або Ctrl+K.": [
-  "src/tips.js:34"
+  "src/tips.js:37"
  ],
  "Розділений екран: нова вкладка поруч": [
   "src/split-view.js:62"
@@ -6785,7 +6834,7 @@
   "pages/wallet.js:146"
  ],
  "Розділи налаштувань": [
-  "pages/settings.js:582"
+  "pages/settings.js:604"
  ],
  "Розділити в папку…": [
   "pages/pdftools.js:111"
@@ -6803,20 +6852,20 @@
   "pages/pdftools.js:146"
  ],
  "Розширення «{0}» змінено поза браузером і не завантажено. Додайте його знову, якщо довіряєте змінам.": [
-  "main.js:129"
+  "main.js:151"
  ],
  "Розширення (експериментально)": [
-  "pages/settings.js:528",
+  "pages/settings.js:541",
   "pages/help-data.js:400"
  ],
  "Розширення завелике.": [
   "src/ext-guard.js:37"
  ],
  "Розширення працює на сторінках з вашими входами. Дозволи, які воно просить:": [
-  "src/ipc.js:481"
+  "src/ipc.js:483"
  ],
  "Розширення Chrome": [
-  "pages/settings.js:547"
+  "pages/settings.js:560"
  ],
  "Рух активів": [
   "src/wallet-simulate.js:118"
@@ -6913,7 +6962,7 @@
   "src/wallet-solana.js:566"
  ],
  "Сайти бачать гаманець Arweave лише коли це увімкнено. Підпис транзакцій не підтримується: доступні адреса й підпис даних. Після зміни оновіть сторінку.": [
-  "pages/settings.js:511"
+  "pages/settings.js:524"
  ],
  "Сайти зі списків шахрайських ресурсів не можна додати в довірені.": [
   "src/ipc-browser.js:34"
@@ -6921,8 +6970,11 @@
  "Сайти можуть розпізнавати пристрій за його характеристиками, навіть без cookie. Перемикач **«Захист від цифрових відбитків»** (Приватність; у «Максимальному» режимі вмикається сам) вирівнює ці ознаки: розмір екрана округлюється до 100 пікселів, кількість ядер процесора й обсяг пам’яті показуються типовими, а до зображень Canvas додається непомітний шум, щоб унікальний «хеш» відеокарти не збігався між сайтами.": [
   "pages/help-data.js:125"
  ],
+ "Сайти не можуть запитувати вебкамеру, доки ви самі не виберете «Дозволити» для потрібного сайту в панелі замка в адресному рядку": [
+  "pages/settings.js:493"
+ ],
  "Сайти отримують сигнал, що ви не хочете персоналізації": [
-  "pages/settings.js:481"
+  "pages/settings.js:494"
  ],
  "Сайти Arweave бачать `window.arweaveWallet` (сумісний з ArConnect/Wander): підключення з вашим підтвердженням, адреса, публічний ключ і **підпис даних**. Перед підписом вікно показує розмір, SHA-256 і вміст даних. Ключ Arweave створюється окремо, зберігається в зашифрованому сховищі й **не відновлюється з фрази відновлення**. Підпис і відправка транзакцій поки не підтримуються. Типово сайти не бачать гаманець Arweave: увімкніть «Гаманець Arweave для сайтів» у налаштуваннях гаманця й оновіть сторінку.": [
   "pages/help-data.js:287"
@@ -6943,10 +6995,10 @@
   "pages/help-data.js:507"
  ],
  "Світла": [
-  "pages/settings.js:445"
+  "pages/settings.js:457"
  ],
  "Секрет: хто його має, може керувати вікном ШІ. Зберігається зашифрованим (DPAPI). Нікому не передавайте.": [
-  "pages/settings.js:234"
+  "pages/settings.js:246"
  ],
  "Секрети 2FA шифруються разом із паролями (AES-256-GCM) і входять до зашифрованої резервної копії.": [
   "pages/help-data.js:198"
@@ -6958,7 +7010,7 @@
   "pages/error.js:11"
  ],
  "Сервер не запущений": [
-  "pages/settings.js:221"
+  "pages/settings.js:233"
  ],
  "Сервер не приймає підключення.": [
   "pages/error.js:10"
@@ -6967,7 +7019,7 @@
   "pages/dashboard.js:238"
  ],
  "Сервер працює: {0}": [
-  "pages/settings.js:221"
+  "pages/settings.js:233"
  ],
  "Сервер, через який гаманець читає блокчейн і відправляє операції. Він бачить вашу адресу й запити, тому для приватності можна вказати власний вузол. Якщо вузол не відповідає, гаманець сам пробує запасні.": [
   "pages/help-data.js:319"
@@ -7012,11 +7064,11 @@
   "src/tab-groups.js:7"
  ],
  "Синхронізація закладок": [
-  "pages/settings.js:544",
+  "pages/settings.js:557",
   "pages/help-data.js:207"
  ],
  "Синхронізація закладок (наскрізне шифрування)": [
-  "pages/settings.js:512"
+  "pages/settings.js:525"
  ],
  "Синхронізація не потребує сервера й чужих облікових записів. Браузер кладе **зашифрований файл** `w3ir-bookmarks.sync` у вибрану вами папку, яку вже синхронізує OneDrive, Dropbox, Google Drive або Syncthing. Хмара бачить лише шифротекст (AES-256-GCM).": [
   "pages/help-data.js:209"
@@ -7025,13 +7077,13 @@
   "pages/help-data.js:460"
  ],
  "Синхронізація увімкнена": [
-  "pages/settings.js:271"
+  "pages/settings.js:283"
  ],
  "Синхронізація wSOL (SyncNative)": [
   "src/solana.js:509"
  ],
  "Синхронізувати зараз": [
-  "pages/settings.js:274"
+  "pages/settings.js:286"
  ],
  "Система та оновлення": [
   "pages/dashboard.js:316"
@@ -7089,8 +7141,8 @@
  ],
  "Скасувати": [
   "src/app-menus.js:194",
-  "src/app-window.js:473",
-  "src/app-window.js:494"
+  "src/app-window.js:487",
+  "src/app-window.js:508"
  ],
  "Скасувати дозвіл": [
   "pages/wallet-dialogs.js:73"
@@ -7106,17 +7158,17 @@
   "pages/wallet-approvals.js:58"
  ],
  "Скинути": [
-  "pages/settings.js:78",
+  "pages/settings.js:90",
   "ui/index.html:102"
  ],
  "Скинути всі": [
-  "pages/settings.js:84"
+  "pages/settings.js:96"
  ],
  "Скинути всі збережені дозволи сайтів": [
-  "pages/settings.js:84"
+  "pages/settings.js:96"
  ],
  "Скинути всі збережені дозволи?": [
-  "pages/settings.js:84"
+  "pages/settings.js:96"
  ],
  "Скинути масштаб": [
   "src/app-commands.js:74"
@@ -7132,8 +7184,8 @@
  ],
  "Скопійовано": [
   "src/app-exec.js:191",
-  "pages/settings.js:170",
-  "pages/settings.js:203"
+  "pages/settings.js:182",
+  "pages/settings.js:215"
  ],
  "скопійовано (20 с)": [
   "pages/passwords.js:235"
@@ -7160,10 +7212,10 @@
   "pages/wallet-setup.js:49"
  ],
  "см": [
-  "ui/renderer.js:571"
+  "ui/renderer.js:573"
  ],
  "Смітник порожній.": [
-  "ui/renderer.js:599"
+  "ui/renderer.js:601"
  ],
  "Сміття": [
   "ui/index.html:70"
@@ -7178,7 +7230,7 @@
   "src/agent.js:361"
  ],
  "Спершу виберіть папку.": [
-  "pages/settings.js:288"
+  "pages/settings.js:300"
  ],
  "Спершу відкрийте історію цього рахунку.": [
   "src/wallet-history-evm.js:114",
@@ -7207,26 +7259,27 @@
   "pages/import.js:49"
  ],
  "Спершу HTTPS": [
-  "pages/settings.js:477",
+  "pages/settings.js:489",
   "pages/help-data.js:149"
  ],
  "Списки загроз": [
   "pages/dashboard.js:184"
  ],
  "Списки загроз: шкідливих хостів {0}, фішингових доменів {1}": [
-  "pages/settings.js:96"
+  "pages/settings.js:108"
  ],
  "Списки зберігаються на вашому комп’ютері у стиснутому вигляді; адреси, які ви відвідуєте, нікуди не надсилаються": [
-  "pages/settings.js:95"
+  "pages/settings.js:107"
  ],
  "Список вкладок збоку (також у меню та через Ctrl+K)": [
-  "pages/settings.js:458"
+  "pages/settings.js:470"
  ],
  "Список завантажень": [
-  "pages/settings.js:564"
+  "pages/settings.js:577",
+  "pages/settings.js:588"
  ],
  "Список усіх закладок із пошуком.": [
-  "src/tips.js:42"
+  "src/tips.js:45"
  ],
  "спить": [
   "pages/dashboard.js:167"
@@ -7236,7 +7289,7 @@
  ],
  "Спільні вкладки": [
   "pages/dashboard.js:244",
-  "pages/settings.js:249"
+  "pages/settings.js:261"
  ],
  "Сплячі": [
   "pages/dashboard.js:126"
@@ -7245,7 +7298,7 @@
   "pages/help-data.js:54"
  ],
  "Сповіщення": [
-  "pages/settings.js:71",
+  "pages/settings.js:83",
   "ui/overlay.js:68",
   "ui/overlay.js:248"
  ],
@@ -7253,7 +7306,7 @@
   "pages/help-data.js:456"
  ],
  "Сповіщень: {0}, запитів на рев’ю: {1}": [
-  "pages/settings.js:146"
+  "pages/settings.js:158"
  ],
  "спотворені дані методу {0}": [
   "src/wallet-evm-core.js:156"
@@ -7274,10 +7327,10 @@
   "pages/error.js:11"
  ],
  "Стабільна": [
-  "pages/settings.js:558"
+  "pages/settings.js:571"
  ],
  "Стабільна функція перевірена тривалим використанням і тестами. Бета працює, але ще дозріває. Експериментальна може змінюватися або давати збої.": [
-  "pages/settings.js:533"
+  "pages/settings.js:546"
  ],
  "Стабільність і відновлення після збоїв": [
   "pages/help-data.js:424"
@@ -7289,7 +7342,7 @@
   "pages/error.js:20"
  ],
  "Стан": [
-  "pages/settings.js:221"
+  "pages/settings.js:233"
  ],
  "Стан браузера в реальному часі: ресурси, вкладки, захист і оновлення.": [
   "pages/dashboard.js:311"
@@ -7298,29 +7351,29 @@
   "ui/overlay.js:461"
  ],
  "Стан функцій": [
-  "pages/settings.js:532",
+  "pages/settings.js:545",
   "pages/help-data.js:391"
  ],
  "Стандартна": [
-  "pages/settings.js:487",
+  "pages/settings.js:500",
   "pages/wallet-send.js:16"
  ],
  "Стандартний": [
   "pages/dashboard.js:112",
   "pages/newtab.js:75",
-  "pages/settings.js:469"
+  "pages/settings.js:481"
  ],
  "Стандартний — звичайна робота; Суворий — блокує сторонні cookie й приховує локальні адреси в WebRTC; Максимальний — ще й WebRTC лише через проксі, без Referer для сторонніх сайтів і з захистом від відбитків. Суворіший режим може порушити входи через сторонні сервіси.": [
   "pages/help-data.js:510"
  ],
  "Стандартний — звичайна робота. Суворий — додатково блокує сторонні cookie й приховує локальні адреси в WebRTC. Максимальний — ще й WebRTC лише через проксі та без Referer для сторонніх сайтів. Деякі сайти (входи через сторонні сервіси, оплата) можуть працювати гірше: для такого сайту вимкніть блокувальник у панелі інформації про сайт.": [
-  "pages/settings.js:473"
+  "pages/settings.js:485"
  ],
  "Стандартний: m/44'/60'/0'/0/N": [
   "pages/wallet-dialogs.js:13"
  ],
  "Старий токен перестане працювати": [
-  "pages/settings.js:237"
+  "pages/settings.js:249"
  ],
  "Старі MEW, Ledger: m/44'/60'/0'/i": [
   "pages/wallet-setup.js:45"
@@ -7364,7 +7417,7 @@
  "Створити сховище": [
   "pages/passwords.js:46",
   "ui/overlay.js:267",
-  "ui/renderer.js:533"
+  "ui/renderer.js:535"
  ],
  "Створити сховище паролів": [
   "pages/wallet.js:20"
@@ -7373,7 +7426,7 @@
   "pages/profiles.js:53"
  ],
  "Створити токен на GitHub": [
-  "pages/settings.js:155"
+  "pages/settings.js:167"
  ],
  "Створіть гаманець": [
   "pages/wallet-setup.js:53"
@@ -7385,10 +7438,10 @@
   "pages/passwords.js:42"
  ],
  "Створює кольорову групу з поточної вкладки: групи допомагають тримати пов’язані вкладки разом і згортати їх.": [
-  "src/tips.js:13"
+  "src/tips.js:16"
  ],
  "Створює копію активної вкладки поруч із нею.": [
-  "src/tips.js:16"
+  "src/tips.js:19"
  ],
  "Стейк успішно створено й делеговано!": [
   "pages/wallet-staking.js:123"
@@ -7431,7 +7484,7 @@
   "pages/help-data.js:164"
  ],
  "Сторінка не відповідає": [
-  "src/app-window.js:511",
+  "src/app-window.js:525",
   "pages/help-data.js:426"
  ],
  "Сторінка результату": [
@@ -7450,7 +7503,7 @@
   "src/wallet-dapp.js:90"
  ],
  "Сторінку збережено в PDF": [
-  "src/app-exec.js:316"
+  "src/app-exec.js:324"
  ],
  "Сторонні cookie": [
   "pages/dashboard.js:137"
@@ -7461,7 +7514,7 @@
  "Суворий": [
   "pages/dashboard.js:112",
   "pages/newtab.js:75",
-  "pages/settings.js:469"
+  "pages/settings.js:481"
  ],
  "Сума": [
   "src/wallet-dapp.js:340",
@@ -7493,13 +7546,13 @@
   "pages/pdftools.js:12"
  ],
  "Сумісність часткова.": [
-  "pages/settings.js:547"
+  "pages/settings.js:560"
  ],
  "Сформувати JSON": [
   "pages/wallet-arweave.js:62"
  ],
  "Сховати": [
-  "pages/settings.js:236"
+  "pages/settings.js:248"
  ],
  "Сховище блокується через 15 хвилин бездіяльності (5–120, змінюється), при блокуванні екрана, сні комп’ютера та виході з браузера. Дані й ключ у пам’яті стираються.": [
   "pages/help-data.js:195"
@@ -7550,7 +7603,7 @@
   "pages/common.js:33"
  ],
  "т": [
-  "ui/renderer.js:572"
+  "ui/renderer.js:574"
  ],
  "та прив’язується до облікового запису Windows.": [
   "pages/passwords.js:43"
@@ -7598,13 +7651,13 @@
   "pages/help-data.js:387"
  ],
  "Тема оформлення": [
-  "pages/settings.js:446"
+  "pages/settings.js:458"
  ],
  "Тема, пошук, приватність, оновлення": [
   "pages/newtab.js:58"
  ],
  "Темна": [
-  "pages/settings.js:445"
+  "pages/settings.js:457"
  ],
  "Темний вигляд сайту": [
   "ui/overlay.js:98",
@@ -7641,8 +7694,8 @@
   "pages/wallet-history.js:41"
  ],
  "Токен доступу": [
-  "pages/settings.js:154",
-  "pages/settings.js:233"
+  "pages/settings.js:166",
+  "pages/settings.js:245"
  ],
  "Токен і команда підключення Claude Code — у налаштуваннях": [
   "pages/dashboard.js:251"
@@ -7698,7 +7751,7 @@
   "pages/wallet-tokens.js:104"
  ],
  "Торент-клієнт не знайдено": [
-  "src/app-window.js:463"
+  "src/app-window.js:477"
  ],
  "Торенти": [
   "pages/help-data.js:333"
@@ -7747,13 +7800,13 @@
   "src/wallet-solana.js:741"
  ],
  "Триває встановлення оновлення": [
-  "main.js:90"
+  "main.js:112"
  ],
  "Тут видно, які адреси зараз можуть витрачати ваші токени ERC-20 чи всі NFT колекції. Небезпечні (необмежені чи для звичайного рахунку) угорі. Список складається з недавніх подій блокчейну й перевіряється за поточним станом контрактів.": [
   "pages/wallet-approvals.js:50"
  ],
  "Тут з’являться сайти, які ви відвідуєте найчастіше.": [
-  "pages/newtab.js:153"
+  "pages/newtab.js:159"
  ],
  "Тут описано всі функції браузера. Використовуйте пошук ліворуч або натискайте розділи. Наведіть курсор на кнопки в інтерфейсі — підказки з’являться одразу.": [
   "pages/help.js:60"
@@ -7767,7 +7820,7 @@
  "У [налаштуваннях](w3ir://settings) і в розділі «Безпека» гаманця вимикаються: ціни в доларах (їх показує сервіс CoinGecko, який бачить вашу IP-адресу й адреси контрактів токенів, але не адреси ваших рахунків), автозавантаження оновлень, захист від шахрайських сайтів (списки) та інші мережеві функції. Завантаження метаданих NFT з довільних сайтів вимкнено типово й вмикається лише вашою згодою.": [
   "pages/help-data.js:174"
  ],
- "У [налаштуваннях](w3ir://settings) можна стерти історію й список завантажень за вибраний період, а також кеш і дані сайтів. Перед видаленням показано, скільки це займе. Паролі, гаманець, закладки й файли на диску не чіпаються. Кеш і дані сайтів стираються повністю: рушій не вміє прибрати їх лише за останню годину.": [
+ "У [налаштуваннях](w3ir://settings) можна стерти історію й список завантажень за вибраний період, а також кеш і дані сайтів, або увімкнути автоматичне очищення вибраних даних під час виходу з браузера. Щоб не виходити з пошти чи робочих акаунтів, можна залишити вхід для закріплених вкладок і вказати список захищених доменів. Паролі, гаманець, закладки й файли на диску не чіпаються.": [
   "pages/help-data.js:154"
  ],
  "У адресний рядок можна вводити і адресу сайту (`example.com`), і пошуковий запит. Браузер сам розрізняє: адреси відкриваються як сайти, решта — шукається обраною пошуковою системою (Google за замовчуванням; змінюється в [налаштуваннях](w3ir://settings)).": [
@@ -7795,7 +7848,7 @@
   "src/wallet-signguard.js:218"
  ],
  "У журнал записуються перевірки, завантаження та спроби встановлення": [
-  "pages/settings.js:131"
+  "pages/settings.js:143"
  ],
  "У картці стану вибирається, який рахунок отримують нові сайти (окремо EVM і Solana). Для кожного підключеного сайту рахунок можна змінити окремо в розділі «Підключені сайти». Якщо рахунків кілька, у вікні підключення сайт можна підключити будь-яким з них. Сайт може підписувати лише від рахунку, підключеного саме до нього.": [
   "pages/help-data.js:266"
@@ -7822,7 +7875,7 @@
   "src/sync.js:107"
  ],
  "У папці немає manifest.json": [
-  "src/ipc.js:473"
+  "src/ipc.js:475"
  ],
  "У повідомленні багато ресурсів ({0}): сайт просить широкий доступ.": [
   "src/wallet-signguard.js:96"
@@ -7852,8 +7905,8 @@
   "pages/help-data.js:270"
  ],
  "У смітник": [
-  "ui/renderer.js:616",
-  "ui/renderer.js:619"
+  "ui/renderer.js:625",
+  "ui/renderer.js:628"
  ],
  "У суворому й максимальному режимах можуть гірше працювати входи через сторонні сервіси та оплата: для такого сайту вимкніть блокувальник у панелі інформації про сайт.": [
   "pages/help-data.js:123"
@@ -7883,7 +7936,7 @@
   "pages/help-data.js:171"
  ],
  "Увага, широкі дозволи: {0}.": [
-  "src/ipc.js:483"
+  "src/ipc.js:485"
  ],
  "Увага: небезпечний сайт": [
   "pages/warning.html:5"
@@ -7906,7 +7959,7 @@
   "pages/dashboard.js:248"
  ],
  "Увімкнути блокування": [
-  "pages/settings.js:82"
+  "pages/settings.js:94"
  ],
  "Увімкнути блокування реклами": [
   "src/app-commands.js:54"
@@ -7915,7 +7968,7 @@
   "src/app-menus.js:154"
  ],
  "Увімкнути синхронізацію": [
-  "pages/settings.js:292"
+  "pages/settings.js:304"
  ],
  "Угорі — розмір шрифту, світла/темна тема, **Друк** і **У PDF** (без панелі інструментів, з розривами сторінок). Розмітка й HTML у файлах не виконуються, посилання в Markdown — лише http(s) і mailto. Файли понад 5 МБ і двійкові не відкриваються; у таблиці показано до 5000 рядків, у тексті — до 20000.": [
   "pages/help-data.js:347"
@@ -7936,7 +7989,7 @@
   "pages/passwords.js:180"
  ],
  "унція": [
-  "ui/renderer.js:572"
+  "ui/renderer.js:574"
  ],
  "Усе виконується на вашому комп'ютері, файли нікуди не надсилаються. Ліміти: до {0} файлів, до {1} МБ кожен.": [
   "pages/pdftools.js:128"
@@ -7948,7 +8001,7 @@
   "pages/dashboard.js:197"
  ],
  "усе працює локально, без телеметрії": [
-  "pages/newtab.js:198"
+  "pages/newtab.js:207"
  ],
  "Усе прочитано": [
   "ui/overlay.js:251"
@@ -7957,10 +8010,10 @@
   "ui/overlay.js:117"
  ],
  "Усі закладки ({0})": [
-  "pages/newtab.js:193"
+  "pages/newtab.js:201"
  ],
  "Усі налаштування браузера: тема, пошук, приватність, синхронізація, GitHub.": [
-  "src/tips.js:52"
+  "src/tips.js:55"
  ],
  "Усі NFT колекції {0}": [
   "pages/wallet-approvals.js:37"
@@ -7982,7 +8035,7 @@
   "pages/pdftools.js:10"
  ],
  "Файл завеликий для перегляду (понад 5 МБ)": [
-  "src/app-window.js:624"
+  "src/app-window.js:638"
  ],
  "Файл завеликий для резервної копії.": [
   "src/ipc-wallet.js:108"
@@ -8037,7 +8090,7 @@
   "pages/help-data.js:347"
  ],
  "Файли завантажень на диску, паролі, гаманець і закладки це очищення не чіпає.": [
-  "pages/settings.js:569"
+  "pages/settings.js:591"
  ],
  "Файли поєднуються в порядку списку (кнопки ↑ ↓).": [
   "pages/pdftools.js:135"
@@ -8094,10 +8147,10 @@
   "pages/newtab.js:57"
  ],
  "фунт": [
-  "ui/renderer.js:572"
+  "ui/renderer.js:574"
  ],
  "фут": [
-  "ui/renderer.js:571"
+  "ui/renderer.js:573"
  ],
  "Хибний майстер-пароль (або файл змінено).": [
   "src/vault.js:239"
@@ -8113,8 +8166,11 @@
  "Хибний пароль резервної копії або файл пошкоджено.": [
   "src/vault.js:420"
  ],
+ "Ховає закладки, назви вкладок і груп, підказки адреси, профіль, паролі та інструменти під час трансляції екрана.": [
+  "src/tips.js:7"
+ ],
  "Ховає закладки, назви вкладок, підказки, профіль, паролі й інструменти, поки ви ділитеся екраном.": [
-  "pages/settings.js:550"
+  "pages/settings.js:563"
  ],
  "Хто знає ці 12 слів — контролює ваші кошти. Ніхто, навіть підтримка чи розробники, не має права їх питати.": [
   "pages/help-data.js:244"
@@ -8141,13 +8197,13 @@
   "src/wallet-solana.js:438"
  ],
  "Це вже PDF: збережіть або надрукуйте його кнопками переглядача вгорі": [
-  "src/app-exec.js:317"
+  "src/app-exec.js:325"
  ],
  "Це вже PDF: збережіть його кнопками переглядача": [
   "pages/pdftools.js:15"
  ],
  "Це вікно під керуванням ШІ: тимчасове, без ваших входів. Зупинити: Налаштування → Керування браузером ШІ": [
-  "ui/renderer.js:247"
+  "ui/renderer.js:249"
  ],
  "Це журнал внутрішніх помилок програми у папці даних. Ключі, токени, довгі фрази й шлях домашньої папки з нього прибираються автоматично, але перегляньте файл перед надсиланням, бо повної гарантії немає.": [
   "pages/help-data.js:506"
@@ -8177,7 +8233,7 @@
   "src/wallet-evm-nft.js:50"
  ],
  "Це не текстовий файл": [
-  "src/app-window.js:624"
+  "src/app-window.js:638"
  ],
  "Це не токен (mint) або його немає в цій мережі.": [
   "src/wallet-solana.js:413"
@@ -8226,7 +8282,7 @@
   "src/wallet-import.js:80"
  ],
  "Цей сайт": [
-  "src/media-watch.js:87"
+  "src/media-watch.js:123"
  ],
  "Цей сайт у списку шахрайських або шкідливих. Відкривати його ДУЖЕ небезпечно. Продовжити?": [
   "pages/warning.js:40"
@@ -8297,10 +8353,10 @@
   "pages/dashboard.js:150"
  ],
  "Чекати": [
-  "src/app-window.js:510"
+  "src/app-window.js:524"
  ],
  "Червона крапка, поки сайт тримає камеру, мікрофон або запис екрана.": [
-  "pages/settings.js:552"
+  "pages/settings.js:565"
  ],
  "червоний": [
   "src/tab-groups.js:8"
@@ -8309,7 +8365,7 @@
   "pages/wallet-settings.js:20"
  ],
  "Через скільки приспати вкладку": [
-  "pages/settings.js:462"
+  "pages/settings.js:474"
  ],
  "Через RPC-сервер мережі проходять усі ваші запити (адреси, баланси). Додавайте мережі лише з надійних джерел.": [
   "src/wallet-dapp.js:158"
@@ -8330,13 +8386,13 @@
   "pages/help-data.js:510"
  ],
  "читання": [
-  "pages/settings.js:249"
+  "pages/settings.js:261"
  ],
  "читання буфера обміну": [
-  "src/context.js:89"
+  "src/context.js:98"
  ],
  "Читання буфера обміну": [
-  "pages/settings.js:71",
+  "pages/settings.js:83",
   "ui/overlay.js:68"
  ],
  "Чому браузер не запускає завантажений .exe одним кліком?": [
@@ -8361,13 +8417,13 @@
   "pages/wallet-send.js:16"
  ],
  "Швидкий доступ": [
-  "pages/newtab.js:177"
+  "pages/newtab.js:184"
  ],
  "Швидкий перегляд (Glance)": [
   "src/app-menus.js:179"
  ],
  "Швидкий перегляд (Glance) і Tab Stash": [
-  "pages/settings.js:549"
+  "pages/settings.js:562"
  ],
  "Швидкий перегляд посилань (Glance)": [
   "pages/help-data.js:57"
@@ -8392,11 +8448,11 @@
   "pages/pdftools.js:146"
  ],
  "Шифроване сховище: AES-256-GCM + scrypt + захист акаунтом Windows": [
-  "pages/settings.js:494"
+  "pages/settings.js:507"
  ],
  "ШІ": [
   "src/dashboard.js:176",
-  "pages/settings.js:303",
+  "pages/settings.js:315",
   "ui/renderer.js:171"
  ],
  "ШІ ✎": [
@@ -8406,13 +8462,13 @@
   "src/agent.js:695"
  ],
  "ШІ може керувати цією вкладкою": [
-  "src/app-exec.js:302"
+  "src/app-exec.js:310"
  ],
  "ШІ може керувати цією вкладкою (меню вкладки → припинити)": [
   "ui/renderer.js:172"
  ],
  "ШІ може читати цю вкладку": [
-  "src/app-exec.js:302"
+  "src/app-exec.js:310"
  ],
  "ШІ може читати цю вкладку (меню вкладки → припинити)": [
   "ui/renderer.js:172"
@@ -8479,7 +8535,7 @@
   "pages/help.js:50"
  ],
  "Шукає текст на поточній сторінці з підсвічуванням збігів.": [
-  "src/tips.js:21"
+  "src/tips.js:24"
  ],
  "Шукаємо перекази в останніх блоках…": [
   "pages/wallet-history.js:32"
@@ -8507,19 +8563,19 @@
   "pages/dashboard.js:13"
  ],
  "ще не виконувалась": [
-  "pages/settings.js:269"
+  "pages/settings.js:281"
  ],
  "ще не завантажувались": [
-  "pages/settings.js:93"
+  "pages/settings.js:105"
  ],
  "ще не підключався": [
   "pages/dashboard.js:243"
  ],
  "Ще ніхто не підключався: натисніть «Підключити Claude Code» вище або виконайте команду підключення нижче, потім перезапустіть Claude Code, і тут з’явиться клієнт.": [
-  "pages/settings.js:230"
+  "pages/settings.js:242"
  ],
  "Ще порада": [
-  "pages/newtab.js:189"
+  "pages/newtab.js:196"
  ],
  "Що браузер надсилає в інтернет": [
   "pages/help-data.js:169"
@@ -8541,6 +8597,9 @@
  ],
  "Що робить гаманець": [
   "pages/help-data.js:173"
+ ],
+ "Що саме прибирати при виході:": [
+  "pages/settings.js:586"
  ],
  "Що таке гаманець і що він робить": [
   "pages/help-data.js:241"
@@ -8618,8 +8677,8 @@
   "src/wallet-dapp.js:324"
  ],
  "Як у системі": [
-  "pages/settings.js:445",
-  "pages/settings.js:450"
+  "pages/settings.js:457",
+  "pages/settings.js:462"
  ],
  "Як це працює": [
   "pages/help-data.js:209"
@@ -8634,7 +8693,7 @@
   "pages/help-data.js:377"
  ],
  "Якість залежить від моделі.": [
-  "pages/settings.js:545"
+  "pages/settings.js:558"
  ],
  "Якщо аварійно завершилась панель вкладок чи інше вікно інтерфейсу, браузер перезавантажує його сам (не більше 3 разів на хвилину).": [
   "pages/help-data.js:429"
@@ -8682,7 +8741,7 @@
   "pages/help-data.js:114"
  ],
  "Якщо ШІ стільки часу нічого не робить, браузер сам вимикає сервер, закриває вікно ШІ і забирає доступ до ваших вкладок. Поки сервер увімкнений, у панелі інструментів видно значок MCP.": [
-  "pages/settings.js:225"
+  "pages/settings.js:237"
  ],
  "Якщо щось пішло не так": [
   "pages/help-data.js:249"
@@ -8691,7 +8750,7 @@
   "pages/help-data.js:290"
  ],
  "Arweave Wallet для сайтів": [
-  "pages/settings.js:555",
+  "pages/settings.js:568",
   "pages/help-data.js:286"
  ],
  "Arweave: ar:// і конструктор NFT": [
@@ -8704,7 +8763,7 @@
   "src/wallet-dapp.js:225"
  ],
  "Claude Code не знайдено на цьому комп’ютері. Встановіть його або скористайтеся командою підключення нижче.": [
-  "pages/settings.js:227",
+  "pages/settings.js:239",
   "src/agent.js:363"
  ],
  "Claude Code не прийняв підключення: {0}": [
@@ -8714,7 +8773,8 @@
   "pages/help-data.js:380"
  ],
  "Cookie та дані сайтів": [
-  "pages/settings.js:565"
+  "pages/settings.js:578",
+  "pages/settings.js:589"
  ],
  "CSV з паролями (Chrome, Edge, Firefox)": [
   "src/ipc.js:89"
@@ -8729,7 +8789,7 @@
   "pages/newtab.js:72"
  ],
  "Ctrl+K — палітра команд": [
-  "pages/newtab.js:144"
+  "pages/newtab.js:150"
  ],
  "Ctrl+K відкриває палітру команд: єдиний пошук по вкладках, закладках, історії та всіх діях браузера.": [
   "pages/newtab.js:63"
@@ -8753,7 +8813,7 @@
   "pages/wallet-accounts.js:8"
  ],
  "gh власник/репозиторій — GitHub": [
-  "pages/newtab.js:145"
+  "pages/newtab.js:151"
  ],
  "GitHub відхилив токен (недійсний або прострочений).": [
   "src/github.js:85"
@@ -8762,7 +8822,7 @@
   "src/github.js:155"
  ],
  "GitHub підключено{0}": [
-  "pages/settings.js:145"
+  "pages/settings.js:157"
  ],
  "GitHub повернув помилку {0}": [
   "src/github.js:142"
@@ -8792,7 +8852,7 @@
   "ui/index.html:32"
  ],
  "github:власник/репозиторій або https://сайт/оновлення/": [
-  "pages/settings.js:111"
+  "pages/settings.js:123"
  ],
  "Google інколи блокує вхід у браузерах на основі Electron. Спробуйте інший спосіб входу (наприклад, ключ безпеки чи код) або відкрийте сторінку входу заново; цілком гарантувати вхід неможливо.": [
   "pages/help-data.js:483"
@@ -8801,7 +8861,7 @@
   "pages/help-data.js:483"
  ],
  "ℹ Щоб ШІ стабільно клікав і робив скріншоти, коли вікно браузера перекрите іншими програмами, перезапустіть браузер один раз (налаштування застосується при старті).": [
-  "pages/settings.js:198"
+  "pages/settings.js:210"
  ],
  "ID токена": [
   "src/wallet-evm-nft.js:251",
@@ -8838,7 +8898,7 @@
   "pages/help-data.js:335"
  ],
  "magnet-посилання та .torrent-файли відкриваються у вашому зовнішньому торент-клієнті": [
-  "pages/settings.js:489"
+  "pages/settings.js:502"
  ],
  "manifest.json пошкоджено.": [
   "src/ext-guard.js:46"
@@ -8862,7 +8922,7 @@
   "src/ollama.js:67"
  ],
  "Ollama не налаштовано": [
-  "src/app-menus.js:242"
+  "src/app-menus.js:244"
  ],
  "Ollama повернув не JSON.": [
   "src/ollama.js:60"
@@ -8906,13 +8966,13 @@
   "pages/help-data.js:453"
  ],
  "PDF-інструменти: злиття, розділення, видалення й переставляння сторінок, поворот, підпис зображенням, прибирання метаданих і збереження вкладки в PDF з діапазоном сторінок.": [
-  "src/tips.js:45"
+  "src/tips.js:48"
  ],
  "PDF: перегляд і інструменти": [
   "pages/help-data.js:339"
  ],
  "QR-код": [
-  "pages/settings.js:171"
+  "pages/settings.js:183"
  ],
  "QR-код адреси": [
   "pages/common.js:107"
@@ -8967,7 +9027,7 @@
   "pages/wallet-settings.js:36"
  ],
  "utm_*, fbclid, gclid та подібні": [
-  "pages/settings.js:478"
+  "pages/settings.js:490"
  ],
  "verifyingContract ({0}) не є офіційним Permit2 ({1}).": [
   "src/wallet-signguard.js:158"
@@ -8979,19 +9039,19 @@
   "pages/help-data.js:7"
  ],
  "W3IR Browser — особистий безкоштовний проєкт. Якщо ви самі хочете подякувати, можна надіслати добровільний донат у SOL (лише мережа Solana). Нічого не обіцяється натомість, надіслані кошти не повертаються. Адреса призначена лише для отримання й не пов’язана з вбудованим гаманцем.": [
-  "pages/settings.js:182"
+  "pages/settings.js:194"
  ],
  "W3IR Browser {0} · на основі Chromium/Electron": [
-  "pages/settings.js:570"
+  "pages/settings.js:592"
  ],
  "W3IR Shield вимкнено. Клік — деталі захисту": [
-  "ui/renderer.js:322"
+  "ui/renderer.js:324"
  ],
  "W3IR Shield Privacy Center (клік на 🛡)": [
   "pages/help-data.js:108"
  ],
  "W3IR Shield: захист приватності (заблоковано: {0}). Клік — деталі захисту": [
-  "ui/renderer.js:321"
+  "ui/renderer.js:323"
  ],
  "Windows попереджає (SmartScreen) під час встановлення": [
   "pages/help-data.js:500"

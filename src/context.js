@@ -72,6 +72,14 @@ const DEFAULT_SETTINGS = {
   autolockMinutes: 15,
   protection: 'standard', // standard | strict | maximum (src/protection.js)
   fingerprintProtection: false, // округлення вимірів, маскування процесора, мікрошум Canvas
+  blockCamera: false, // заборонити сайтам запитувати камеру без явного дозволу «Дозволити» в панелі сайту
+  clearKeepSites: '', // домени, де не скидається вхід під час очищення cookie та даних сайтів
+  clearKeepPinned: true, // не скидати вхід на сайтах, відкритих у закріплених вкладках
+  cleanOnExit: false, // автоматично очищувати вибрані дані під час виходу з браузера
+  cleanOnExitHistory: true,
+  cleanOnExitDownloads: true,
+  cleanOnExitCookies: false,
+  cleanOnExitCache: false,
 };
 
 const ENGINES = {
@@ -83,7 +91,8 @@ const ENGINES = {
 
 const ALWAYS_ALLOW = new Set(['fullscreen', 'clipboard-sanitized-write', 'pointerLock', 'keyboardLock', 'speaker-selection']);
 const ASK = {
-  media: 'камери та/або мікрофона',
+  camera: 'камери',
+  microphone: 'мікрофона',
   geolocation: 'вашого місцезнаходження',
   notifications: 'надсилання сповіщень',
   'clipboard-read': 'читання буфера обміну',
@@ -258,13 +267,49 @@ function createContext({ id = 'default', dir, shared, manager } = {}) {
   };
   // Дозволи: у звичайних сеансах — у файлі профілю, в інкогніто — лише в пам'яті сеансу
   ctx.permStore = (ses) => ses.__w3irPerms || ctx.permsStore.data;
-  ctx.permDecision = (ses, origin, permission) => { const v = ctx.permStore(ses)[origin + '|' + permission]; return typeof v === 'boolean' ? v : null; };
+  ctx.permDecision = (ses, origin, permission) => {
+    const o = originOf(origin);
+    if (!o || o === 'null') return null;
+    const store = ctx.permStore(ses);
+    if (permission === 'media') {
+      const cam = ctx.permDecision(ses, o, 'camera');
+      const mic = ctx.permDecision(ses, o, 'microphone');
+      if (cam === false || mic === false) return false;
+      if (cam === true && mic === true) return true;
+      const leg = store[o + '|media'];
+      return typeof leg === 'boolean' ? leg : null;
+    }
+    const v = store[o + '|' + permission];
+    if (typeof v === 'boolean') return v;
+    if (permission === 'camera' || permission === 'microphone') {
+      const leg = store[o + '|media'];
+      if (typeof leg === 'boolean') return leg;
+    }
+    return null;
+  };
   ctx.sitePerms = (ses, origin) => Object.fromEntries(Object.keys(ASK).map(p => [p, ctx.permDecision(ses, origin, p)]));
   ctx.setSitePerm = (ses, origin, perm, value) => {
-    if (!ASK[perm] || !originOf(origin) || originOf(origin) === 'null') return false;
+    const o = originOf(origin);
+    if ((!ASK[perm] && perm !== 'media') || !o || o === 'null') return false;
     const store = ctx.permStore(ses);
-    const key = originOf(origin) + '|' + perm;
-    if (value === null || value === undefined) delete store[key]; else store[key] = !!value;
+    const put = (p) => {
+      const key = o + '|' + p;
+      if (value === null || value === undefined) delete store[key];
+      else store[key] = !!value;
+    };
+    if (perm === 'media') {
+      delete store[o + '|media'];
+      put('camera');
+      put('microphone');
+    } else {
+      if ((perm === 'camera' || perm === 'microphone') && typeof store[o + '|media'] === 'boolean') {
+        const prev = store[o + '|media'];
+        delete store[o + '|media'];
+        const other = perm === 'camera' ? 'microphone' : 'camera';
+        if (!(o + '|' + other in store)) store[o + '|' + other] = prev;
+      }
+      put(perm);
+    }
     if (!ses.__w3irPerms) ctx.permsStore.save();
     return true;
   };
@@ -609,33 +654,73 @@ function createContext({ id = 'default', dir, shared, manager } = {}) {
     ses.setPermissionRequestHandler((wc, permission, cb, details) => {
       if (permission === 'display-capture') return cb(!ses.__w3irAgent);
       if (ALWAYS_ALLOW.has(permission)) return cb(true);
-      if (!ASK[permission] || ses.__w3irAgent) return cb(false); // ШІ-агент не отримує дозволів (камера, геолокація…)
-      const origin = originOf(details.requestingUrl || wc.getURL());
+      if (ses.__w3irAgent) return cb(false); // ШІ-агент не отримує дозволів (камера, геолокація…)
+      if (permission === 'media') {
+        const origin = originOf((details && (details.securityOrigin || details.requestingUrl)) || (wc && wc.getURL()));
+        if (!origin || origin === 'null') return cb(false);
+        const types = details && Array.isArray(details.mediaTypes) && details.mediaTypes.length ? details.mediaTypes : ['video', 'audio'];
+        const wantCam = types.includes('video');
+        const wantMic = types.includes('audio');
+        if (!wantCam && !wantMic) return cb(false);
+        const camDec = wantCam ? ctx.permDecision(ses, origin, 'camera') : true;
+        const micDec = wantMic ? ctx.permDecision(ses, origin, 'microphone') : true;
+        if (camDec === false || micDec === false) return cb(false);
+        if (wantCam && ctx.cfg().blockCamera && camDec !== true) return cb(false);
+        if (camDec === true && micDec === true) return cb(true);
+        const needCam = wantCam && camDec !== true;
+        const needMic = wantMic && micDec !== true;
+        const what = needCam && needMic ? tr('камери та мікрофона') : needCam ? tr(ASK.camera) : tr(ASK.microphone);
+        const parent = (wc && (ctx.winFor(wc) || {}).win) || BrowserWindow.getFocusedWindow();
+        dialog.showMessageBox(parent, {
+          type: 'question',
+          buttons: [tr('Дозволити'), tr('Заблокувати')],
+          defaultId: 1, cancelId: 1,
+          title: tr('Запит дозволу'),
+          message: tr('{0} запитує доступ до {1}', origin, what),
+          checkboxLabel: tr('Запам\'ятати вибір для цього сайту'),
+        }).then(r => {
+          const allow = r.response === 0;
+          if (r.checkboxChecked) {
+            if (needCam) ctx.setSitePerm(ses, origin, 'camera', allow);
+            if (needMic) ctx.setSitePerm(ses, origin, 'microphone', allow);
+          }
+          cb(allow);
+        }).catch(() => cb(false));
+        return;
+      }
+      if (!ASK[permission]) return cb(false);
+      const origin = originOf((details && details.requestingUrl) || (wc && wc.getURL()));
       if (!origin || origin === 'null') return cb(false);
-      const key = origin + '|' + permission;
-      const known = decisions()[key];
+      const known = ctx.permDecision(ses, origin, permission);
       if (typeof known === 'boolean') return cb(known);
-      const parent = (ctx.winFor(wc) || {}).win || BrowserWindow.getFocusedWindow();
+      const parent = (wc && (ctx.winFor(wc) || {}).win) || BrowserWindow.getFocusedWindow();
       dialog.showMessageBox(parent, {
         type: 'question',
         buttons: [tr('Дозволити'), tr('Заблокувати')],
         defaultId: 1, cancelId: 1,
         title: tr('Запит дозволу'),
-        message: tr('{0} запитує доступ до {1}', origin, ASK[permission]),
+        message: tr('{0} запитує доступ до {1}', origin, tr(ASK[permission])),
         checkboxLabel: tr('Запам\'ятати вибір для цього сайту'),
       }).then(r => {
         const allow = r.response === 0;
-        if (r.checkboxChecked) remember(key, allow);
+        if (r.checkboxChecked) remember(origin + '|' + permission, allow);
         cb(allow);
       }).catch(() => cb(false));
     });
     // WebHID для Ledger: лише службова сторінка w3ir://ledger й лише пристрої виробника Ledger (див. src/ledger-bridge.js)
     ses.setDevicePermissionHandler((details) => ledgerBridge().allowDevice(details));
-    ses.setPermissionCheckHandler((wc, permission, origin) => {
+    ses.setPermissionCheckHandler((wc, permission, origin, details) => {
       if (ALWAYS_ALLOW.has(permission)) return true;
       if (permission === 'hid') return ledgerBridge().isHelperOrigin(origin);
       if (permission === 'display-capture') return !ses.__w3irAgent;
-      return decisions()[originOf(origin) + '|' + permission] === true;
+      if (ses.__w3irAgent) return false;
+      if (permission === 'media') {
+        const mt = details && details.mediaType;
+        if (mt === 'video') return ctx.permDecision(ses, origin, 'camera') === true;
+        if (mt === 'audio') return ctx.permDecision(ses, origin, 'microphone') === true;
+        return ctx.permDecision(ses, origin, 'camera') === true && ctx.permDecision(ses, origin, 'microphone') === true;
+      }
+      return ctx.permDecision(ses, origin, permission) === true;
     });
 
     ctx.downloads.attach(ses, incognito);

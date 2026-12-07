@@ -65,7 +65,7 @@ function renderSite(p) {
 
   if (p.perms) {
     box.append(el('div', 'gsec', 'Дозволи для сайту'));
-    const NAMES = { media: 'Камера та мікрофон', geolocation: 'Місцезнаходження', notifications: 'Сповіщення', 'clipboard-read': 'Читання буфера обміну' };
+    const NAMES = { camera: 'Камера', microphone: 'Мікрофон', media: 'Камера та мікрофон', geolocation: 'Місцезнаходження', notifications: 'Сповіщення', 'clipboard-read': 'Читання буфера обміну' };
     for (const perm of Object.keys(p.permLabels)) {
       const row = el('div', 'srow');
       row.append(el('span', null, NAMES[perm] || perm));
