@@ -246,3 +246,22 @@ test('очищення: домени «залишити вхід», закріп
   assert.ok(!excl.includes('https://tracker.example'));
   assert.deepEqual(exitCtx.session.storageCalls, [{ storages: ['shadercache'] }]);
 });
+
+test('privacy-clean: приватний суфікс не розширює виняток на чужі сайти', async () => {
+  const keep = new Set(['alice.github.io']);
+  const bases = new Set(['alice.github.io']);
+  assert.equal(clean.hostMatchesKeep('alice.github.io', keep, bases), true);
+  assert.equal(clean.hostMatchesKeep('mallory.github.io', keep, bases), false);
+  const ses = {
+    calls: [],
+    cookies: { get: async () => [{ domain: '.mallory.github.io' }, { domain: 'alice.github.io' }] },
+    clearData: async function (o) { this.calls.push(o); },
+    clearStorageData: async () => {},
+  };
+  const excl = await clean.excludeOriginsForSession(ses, ['alice.github.io']);
+  assert.ok(excl.includes('https://alice.github.io'));
+  assert.ok(!excl.includes('https://github.io'));
+  assert.ok(!excl.includes('https://mallory.github.io'));
+  await clean.clearSessionData(ses, { cookies: true, keepHosts: ['alice.github.io'] });
+  assert.equal(ses.calls[0].originMatchingMode, 'origin-in-all-contexts');
+});

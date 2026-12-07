@@ -70,7 +70,7 @@ function parseKeepDomains(raw) {
 }
 
 function baseDomain(host) {
-  try { return parseHost(String(host)).domain || String(host).toLowerCase(); } catch { return String(host).toLowerCase(); }
+  try { return parseHost(String(host), { allowPrivateDomains: true }).domain || String(host).toLowerCase(); } catch { return String(host).toLowerCase(); }
 }
 
 function hostMatchesKeep(host, keepSet, keepBases) {
@@ -185,7 +185,7 @@ async function clearSessionData(ses, { cache, cookies, keepHosts }) {
     const excludeOrigins = await excludeOriginsForSession(ses, keepHosts);
     if (excludeOrigins.length) {
       if (typeof ses.clearData === 'function') {
-        await ses.clearData({ dataTypes: SITE_DATA_TYPES, excludeOrigins, originMatchingMode: 'third-parties-included' });
+        await ses.clearData({ dataTypes: SITE_DATA_TYPES, excludeOrigins, originMatchingMode: 'origin-in-all-contexts' });
       }
       if (typeof ses.clearStorageData === 'function') await ses.clearStorageData({ storages: ['shadercache'] });
     } else {

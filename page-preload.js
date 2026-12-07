@@ -640,8 +640,8 @@ function setupMediaWatch() {
     active = (counts.video + counts.audio + counts.display) > 0;
     ipcRenderer.send('media:state', counts);
   });
-  window.addEventListener('pagehide', () => {
-    if (!active) return;
+  window.addEventListener('pagehide', (e) => {
+    if (!e || !e.isTrusted || !active) return; // подію pagehide може створити й сама сторінка
     active = false;
     ipcRenderer.send('media:state', { video: 0, audio: 0, display: 0 });
   });
