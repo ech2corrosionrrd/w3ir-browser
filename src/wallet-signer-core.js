@@ -1,3 +1,4 @@
+// @ts-check
 'use strict';
 // Ядро процесу-підписувача гаманця (див. docs/adr/0001-wallet-signer-process.md): тримає seed і виводить з нього адреси.
 // Не залежить від Electron, тому тестується в Node; транспорт повідомлень — у wallet-signer.js.
@@ -10,6 +11,11 @@ const S = require('./solana');
 const MAX_INDEX = 1000;
 const MAX_IMPORTED = 20;
 const MAX_DERIVE = 20;
+
+/**
+ * Параметри деривації нової фрази (створення, імпорт, огляд адрес, розблокування).
+ * @typedef {{ mnemonic?: string, passphrase?: string, evmPath?: string, solPath?: string }} DeriveArgs
+ */
 
 function createCore() {
   let st = null; // { mnemonic, passphrase, evmPath, solPath, seed: Buffer, evm: Map<індекс, HDNodeWallet> }
@@ -49,7 +55,7 @@ function createCore() {
   };
 
   // Параметри деривації для операцій без стану (нова фраза: створення, імпорт, огляд адрес)
-  const deriveOpts = ({ mnemonic, passphrase = '', evmPath = 'standard', solPath = 'phantom' } = {}) => {
+  const deriveOpts = (/** @type {DeriveArgs} */ { mnemonic, passphrase = '', evmPath = 'standard', solPath = 'phantom' } = {}) => {
     if (typeof mnemonic !== 'string' || typeof passphrase !== 'string' || !Mnemonic.isValidMnemonic(mnemonic)) throw new Error('bad mnemonic');
     if (passphrase.length > 128 || !EVM_PATHS[evmPath] || !S.SOL_PATHS[solPath]) throw new Error('bad options');
     return { mnemonic, passphrase, evmPath, solPath };
@@ -60,7 +66,7 @@ function createCore() {
     // Нова випадкова фраза (12 слів); у головному процесі фраза не генерується
     generate: () => ({ phrase: Mnemonic.fromEntropy(randomBytes(16)).phrase }),
     // Перші count адрес EVM і Solana для фрази без розблокування: нічого не зберігається, seed обнуляється одразу
-    deriveSet: (args = {}) => {
+    deriveSet: (/** @type {DeriveArgs & { count?: number }} */ args = {}) => {
       const o = deriveOpts(args);
       const count = args.count;
       if (!Number.isInteger(count) || count < 1 || count > MAX_DERIVE) throw new Error('bad count');
@@ -76,7 +82,7 @@ function createCore() {
     },
     status: () => ({ unlocked: !!st }),
     // Seed передається один раз при розблокуванні (варіант A з ADR); повторне розблокування замінює попередній стан
-    unlock: ({ mnemonic, passphrase = '', evmPath = 'standard', solPath = 'phantom', imported = [], arweave = null } = {}) => {
+    unlock: (/** @type {DeriveArgs & { imported?: any[], arweave?: any }} */ { mnemonic, passphrase = '', evmPath = 'standard', solPath = 'phantom', imported = [], arweave = null } = {}) => {
       if (typeof mnemonic !== 'string' || typeof passphrase !== 'string' || !Mnemonic.isValidMnemonic(mnemonic)) throw new Error('bad mnemonic');
       if (passphrase.length > 128 || !EVM_PATHS[evmPath] || !S.SOL_PATHS[solPath]) throw new Error('bad options');
       const seed = Buffer.from(Mnemonic.fromPhrase(mnemonic, passphrase).computeSeed().slice(2), 'hex');
@@ -129,11 +135,11 @@ function createCore() {
       if (typeof address !== 'string' || !ArrayBuffer.isView(wire)) throw new Error('bad tx');
       const kp = solKeypair(s, args);
       if (kp.address !== address) throw new Error('address mismatch');
-      const r = S.signTransaction(kp.secret, address, Buffer.from(wire));
+      const r = S.signTransaction(kp.secret, address, Buffer.from(/** @type {Uint8Array} */ (wire)));
       return { signedWire: r.signedWire, signature: r.signature, index: r.index };
     },
     // Підпис даних ключем Arweave (RSASSA-PSS SHA-256, як signData у wallet-arweave.js)
-    arSign: ({ data } = {}) => {
+    arSign: (/** @type {{ data?: ArrayBufferView }} */ { data } = {}) => {
       const s = need();
       if (!s.ar) throw new Error('no arweave key');
       if (!ArrayBuffer.isView(data)) throw new Error('bad data');
@@ -141,7 +147,7 @@ function createCore() {
       signer.update(Buffer.from(data.buffer, data.byteOffset, data.byteLength));
       return { signature: signer.sign({ key: crypto.createPrivateKey({ key: s.ar, format: 'jwk' }), padding: crypto.constants.RSA_PKCS1_PSS_PADDING, saltLength: crypto.constants.RSA_PSS_SALTLEN_DIGEST }) };
     },
-    address: ({ chain, index: i } = {}) => {
+    address: (/** @type {{ chain?: string, index?: number }} */ { chain, index: i } = {}) => {
       const s = need();
       const n = index(i);
       if (chain === 'evm') return { address: evmWallet(s, { index: n }).address };

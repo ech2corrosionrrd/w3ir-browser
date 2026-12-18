@@ -10,5 +10,5 @@
     "maxNodeModuleJsDepth": 0,
     "types": ["node"]
   },
-  "include": ["src/agent.js"]
+  "include": ["src/agent.js", "src/wallet-signer-client.js", "src/wallet-signer-core.js"]
 }

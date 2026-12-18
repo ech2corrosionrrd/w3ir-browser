@@ -1,8 +1,16 @@
+// @ts-check
 'use strict';
 // Клієнт процесу-підписувача в головному процесі: запускає його при першому виклику, зіставляє відповіді із запитами,
 // обмежує час очікування, вважає збій процесу помилкою (а не зависанням) і вимикає процес після простою.
 // Після завершення процесу seed у ньому зникає, тож наступний виклик потребує нового `unlock`.
 const path = require('path');
+
+/**
+ * Протокол повідомлень з ADR 0001: запит `{ id, op, args }`, відповідь `{ id, ok, result | error }`.
+ * @typedef {{ id: number, op: string, args?: any }} SignerRequest
+ * @typedef {{ id: number, ok: boolean, result?: any, error?: string }} SignerResponse
+ * @typedef {{ on(event: string, cb: (...a: any[]) => void): any, postMessage(m: SignerRequest): void, kill(): any }} SignerChild процес-підписувач (utilityProcess або його підміна в тестах)
+ */
 
 const defaultSpawn = () => require('electron').utilityProcess.fork(path.join(__dirname, 'wallet-signer.js'), [], { serviceName: 'W3IR wallet signer' });
 
@@ -29,6 +37,7 @@ class SignerClient {
     return c;
   }
 
+  /** @param {SignerResponse} m */
   _onMessage(m) {
     const p = m && typeof m === 'object' ? this.pending.get(m.id) : null;
     if (!p) return;
@@ -55,11 +64,17 @@ class SignerClient {
     if (this.idleTimer.unref) this.idleTimer.unref();
   }
 
+  /**
+   * @param {string} op операція підписувача (`unlock`, `evmSignTx`, …)
+   * @param {any} [args]
+   * @returns {Promise<any>}
+   */
   async call(op, args) {
     if (this.locking) await this.locking;
     return this._callNow(op, args);
   }
 
+  /** @returns {Promise<any>} */
   _callNow(op, args) {
     return new Promise((resolve, reject) => {
       let c;
