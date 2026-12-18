@@ -21,6 +21,10 @@ if (!process.versions.electron) {
 const PORT = 9444;
 // PERF_TABS — загальна кількість вкладок на щаблях через кому (типово 1,5,10,20); 1 — лише початкова вкладка (спокій).
 const TIERS = String(process.env.PERF_TABS || '1,5,10,20').split(',').map(Number).filter(n => n >= 1).sort((a, b) => a - b);
+// PERF_APP — шлях до W3IR Browser.exe упакованої збірки (типово запускається з вихідного коду через electron).
+// PERF_URLS — адреси через кому: нові вкладки по черзі відкривають їх замість локальної сторінки (живі сайти).
+const PERF_APP = process.env.PERF_APP || '';
+const PERF_URLS = String(process.env.PERF_URLS || '').split(',').map(x => x.trim()).filter(Boolean);
 const SETTLE = Number(process.env.PERF_SETTLE || 10000); // пауза перед зняттям пам'яті на щаблі, мс
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 const appEnv = (extra = {}) => { const e = { ...process.env, ...extra }; delete e.ELECTRON_RUN_AS_NODE; return e; };
@@ -79,9 +83,10 @@ async function evalIn(t, expr) {
 // Запускає тимчасову копію браузера з профілем data, чекає на інтерфейс і викликає fn(ui, ms до інтерфейсу); потім закриває лише своє дерево процесів.
 async function withApp(data, fn) {
   const t0 = Date.now();
-  const child = spawn(electron, ['.', `--remote-debugging-port=${PORT}`, `--user-data-dir=${data}`], {
-    cwd: root, stdio: 'ignore', env: appEnv({ W3IR_USER_DATA: data }),
-  });
+  const flags = [`--remote-debugging-port=${PORT}`, `--user-data-dir=${data}`];
+  const child = PERF_APP
+    ? spawn(PERF_APP, flags, { stdio: 'ignore', env: appEnv({ W3IR_USER_DATA: data, W3IR_ALLOW_DEBUG: '1' }) })
+    : spawn(electron, ['.', ...flags], { cwd: root, stdio: 'ignore', env: appEnv({ W3IR_USER_DATA: data }) });
   try {
     let ui = null;
     while (!ui && Date.now() - t0 < 30000) { try { ui = (await pages()).find(t => t.url === 'w3ir://ui/index.html'); } catch { /* ще не готовий */ } if (!ui) await sleep(100); }
@@ -125,7 +130,7 @@ async function benchApp() {
         while (currentTabs < target) {
           await evalIn(ui, `api.cmd('newTab')`);
           await sleep(350);
-          await evalIn(ui, `api.cmd('go', ${JSON.stringify(url)})`);
+          await evalIn(ui, `api.cmd('go', ${JSON.stringify(PERF_URLS.length ? PERF_URLS[(currentTabs - 1) % PERF_URLS.length] : url)})`);
           await sleep(1000);
           currentTabs++;
         }
@@ -165,6 +170,7 @@ function benchIpc() {
 
 (async () => {
   const result = { date: new Date().toISOString().slice(0, 10), electron: process.versions.electron, node: process.versions.node, os: `${os.type()} ${os.release()}`, cpus: os.cpus().length, ramGb: +(os.totalmem() / 2 ** 30).toFixed(0) };
+  result.build = PERF_APP ? 'упакована' : 'вихідний код'; result.urls = PERF_URLS.length ? PERF_URLS : undefined;
   result.storeFlushMs = benchStore();
   result.ipcSyncMs = benchIpc();
   result.app = await benchApp();
