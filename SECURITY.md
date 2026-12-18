@@ -12,8 +12,8 @@ Only the latest release receives active security patches.
 
 | Version | Supported | Notes |
 |:---|:---:|:---|
-| 1.43.x | :white_check_mark: | Current stable release |
-| < 1.43 | :x: | Upgrade to the latest release |
+| 1.45.x | :white_check_mark: | Current stable release |
+| < 1.45 | :x: | Upgrade to the latest release |
 
 ---
 
@@ -90,3 +90,5 @@ W3IR Browser — особистий відкритий проєкт, який с
 - **Захист від ін'єкцій**: обхід `injection-guard` для несанкціонованого керування через локальний ШІ.
 
 Детальний опис криптографії та моделі загроз дивіться в [docs/SECURITY.md](docs/SECURITY.md).
+
+Privacy policy: [docs/PRIVACY.md](docs/PRIVACY.md).
