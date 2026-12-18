@@ -1,0 +1,5 @@
+#!/bin/sh
+# Локальна перевірка перед пушем (без GitHub Actions): lint, типи, unit-тести, переклади, audit, секрети.
+# Пропустити свідомо: git push --no-verify
+echo "pre-push: npm run ci -- --quick"
+npm run ci -- --quick || { echo "pre-push: перевірка не пройшла, пуш скасовано"; exit 1; }
