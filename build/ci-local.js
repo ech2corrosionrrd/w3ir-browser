@@ -22,6 +22,7 @@ function secretsClean() {
 
 const steps = [
   ['lint', () => run(npm, ['run', 'lint'])],
+  ['типи', () => run(npm, ['run', 'typecheck'])],
   ['unit-тести', () => run(npm, ['run', 'test:unit'])],
   ['переклади', () => run('node', ['build/i18n-extract.js', '--check'])],
   ['npm audit', () => run(npm, ['audit', '--omit=dev'])],

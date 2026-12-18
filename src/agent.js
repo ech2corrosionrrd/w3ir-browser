@@ -1,3 +1,4 @@
+// @ts-check
 'use strict';
 // Керування браузером ШІ-агентом (MCP, Model Context Protocol) — локально, вимкнено за замовчуванням.
 //
@@ -39,10 +40,24 @@ const WORLD = 7001; // ізольований світ для читання/д�
 const PROTOCOLS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 const DENIED_ACTION = 'Користувач відхилив цю дію. Не повторюйте її без нового прохання.';
 // auto — як off, але без підтвердження нових сайтів у власному тимчасовому вікні агента (спільних вкладок не стосується)
+/**
+ * Типи межі агента (лише для перевірки `npm run typecheck`, поведінку не змінюють).
+ * @typedef {'off' | 'risky' | 'all' | 'auto'} ConfirmMode режим підтверджень дій ШІ
+ * @typedef {'click' | 'submit' | 'press' | 'select'} ActionKind вид дії, що може потребувати підтвердження
+ * @typedef {{ inForm?: boolean, submit?: boolean, label?: string }} ActionInfo відомості про елемент, з яким працює дія
+ * @typedef {{ name: string, description: string, inputSchema: { type: 'object', properties?: Record<string, object>, required?: string[], additionalProperties?: boolean } }} AgentTool запис таблиці інструментів MCP
+ */
+/** @type {ConfirmMode[]} */
 const CONFIRM_MODES = ['off', 'risky', 'all', 'auto'];
 // Підписи елементів, дія з якими має наслідки (купівля, відправлення, видалення, переказ, підписка, підтвердження)
 const RISKY_LABEL = /(купи|оплат|замов|видал|стер|надісл|відправ|перевод|переказ|підтверд|підпис|оформ|вхід|увійти|зареєстр|buy|pay|purchase|order|checkout|delete|remove|erase|send|submit|transfer|confirm|subscribe|sign\s?in|log\s?in|sign\s?up|register|donate|place)/i;
 // Чи потребує дія підтвердження за режимом. kind: 'click' | 'submit' (введення з відправленням) | 'press' | 'select'
+/**
+ * @param {ConfirmMode} mode
+ * @param {ActionKind} kind
+ * @param {ActionInfo} [info]
+ * @returns {boolean}
+ */
 function needsConfirm(mode, kind, info = {}) {
   if (mode === 'off' || mode === 'auto') return false;
   if (mode === 'all') return true;
@@ -52,6 +67,11 @@ function needsConfirm(mode, kind, info = {}) {
   return false;
 }
 // Режим для конкретної дії: у спільній вкладці (діє у сеансі користувача) — завжди «all», в окремому вікні агента — з налаштувань
+/**
+ * @param {ConfirmMode} mode
+ * @param {unknown} share спільна вкладка користувача (або null)
+ * @returns {ConfirmMode}
+ */
 function confirmModeFor(mode, share) { return share ? 'all' : mode; }
 // Чи питати про новий сайт: без запиту лише в режимі auto, у власному вікні агента і поки немає спільних вкладок
 // (інакше дані зі спільної вкладки могли б непомітно піти на сторонній сайт)
@@ -264,6 +284,7 @@ const INSTRUCTIONS = [
 // ---------- опис інструментів ----------
 const ref = { type: 'integer', minimum: 0, description: 'Номер елемента зі знімка (browser_snapshot)' };
 const tabArg = { type: 'integer', description: 'Ідентифікатор вкладки з browser_tabs: власна вкладка агента або спільна вкладка користувача (id ≥ 1001). За замовчуванням — активна вкладка агента' };
+/** @type {AgentTool[]} */
 const TOOLS = [
   { name: 'browser_tabs', description: 'Список вкладок: власні вкладки агента (scope=agent) і вкладки, якими поділився користувач (scope=shared, id ≥ 1001, mode=read|control).', inputSchema: { type: 'object', properties: {}, additionalProperties: false } },
   { name: 'browser_open', description: 'Відкрити адресу в новій вкладці вікна агента. Новий сайт потребує підтвердження користувача.', inputSchema: { type: 'object', properties: { url: { type: 'string', description: 'Повна адреса http(s)' } }, required: ['url'], additionalProperties: false } },
@@ -308,6 +329,8 @@ const json = (o) => text(JSON.stringify(o));
 class Agent {
   constructor({ ctx, dir, port, onChange = () => {}, allowLocal = false }) {
     this.allowLocal = allowLocal; // лише для тестів: локальні сторінки
+    /** @type {((host: string) => Promise<{ address: string }[]>) | undefined} лише для тестів: підміна DNS */
+    this.resolver = undefined;
     this.ctx = ctx;
     this.dir = dir;
     this.stateFile = path.join(dir, 'agent.json');
@@ -324,6 +347,7 @@ class Agent {
     this.win = null;
     this.allowed = new Set();
     this.autoAllowed = new Set(); // сайти, дозволені режимом auto без запиту (підмножина allowed)
+    /** @type {Promise<any>} */
     this.queue = Promise.resolve();
     this.shares = new Map();
     this.nextShare = SHARE_BASE;
@@ -452,7 +476,8 @@ class Agent {
     return true;
   }
 
-  confirmMode() { return CONFIRM_MODES.includes(this.state.confirmActions) ? this.state.confirmActions : 'risky'; }
+  /** @returns {ConfirmMode} */
+  confirmMode() { return /** @type {string[]} */ (CONFIRM_MODES).includes(this.state.confirmActions) ? /** @type {ConfirmMode} */ (this.state.confirmActions) : 'risky'; }
   // auto при спільних вкладках: у власному вікні агента підтверджується кожна дія, зокрема введення тексту,
   // щоб дані зі спільної вкладки не потрапили на сторінку, відкриту без згоди
   autoSharing() { return this.confirmMode() === 'auto' && this.shares.size > 0; }
@@ -502,7 +527,7 @@ class Agent {
         });
       });
       rq.on('timeout', () => { rq.destroy(); resolve({ ok: false, error: 'Сервер не відповів за 4 с.' }); });
-      rq.on('error', (e) => resolve({ ok: false, error: `Немає з’єднання: ${e.code || e.message}` }));
+      rq.on('error', (/** @type {NodeJS.ErrnoException} */ e) => resolve({ ok: false, error: `Немає з’єднання: ${e.code || e.message}` }));
       rq.end(body);
     });
   }
@@ -510,10 +535,10 @@ class Agent {
   start() {
     this.stop(true);
     if (!this.state.enabled || !this.token) return Promise.resolve();
-    return new Promise((resolve) => {
+    return new Promise(/** @param {(value?: any) => void} resolve */ (resolve) => {
       const srv = http.createServer((req, res) => this.handle(req, res));
       srv.headersTimeout = 10000; srv.requestTimeout = 30000; srv.keepAliveTimeout = 5000; srv.maxHeadersCount = 40;
-      srv.on('error', (e) => {
+      srv.on('error', (/** @type {NodeJS.ErrnoException} */ e) => {
         this.error = e.code === 'EADDRINUSE' ? `Порт ${this.state.port} зайнятий іншою програмою. Змініть порт у налаштуваннях.` : `Помилка сервера: ${e.message}`;
         this.server = null; this.onChange(); resolve();
       });
@@ -634,7 +659,7 @@ class Agent {
     this.allowed.clear(); this.autoAllowed.clear();
     w = this.ctx.openWindow({ incognito: true, agent: true, urls: ['about:blank'] });
     this.win = w;
-    await new Promise((resolve) => { const t = setInterval(() => { if (w.tabs.length) { clearInterval(t); resolve(); } }, 50); setTimeout(() => { clearInterval(t); resolve(); }, 8000); });
+    await new Promise(/** @param {(value?: any) => void} resolve */ (resolve) => { const t = setInterval(() => { if (w.tabs.length) { clearInterval(t); resolve(); } }, 50); setTimeout(() => { clearInterval(t); resolve(); }, 8000); });
     w.win.on('closed', () => { if (this.win === w) { this.win = null; this.allowed.clear(); this.autoAllowed.clear(); this.onChange(); } });
     this.log('window', 'відкрито вікно агента');
     this.onChange();
