@@ -70,6 +70,7 @@ PublisherUrl: https://github.com/ech2corrosionrrd
 PublisherSupportUrl: https://github.com/${REPO}/issues
 PackageName: W3IR Browser
 PackageUrl: https://github.com/${REPO}
+PrivacyUrl: https://github.com/${REPO}/blob/main/docs/PRIVACY.md
 License: Freeware
 ShortDescription: Chromium-based browser with built-in ad blocking, password manager, Web3 wallet, profiles and encrypted bookmark sync.
 Description: >-
@@ -98,6 +99,7 @@ PublisherUrl: https://github.com/ech2corrosionrrd
 PublisherSupportUrl: https://github.com/${REPO}/issues
 PackageName: W3IR Browser
 PackageUrl: https://github.com/${REPO}
+PrivacyUrl: https://github.com/${REPO}/blob/main/docs/PRIVACY.md
 License: Безкоштовне ПЗ
 ShortDescription: Браузер на основі Chromium із блокуванням реклами, менеджером паролів, гаманцем Web3, профілями та зашифрованою синхронізацією закладок.
 Description: >-

@@ -103,6 +103,7 @@ npm run release:github -- ech2corrosionrrd/w3ir-browser  # Sign release and draf
 
 The installer is **not signed with Authenticode**, by the author's decision of 2026-11-11: the build exists for the author's own machine, where Ed25519 updater signatures, SHA-256 checksums and GitHub Sigstore provenance attestations already prove that a file was built from this repository. A publisher certificate would only matter for a wider audience, which this project does not target.
 
+- **Privacy Policy:** [docs/PRIVACY.md](docs/PRIVACY.md).
 - **Privacy Guarantee:** W3IR Browser **does not collect, track, or transmit any telemetry, usage metrics, or browsing data**. Network requests initiated by the browser are strictly limited to user-configured actions: checking GitHub Releases for updates, downloading public threat blocklists, and querying public blockchain RPC endpoints (which can be customized or disabled in settings).
 
 ## Disclaimer
