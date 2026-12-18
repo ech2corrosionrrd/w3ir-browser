@@ -1,6 +1,6 @@
 # Тестування
 
-Статичний аналіз: `npm run lint` (запускати перед випуском).
+Статичний аналіз: `npm run lint` (запускати перед випуском). Перевірка типів: `npm run typecheck` (TypeScript 7.1.2, `tsconfig.typecheck.json`, нестрогий режим; охоплює `src/agent.js`, `src/wallet-signer-client.js`, `src/wallet-signer-core.js` через `// @ts-check` і JSDoc; входить у `npm run ci`). Хук перед пушем: `npm run hooks:install` (запускає `npm run ci -- --quick`).
 
 Вимірювання продуктивності: `npm run perf` ([PERFORMANCE.md](PERFORMANCE.md)). Аудит мережі: `npm run net-audit` (≈3 хв, потрібна стільниця; `-- --idle 600` для довшого спокою) — усі вихідні запити на старті, під час спелчеку й у спокої звіряються з переліком; у спокої дозволено лише `wpad`. Запускати перед релізом. Для упакованої збірки: `npm run pack && npm run net-audit:packaged` (вбудований запис запитів у пакованій збірці вимкнено навмисно, тому міряються TCP-з'єднання ззовні; UDP/QUIC не охоплено).
 
