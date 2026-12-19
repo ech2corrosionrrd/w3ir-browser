@@ -145,6 +145,7 @@ if (has('--submit')) {
     return r.stdout.trim();
   };
   const branch = `${ID}-${version}`.toLowerCase();
+  const kind = run('gh', ['api', `repos/microsoft/winget-pkgs/contents/manifests/${first[0].toLowerCase()}/${ID.split('.').join('/')}`, '--silent']).status === 0 ? 'New version' : 'New package';
   const upstream = 'microsoft/winget-pkgs';
   const fork = `${me}/winget-pkgs`;
 
@@ -153,19 +154,20 @@ if (has('--submit')) {
 
   run('gh', ['repo', 'fork', upstream, '--clone=false']);
   // форк має бути синхронним з upstream
-  run('gh', ['repo', 'sync', fork, '--source', upstream]);
-  const sha = gh(['api', `repos/${upstream}/git/ref/heads/master`, '--jq', '.object.sha']);
+  const synced = run('gh', ['repo', 'sync', fork, '--source', upstream]).status === 0;
+  // Без права `workflow` синхронізація не вдається: гілку беремо від master форку, у PR потраплять лише нові файли.
+  const sha = gh(['api', `repos/${synced ? upstream : fork}/git/ref/heads/master`, '--jq', '.object.sha']);
   const mk = run('gh', ['api', '-X', 'POST', `repos/${fork}/git/refs`, '-f', `ref=refs/heads/${branch}`, '-f', `sha=${sha}`]);
   if (mk.status !== 0 && !/already exists/i.test(mk.stderr + mk.stdout)) { console.error('Не вдалося створити гілку:', mk.stderr || mk.stdout); process.exit(1); }
 
   const rel = `manifests/${first[0].toLowerCase()}/${ID.split('.').join('/')}/${version}`;
   for (const [name, text] of Object.entries(files)) {
-    const body = JSON.stringify({ message: `New package: ${ID} version ${version}`, branch, content: Buffer.from(text.replace(/\r?\n/g, '\n')).toString('base64') });
+    const body = JSON.stringify({ message: `${kind}: ${ID} version ${version}`, branch, content: Buffer.from(text.replace(/\r?\n/g, '\n')).toString('base64') });
     gh(['api', '-X', 'PUT', `repos/${fork}/contents/${rel}/${name}`, '--input', '-'], body);
   }
   const tick = (b) => (b ? '[x]' : '[ ]');
   const prBody = `## 📖 Description
-New package: **${ID}** version **${version}** — W3IR Browser, a Chromium-based (Electron) Windows browser.
+${kind}: **${ID}** version **${version}** — W3IR Browser, a Chromium-based (Electron) Windows browser.
 Installer: NSIS (per-user), hosted in GitHub Releases: ${url}
 The installer is not signed with an Authenticode certificate yet; releases are signed with the publisher's own Ed25519 key for the built-in updater.
 
@@ -180,6 +182,6 @@ The installer is not signed with an Authenticode certificate yet; releases are s
 - ${tick(has('--tested'))} Tested manifest locally with \`winget install --manifest <path>\`
 - [x] Manifest conforms to the [1.12 schema](https://github.com/microsoft/winget-pkgs/tree/master/doc/manifest/schema/1.12.0)
 `;
-  const pr = gh(['pr', 'create', '--repo', upstream, '--head', `${me}:${branch}`, '--base', 'master', '--title', `New package: ${ID} version ${version}`, '--body-file', '-'], prBody);
+  const pr = gh(['pr', 'create', '--repo', upstream, '--head', `${me}:${branch}`, '--base', 'master', '--title', `${kind}: ${ID} version ${version}`, '--body-file', '-'], prBody);
   console.log('Pull request:', pr);
 }
