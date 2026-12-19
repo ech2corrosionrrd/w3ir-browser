@@ -62,7 +62,7 @@
  "{0} заблоковано": "{0} blockiert",
  "{0} заблоковано · {1}": "{0} blockiert · {1}",
  "{0} запитує доступ до {1}": "{0} fordert Zugriff auf {1} an",
- "{0} зараз записує камеру, мікрофон або екран. Клік зупиняє запис і забирає збережений дозвіл.": "{0} verwendet Kamera, Mikrofon oder Bildschirmaufnahme. Ein Klick beendet die Aufnahme und widerruft die gespeicherte Erlaubnis.",
+ "{0} зараз записує: {1}. Клік зупиняє запис і забирає збережений дозвіл.": "{0} nimmt gerade auf: {1}. Ein Klick beendet die Aufnahme und widerruft die gespeicherte Erlaubnis.",
  "{0} інструкцій": "{0} Anweisungen",
  "{0} КБ": "{0} KB",
  "{0} МБ": "{0} MB",
@@ -1945,7 +1945,7 @@
  "Показує лише текст статті — чисто, зі зміною шрифту й теми. Працює на сторінках-статтях.": "Zeigt nur den Artikeltext — sauber, mit Wechsel von Schrift und Design. Funktioniert auf Artikelseiten.",
  "Показує пошук і плитки найчастіше відвідуваних сайтів (закладки + історія).": "Zeigt die Suche und Kacheln der meistbesuchten Websites (Lesezeichen + Verlauf).",
  "Поки жодного. Закриття вікна ШІ скидає сеанс.": "Bisher keine. Das Schließen des KI-Fensters setzt die Sitzung zurück.",
- "Поки сайт тримає камеру, мікрофон або запис екрана, на панелі інструментів горить червона крапка. Клік по ній зупиняє запис і забирає збережений дозвіл цього сайту. Загальні перемикачі «Блокувати камеру за замовчуванням» і «Блокувати мікрофон за замовчуванням» — у [налаштуваннях](w3ir://settings), вкладка «Приватність».": "Solange eine Website Kamera, Mikrofon oder Bildschirmaufnahme hält, leuchtet ein roter Punkt in der Symbolleiste. Ein Klick beendet die Aufnahme und widerruft die gespeicherte Erlaubnis dieser Website. Die globalen Schalter „Kamera standardmäßig blockieren“ und „Mikrofon standardmäßig blockieren“ finden Sie in den [Einstellungen](w3ir://settings) auf der Registerkarte „Datenschutz“.",
+ "Поки сайт тримає камеру, мікрофон або запис екрана, на панелі інструментів горить червоний значок: 📷 — камера, 🎤 — мікрофон, 🖥 — запис екрана. Клік по ній зупиняє запис і забирає збережений дозвіл цього сайту. Загальні перемикачі «Блокувати камеру за замовчуванням» і «Блокувати мікрофон за замовчуванням» — у [налаштуваннях](w3ir://settings), вкладка «Приватність».": "Solange eine Website Kamera, Mikrofon oder Bildschirmaufnahme hält, leuchtet ein rotes Symbol in der Symbolleiste: 📷 Kamera, 🎤 Mikrofon, 🖥 Bildschirmaufnahme. Ein Klick beendet die Aufnahme und widerruft die gespeicherte Erlaubnis dieser Website. Die globalen Schalter „Kamera standardmäßig blockieren“ und „Mikrofon standardmäßig blockieren“ finden Sie in den [Einstellungen](w3ir://settings) auf der Registerkarte „Datenschutz“.",
  "Покупки": "Einkäufe",
  "помаранчевий": "orange",
  "Помилка": "Fehler",
@@ -2878,5 +2878,6 @@
  "W3IR Shield: захист приватності (заблоковано: {0}). Клік — деталі захисту": "W3IR Shield: Datenschutz ({0} blockiert). Klick für Schutzdetails",
  "Windows попереджає (SmartScreen) під час встановлення": "Windows warnt (SmartScreen) bei der Installation",
  "Блокувати мікрофон за замовчуванням": "Mikrofon standardmäßig blockieren",
- "Сайти не можуть запитувати мікрофон, доки ви самі не виберете «Дозволити» для потрібного сайту в панелі замка в адресному рядку": "Websites können das Mikrofon nicht anfragen, bis Sie für die jeweilige Website im Schloss-Bereich der Adressleiste „Zulassen“ wählen"
+ "Сайти не можуть запитувати мікрофон, доки ви самі не виберете «Дозволити» для потрібного сайту в панелі замка в адресному рядку": "Websites können das Mikrofon nicht anfragen, bis Sie für die jeweilige Website im Schloss-Bereich der Adressleiste „Zulassen“ wählen",
+ "Екран": "Bildschirm"
 }

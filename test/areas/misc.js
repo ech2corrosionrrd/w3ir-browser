@@ -688,7 +688,11 @@ async function privacyUiTests(ctx) {
 
     w.noteMedia(w.active(), 7, { video: 1, audio: 0, display: 0 });
     await sleep(250);
-    ok(await w.chrome.executeJavaScript(`document.getElementById('media').hidden === false && document.getElementById('media').title.includes('запис')`), 'media: червона крапка, поки вкладка тримає камеру');
+    ok(await w.chrome.executeJavaScript(`document.getElementById('media').hidden === false && document.getElementById('media').title.includes('запис')`), 'media: індикатор, поки вкладка тримає камеру');
+    ok(await w.chrome.executeJavaScript(`document.getElementById('media').textContent.includes('📷') && !document.getElementById('media').textContent.includes('🎤')`), 'media: значок камери без значка мікрофона');
+    w.noteMedia(w.active(), 7, { video: 1, audio: 1, display: 0 });
+    await sleep(250);
+    ok(await w.chrome.executeJavaScript(`document.getElementById('media').textContent.includes('📷') && document.getElementById('media').textContent.includes('🎤')`), 'media: значки камери й мікрофона разом');
     w.exec('stopMedia');
     await sleep(250);
     ok(await w.chrome.executeJavaScript(`document.getElementById('media').hidden === true`), 'media: зупинка ховає крапку');

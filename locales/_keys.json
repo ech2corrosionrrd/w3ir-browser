@@ -192,8 +192,8 @@
   "src/context.js:681",
   "src/context.js:704"
  ],
- "{0} зараз записує камеру, мікрофон або екран. Клік зупиняє запис і забирає збережений дозвіл.": [
-  "ui/renderer.js:346"
+ "{0} зараз записує: {1}. Клік зупиняє запис і забирає збережений дозвіл.": [
+  "ui/renderer.js:350"
  ],
  "{0} інструкцій": [
   "src/wallet-solana.js:689"
@@ -680,7 +680,7 @@
   "ui/index.html:69"
  ],
  "Архів порожній.": [
-  "ui/renderer.js:607"
+  "ui/renderer.js:611"
  ],
  "Б": [
   "pages/common.js:19",
@@ -708,7 +708,7 @@
  "Без назви": [
   "src/app-commands.js:51",
   "src/tab-groups.js:235",
-  "ui/renderer.js:612"
+  "ui/renderer.js:616"
  ],
  "без обмеження": [
   "src/wallet-signguard.js:111"
@@ -880,7 +880,7 @@
   "src/solana.js:524"
  ],
  "В архів": [
-  "ui/renderer.js:630"
+  "ui/renderer.js:634"
  ],
  "Важку обробку виконує окремий короткоживучий воркер: якщо файл пошкоджено, він завеликий або обробка зависла, браузер і вкладки не страждають — операція завершується повідомленням про помилку (таймаут 120 секунд).": [
   "pages/help-data.js:363"
@@ -1408,7 +1408,7 @@
   "src/app-menus.js:153"
  ],
  "Відновити": [
-  "ui/renderer.js:636"
+  "ui/renderer.js:640"
  ],
  "Відновити всі": [
   "pages/newtab.js:171"
@@ -1665,7 +1665,7 @@
   "pages/common.js:34"
  ],
  "г": [
-  "ui/renderer.js:580"
+  "ui/renderer.js:584"
  ],
  "Гаманець": [
   "src/dashboard.js:177",
@@ -2319,7 +2319,10 @@
   "src/wallet-dapp.js:331"
  ],
  "дюйм": [
-  "ui/renderer.js:579"
+  "ui/renderer.js:583"
+ ],
+ "Екран": [
+  "ui/renderer.js:348"
  ],
  "Експериментальна": [
   "pages/settings.js:572"
@@ -2460,7 +2463,7 @@
   "pages/dashboard.js:185"
  ],
  "Завантаження (Ctrl+J): прогрес, пауза, відкриття файлів": [
-  "ui/renderer.js:353",
+  "ui/renderer.js:357",
   "ui/index.html:38"
  ],
  "завантаження {0} %": [
@@ -2506,7 +2509,7 @@
   "pages/settings.js:121"
  ],
  "Завантажується файлів: {0}{1}. Клік — відкрити список": [
-  "ui/renderer.js:353"
+  "ui/renderer.js:357"
  ],
  "Завершено": [
   "pages/downloads.js:8"
@@ -2695,7 +2698,7 @@
   "src/context.js:705"
  ],
  "Запис іде на {0} сайтах. Клік зупиняє його й забирає збережені дозволи.": [
-  "ui/renderer.js:347"
+  "ui/renderer.js:351"
  ],
  "Запис не знайдено.": [
   "src/ipc.js:59",
@@ -2872,7 +2875,7 @@
   "src/ipc-wallet.js:85"
  ],
  "Зберегти пароль для {0}{1}?": [
-  "ui/renderer.js:540"
+  "ui/renderer.js:544"
  ],
  "Зберегти резервну копію гаманця": [
   "src/ipc-wallet.js:99"
@@ -3055,7 +3058,7 @@
  "Змінити": [
   "pages/passwords.js:131",
   "pages/passwords.js:237",
-  "ui/renderer.js:629"
+  "ui/renderer.js:633"
  ],
  "Змінити майстер-пароль": [
   "pages/passwords.js:128",
@@ -3326,7 +3329,8 @@
  ],
  "Камера": [
   "pages/settings.js:83",
-  "ui/overlay.js:68"
+  "ui/overlay.js:68",
+  "ui/renderer.js:348"
  ],
  "Камера й мікрофон": [
   "pages/help-data.js:156"
@@ -3353,7 +3357,7 @@
   "pages/common.js:20"
  ],
  "кг": [
-  "ui/renderer.js:580"
+  "ui/renderer.js:584"
  ],
  "керування": [
   "pages/settings.js:261"
@@ -3490,7 +3494,7 @@
   "pages/help-data.js:32"
  ],
  "км": [
-  "ui/renderer.js:579"
+  "ui/renderer.js:583"
  ],
  "Кнопка «⌂» та нові вікна": [
   "pages/settings.js:467"
@@ -3748,7 +3752,7 @@
   "ui/index.html:34"
  ],
  "м": [
-  "ui/renderer.js:579"
+  "ui/renderer.js:583"
  ],
  "Майстер-пароль": [
   "pages/passwords.js:8",
@@ -3905,11 +3909,12 @@
   "src/wallet-arweave.js:231"
  ],
  "миля": [
-  "ui/renderer.js:579"
+  "ui/renderer.js:583"
  ],
  "Мікрофон": [
   "pages/settings.js:83",
-  "ui/overlay.js:68"
+  "ui/overlay.js:68",
+  "ui/renderer.js:348"
  ],
  "мікрофона": [
   "src/context.js:96"
@@ -3927,7 +3932,7 @@
   "pages/help-data.js:50"
  ],
  "мм": [
-  "ui/renderer.js:579"
+  "ui/renderer.js:583"
  ],
  "Мова": [
   "pages/settings.js:464",
@@ -4263,7 +4268,7 @@
   "pages/pdftools.js:15"
  ],
  "Не вдалося зберегти.": [
-  "ui/renderer.js:717"
+  "ui/renderer.js:721"
  ],
  "Не вдалося зв’язатися з RPC-вузлом мережі. Вкажіть інший RPC на сторінці гаманця або перевірте з’єднання.": [
   "pages/help-data.js:487"
@@ -5003,7 +5008,7 @@
   "src/notes.js:63"
  ],
  "Нотаток ще немає. Натисніть «Створити нотатку».": [
-  "ui/renderer.js:607"
+  "ui/renderer.js:611"
  ],
  "Нульова адреса не може бути рахунком для перегляду.": [
   "src/wallet-import.js:180"
@@ -5097,7 +5102,7 @@
   "src/app-commands.js:91"
  ],
  "Оновити пароль для {0}{1}?": [
-  "ui/renderer.js:540"
+  "ui/renderer.js:544"
  ],
  "Оновити списки": [
   "pages/settings.js:106"
@@ -5985,7 +5990,7 @@
   "pages/pdftools.js:85"
  ],
  "Повернути": [
-  "ui/renderer.js:633"
+  "ui/renderer.js:637"
  ],
  "Повернути сторінки": [
   "pages/pdftools.js:141"
@@ -6133,7 +6138,7 @@
  "Поки жодного. Закриття вікна ШІ скидає сеанс.": [
   "pages/settings.js:263"
  ],
- "Поки сайт тримає камеру, мікрофон або запис екрана, на панелі інструментів горить червона крапка. Клік по ній зупиняє запис і забирає збережений дозвіл цього сайту. Загальні перемикачі «Блокувати камеру за замовчуванням» і «Блокувати мікрофон за замовчуванням» — у [налаштуваннях](w3ir://settings), вкладка «Приватність».": [
+ "Поки сайт тримає камеру, мікрофон або запис екрана, на панелі інструментів горить червоний значок: 📷 — камера, 🎤 — мікрофон, 🖥 — запис екрана. Клік по ній зупиняє запис і забирає збережений дозвіл цього сайту. Загальні перемикачі «Блокувати камеру за замовчуванням» і «Блокувати мікрофон за замовчуванням» — у [налаштуваннях](w3ir://settings), вкладка «Приватність».": [
   "pages/help-data.js:156"
  ],
  "Покупки": [
@@ -6473,7 +6478,7 @@
  "Примітки": [
   "src/app-commands.js:57",
   "src/app-commands.js:115",
-  "ui/renderer.js:592"
+  "ui/renderer.js:596"
  ],
  "Примітки й інструменти": [
   "pages/settings.js:567",
@@ -6780,7 +6785,7 @@
   "ui/overlay.js:278"
  ],
  "Розблокувати і зберегти": [
-  "ui/renderer.js:541"
+  "ui/renderer.js:545"
  ],
  "Розблокувати сховище (Enter)": [
   "ui/overlay.js:287"
@@ -7221,10 +7226,10 @@
   "pages/wallet-setup.js:49"
  ],
  "см": [
-  "ui/renderer.js:579"
+  "ui/renderer.js:583"
  ],
  "Смітник порожній.": [
-  "ui/renderer.js:607"
+  "ui/renderer.js:611"
  ],
  "Сміття": [
   "ui/index.html:70"
@@ -7426,7 +7431,7 @@
  "Створити сховище": [
   "pages/passwords.js:46",
   "ui/overlay.js:267",
-  "ui/renderer.js:541"
+  "ui/renderer.js:545"
  ],
  "Створити сховище паролів": [
   "pages/wallet.js:20"
@@ -7612,7 +7617,7 @@
   "pages/common.js:33"
  ],
  "т": [
-  "ui/renderer.js:580"
+  "ui/renderer.js:584"
  ],
  "та прив’язується до облікового запису Windows.": [
   "pages/passwords.js:43"
@@ -7914,8 +7919,8 @@
   "pages/help-data.js:270"
  ],
  "У смітник": [
-  "ui/renderer.js:631",
-  "ui/renderer.js:634"
+  "ui/renderer.js:635",
+  "ui/renderer.js:638"
  ],
  "У суворому й максимальному режимах можуть гірше працювати входи через сторонні сервіси та оплата: для такого сайту вимкніть блокувальник у панелі інформації про сайт.": [
   "pages/help-data.js:123"
@@ -7998,7 +8003,7 @@
   "pages/passwords.js:180"
  ],
  "унція": [
-  "ui/renderer.js:580"
+  "ui/renderer.js:584"
  ],
  "Усе виконується на вашому комп'ютері, файли нікуди не надсилаються. Ліміти: до {0} файлів, до {1} МБ кожен.": [
   "pages/pdftools.js:128"
@@ -8156,10 +8161,10 @@
   "pages/newtab.js:57"
  ],
  "фунт": [
-  "ui/renderer.js:580"
+  "ui/renderer.js:584"
  ],
  "фут": [
-  "ui/renderer.js:579"
+  "ui/renderer.js:583"
  ],
  "Хибний майстер-пароль (або файл змінено).": [
   "src/vault.js:239"

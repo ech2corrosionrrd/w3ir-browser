@@ -341,10 +341,14 @@ function renderMedia(m) {
   const sites = (m && m.sites) || [];
   b.hidden = sites.length === 0;
   if (!sites.length) return;
-  b.textContent = '●';
+  const cam = sites.some(x => x.video > 0);
+  const mic = sites.some(x => x.audio > 0);
+  const scr = sites.some(x => x.display > 0);
+  b.textContent = [cam && '📷', mic && '🎤', scr && '🖥'].filter(Boolean).join(' ');
+  const what = [cam && t('Камера'), mic && t('Мікрофон'), scr && t('Екран')].filter(Boolean).join(', ');
   b.title = sites.length === 1
-    ? t('{0} зараз записує камеру, мікрофон або екран. Клік зупиняє запис і забирає збережений дозвіл.', sites[0].host)
-    : t('Запис іде на {0} сайтах. Клік зупиняє його й забирає збережені дозволи.', sites.length);
+    ? t('{0} зараз записує: {1}. Клік зупиняє запис і забирає збережений дозвіл.', sites[0].host, what)
+    : `${t('Запис іде на {0} сайтах. Клік зупиняє його й забирає збережені дозволи.', sites.length)} (${what})`;
 }
 
 function renderDownloads(d) {

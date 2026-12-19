@@ -62,7 +62,7 @@
  "{0} заблоковано": "{0} blocked",
  "{0} заблоковано · {1}": "{0} blocked · {1}",
  "{0} запитує доступ до {1}": "{0} requests access to {1}",
- "{0} зараз записує камеру, мікрофон або екран. Клік зупиняє запис і забирає збережений дозвіл.": "{0} is using the camera, microphone, or screen recording. Click to stop it and revoke the saved permission.",
+ "{0} зараз записує: {1}. Клік зупиняє запис і забирає збережений дозвіл.": "{0} is now recording: {1}. Click to stop the recording and revoke the saved permission.",
  "{0} інструкцій": "{0} instructions",
  "{0} КБ": "{0} KB",
  "{0} МБ": "{0} MB",
@@ -1945,7 +1945,7 @@
  "Показує лише текст статті — чисто, зі зміною шрифту й теми. Працює на сторінках-статтях.": "Shows only the article text — clean, with a font and theme change. Works on article pages.",
  "Показує пошук і плитки найчастіше відвідуваних сайтів (закладки + історія).": "Shows search and tiles of the most visited sites (bookmarks + history).",
  "Поки жодного. Закриття вікна ШІ скидає сеанс.": "None yet. Closing the AI window resets the session.",
- "Поки сайт тримає камеру, мікрофон або запис екрана, на панелі інструментів горить червона крапка. Клік по ній зупиняє запис і забирає збережений дозвіл цього сайту. Загальні перемикачі «Блокувати камеру за замовчуванням» і «Блокувати мікрофон за замовчуванням» — у [налаштуваннях](w3ir://settings), вкладка «Приватність».": "While a site holds the camera, microphone, or screen recording, a red dot stays on the toolbar. Click it to stop the recording and revoke that site’s saved permission. The global switches “Block camera by default” and “Block microphone by default” are in [settings](w3ir://settings), the “Privacy” tab.",
+ "Поки сайт тримає камеру, мікрофон або запис екрана, на панелі інструментів горить червоний значок: 📷 — камера, 🎤 — мікрофон, 🖥 — запис екрана. Клік по ній зупиняє запис і забирає збережений дозвіл цього сайту. Загальні перемикачі «Блокувати камеру за замовчуванням» і «Блокувати мікрофон за замовчуванням» — у [налаштуваннях](w3ir://settings), вкладка «Приватність».": "While a site holds the camera, microphone, or screen recording, a red indicator stays on the toolbar: 📷 camera, 🎤 microphone, 🖥 screen recording. Click it to stop the recording and revoke that site’s saved permission. The global switches “Block camera by default” and “Block microphone by default” are in [settings](w3ir://settings), the “Privacy” tab.",
  "Покупки": "Shopping",
  "помаранчевий": "orange",
  "Помилка": "Error",
@@ -2878,5 +2878,6 @@
  "W3IR Shield: захист приватності (заблоковано: {0}). Клік — деталі захисту": "W3IR Shield: privacy protection ({0} blocked). Click for protection details",
  "Windows попереджає (SmartScreen) під час встановлення": "Windows warns (SmartScreen) during installation",
  "Блокувати мікрофон за замовчуванням": "Block microphone by default",
- "Сайти не можуть запитувати мікрофон, доки ви самі не виберете «Дозволити» для потрібного сайту в панелі замка в адресному рядку": "Sites cannot request the microphone until you choose “Allow” for the site in the lock panel in the address bar"
+ "Сайти не можуть запитувати мікрофон, доки ви самі не виберете «Дозволити» для потрібного сайту в панелі замка в адресному рядку": "Sites cannot request the microphone until you choose “Allow” for the site in the lock panel in the address bar",
+ "Екран": "Screen"
 }
