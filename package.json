@@ -15,6 +15,7 @@
     "hooks:install": "git config core.hooksPath .githooks",
     "net-audit": "node build/net-audit.js",
     "net-audit:packaged": "node build/net-audit-packaged.js",
+    "net-watch": "node build/net-watch.js",
     "test:coverage": "node build/run-unit.js --coverage",
     "ci": "node build/ci-local.js",
     "smoke": "electron .",
