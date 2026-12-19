@@ -15,7 +15,7 @@ const { spawnSync } = require('child_process');
 const args = process.argv.slice(2);
 const mode = args[0];
 const opt = (n, d) => { const i = args.indexOf('--' + n); return i > 0 && args[i + 1] ? args[i + 1] : d; };
-const exe = opt('exe', path.join(process.env.LOCALAPPDATA || '', 'Programs', 'W3IR Browser', 'W3IR Browser.exe'));
+const exe = opt('exe', [path.join(process.env.ProgramFiles || 'C:/Program Files', 'W3IR Browser', 'W3IR Browser.exe'), path.join(process.env.LOCALAPPDATA || '', 'Programs', 'W3IR Browser', 'W3IR Browser.exe')].find(p => fs.existsSync(p)) || '');
 const interval = Math.max(1, Number(opt('interval', 3)));
 const logFile = opt('log', path.join(os.homedir(), 'w3ir-netwatch', 'netwatch.jsonl'));
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
