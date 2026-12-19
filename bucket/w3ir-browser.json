@@ -1,10 +1,10 @@
 {
-    "version": "1.45.4",
+    "version": "1.45.5",
     "description": "Chromium-based browser with built-in ad blocking, password manager, Web3 wallet, profiles and encrypted bookmark sync",
     "homepage": "https://github.com/ech2corrosionrrd/w3ir-browser",
     "license": "MIT",
-    "url": "https://github.com/ech2corrosionrrd/w3ir-browser/releases/download/v1.45.4/W3IR-Browser-1.45.4-portable.exe#/W3IR-Browser.exe",
-    "hash": "74b2c3df761d95c19cb8577b00b0648a742c443d01ecd3927e8b3bf314178d10",
+    "url": "https://github.com/ech2corrosionrrd/w3ir-browser/releases/download/v1.45.5/W3IR-Browser-1.45.5-portable.exe#/W3IR-Browser.exe",
+    "hash": "81b134c4ab6a69e2962c85acd74acde87ce6cdb47aad452cedee7de196a54811",
     "shortcuts": [
         [
             "W3IR-Browser.exe",
