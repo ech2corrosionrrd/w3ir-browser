@@ -128,6 +128,7 @@
     "tldts-experimental": "7.6.9"
   },
   "overrides": {
-    "semver": "7.8.6"
+    "semver": "7.8.6",
+    "tar": "8.1.10"
   }
 }
