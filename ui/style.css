@@ -64,7 +64,7 @@ body.vertical .tab.pinned::after { top: 50%; transform: translateY(-50%); right:
 #url { flex: 1; min-width: 0; height: 100%; border: 0; background: none; color: inherit; outline: none; font: inherit; user-select: text; }
 #star { width: 26px; height: 24px; flex: none; }
 #star.on { color: #f5c542; }
-#toolbar > button#media { color: #fff; font-size: 16px; line-height: 1; width: auto; padding: 0 8px; background: #da3633; border: 1px solid #f85149; border-radius: 12px; }
+#toolbar > button#media { color: #fff; font-size: 16px; line-height: 1; width: auto; padding: 0 8px; background: #3d1214; border: 1px solid #f85149; border-radius: 12px; }
 #shield { font-size: 14px; }
 #shield.off { filter: grayscale(1); opacity: .5; }
 #shield .badge, #dl .badge { position: absolute; right: -2px; top: -2px; min-width: 15px; padding: 0 3px; border-radius: 8px;
