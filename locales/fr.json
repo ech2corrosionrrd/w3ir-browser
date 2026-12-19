@@ -2876,5 +2876,7 @@
  "W3IR Shield вимкнено. Клік — деталі захисту": "W3IR Shield désactivé. Cliquer pour les détails de protection",
  "W3IR Shield Privacy Center (клік на 🛡)": "Centre de confidentialité W3IR Shield (clic sur 🛡)",
  "W3IR Shield: захист приватності (заблоковано: {0}). Клік — деталі захисту": "W3IR Shield : protection de la vie privée ({0} bloqués). Cliquer pour les détails",
- "Windows попереджає (SmartScreen) під час встановлення": "Windows avertit (SmartScreen) pendant l’installation"
+ "Windows попереджає (SmartScreen) під час встановлення": "Windows avertit (SmartScreen) pendant l’installation",
+ "Блокувати мікрофон за замовчуванням": "Bloquer le microphone par défaut",
+ "Сайти не можуть запитувати мікрофон, доки ви самі не виберете «Дозволити» для потрібного сайту в панелі замка в адресному рядку": "Les sites ne peuvent pas demander le microphone tant que vous n’avez pas choisi « Autoriser » pour le site dans le panneau du cadenas de la barre d’adresse"
 }

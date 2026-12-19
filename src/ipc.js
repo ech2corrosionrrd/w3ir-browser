@@ -362,7 +362,7 @@ function registerIpc(resolve) {
     homepage: 'string', searchEngine: 'string', startup: 'string', adblock: 'boolean', cookieBanners: 'boolean',
     sendGpc: 'boolean', showBookmarksBar: 'boolean', askDownload: 'boolean', downloadDir: 'string',
     httpsFirst: 'boolean', stripTracking: 'boolean', protection: 'string', fingerprintProtection: 'boolean', sleepTabs: 'boolean', sleepMinutes: 'number', verticalTabs: 'boolean', savePasswords: 'boolean', safeBrowsing: 'boolean', theme: 'string', language: 'string', keywords: 'string', torrentConfirm: 'boolean', arweaveForSites: 'boolean',
-    blockCamera: 'boolean', clearKeepSites: 'string', clearKeepPinned: 'boolean',
+    blockCamera: 'boolean', blockMicrophone: 'boolean', clearKeepSites: 'string', clearKeepPinned: 'boolean',
     cleanOnExit: 'boolean', cleanOnExitHistory: 'boolean', cleanOnExitDownloads: 'boolean', cleanOnExitCookies: 'boolean', cleanOnExitCache: 'boolean',
   };
 

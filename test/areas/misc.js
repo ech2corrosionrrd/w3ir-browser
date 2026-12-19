@@ -703,14 +703,15 @@ async function privacyUiTests(ctx) {
     const prevKeep = ctx.cfg().clearKeepSites;
     await ctx.session.cookies.set({ url: 'https://keep-login.example/', name: 'sid', value: 'stay' });
     await ctx.session.cookies.set({ url: 'https://drop-tracker.example/', name: 'tid', value: 'gone' });
-    await tab.view.webContents.executeJavaScript(`w3ir.invoke('settings:set', { clearKeepSites: 'keep-login.example', blockCamera: true })`);
+    await tab.view.webContents.executeJavaScript(`w3ir.invoke('settings:set', { clearKeepSites: 'keep-login.example', blockCamera: true, blockMicrophone: true })`);
     ok(ctx.cfg().blockCamera === true, 'settings: перемикач блокування камери зберігається');
+    ok(ctx.cfg().blockMicrophone === true, 'settings: перемикач блокування мікрофона зберігається');
     await tab.view.webContents.executeJavaScript(`w3ir.invoke('clear', { history: false, downloads: false, cookies: true, cache: false, range: 'hour' })`);
     const keptCk = await ctx.session.cookies.get({ url: 'https://keep-login.example/' });
     const droppedCk = await ctx.session.cookies.get({ url: 'https://drop-tracker.example/' });
     ok(keptCk.length === 1 && keptCk[0].value === 'stay' && droppedCk.length === 0, 'clear: cookie захищеного домену лишаються, інші стираються');
     await ctx.session.cookies.remove('https://keep-login.example/', 'sid');
-    await tab.view.webContents.executeJavaScript(`w3ir.invoke('settings:set', { clearKeepSites: ${JSON.stringify(prevKeep || '')}, blockCamera: false })`);
+    await tab.view.webContents.executeJavaScript(`w3ir.invoke('settings:set', { clearKeepSites: ${JSON.stringify(prevKeep || '')}, blockCamera: false, blockMicrophone: false })`);
 
     w.closeTab(tab.id);
   } finally {

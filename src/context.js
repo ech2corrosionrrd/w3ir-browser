@@ -73,6 +73,7 @@ const DEFAULT_SETTINGS = {
   protection: 'standard', // standard | strict | maximum (src/protection.js)
   fingerprintProtection: false, // округлення вимірів, маскування процесора, мікрошум Canvas
   blockCamera: false, // заборонити сайтам запитувати камеру без явного дозволу «Дозволити» в панелі сайту
+  blockMicrophone: false, // те саме для мікрофона
   clearKeepSites: '', // домени, де не скидається вхід під час очищення cookie та даних сайтів
   clearKeepPinned: true, // не скидати вхід на сайтах, відкритих у закріплених вкладках
   cleanOnExit: false, // автоматично очищувати вибрані дані під час виходу з браузера
@@ -666,6 +667,7 @@ function createContext({ id = 'default', dir, shared, manager } = {}) {
         const micDec = wantMic ? ctx.permDecision(ses, origin, 'microphone') : true;
         if (camDec === false || micDec === false) return cb(false);
         if (wantCam && ctx.cfg().blockCamera && camDec !== true) return cb(false);
+        if (wantMic && ctx.cfg().blockMicrophone && micDec !== true) return cb(false);
         if (camDec === true && micDec === true) return cb(true);
         const needCam = wantCam && camDec !== true;
         const needMic = wantMic && micDec !== true;
